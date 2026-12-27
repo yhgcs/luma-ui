@@ -16,10 +16,10 @@
 npm install https://yhgcs.github.io/luma-ui/downloads/luma-kit-react-0.2.0.tgz
 ```
 
-使用 Codex 时，可在任意目录一键安装包含四个页面模板的 [Luma UI Skill](#安装-skill)。
+使用 Codex 时，准备 Node.js 22.20+，即可在任意目录一键安装包含四个页面模板的 [Luma UI Skill](#安装-skill)。
 
 ```sh
-npx -y https://yhgcs.github.io/luma-ui/downloads/luma-ui-skill-0.2.0.tgz
+npx -y skills@1.12.2 add https://yhgcs.github.io/luma-ui/ -g -a codex -y
 ```
 
 ## 在本地运行
@@ -98,13 +98,19 @@ export default function Preferences() {
 
 ## 安装 Skill
 
-只需 Node.js 18+ 和 npm，无需克隆仓库。安装器自带组件包和模板，会先校验所有文件，再写入技能目录。
+使用 [skills CLI](https://github.com/vercel-labs/skills) 和 Node.js 22.20+，无需克隆仓库。以下命令从[官网发现索引](https://yhgcs.github.io/luma-ui/.well-known/agent-skills/index.json)读取带 SHA-256 摘要的完整 Skill，安装到 `~/.agents/skills/luma-ui`。如果已经手动安装过，请先确认目录，避免重复加载。
 
 ```sh
-npx -y https://yhgcs.github.io/luma-ui/downloads/luma-ui-skill-0.2.0.tgz
+npx -y skills@1.12.2 add https://yhgcs.github.io/luma-ui/ -g -a codex -y
 ```
 
-安装到 `$CODEX_HOME/skills/luma-ui`，未设置时使用 `~/.codex/skills/luma-ui`。同名文件完全一致时跳过安装，已有不同版本时保留原文件并停止。需要更新时，在安装命令末尾添加 ` --update`，安装器会先把可识别的上一版备份到 `$CODEX_HOME/skill-backups`，再安装新版。可用 `--help` 查看用法。仓库内的等价命令是 `npm run skill:install` 和 `npm run skill:update`。也可以[下载 Skill ZIP](https://yhgcs.github.io/luma-ui/downloads/luma-ui-skill.zip)并解压到技能目录。它附带组件包、离线页面模板、[动效与键盘指南](skills/luma-ui/references/motion.md)和[页面接入说明](skills/luma-ui/references/pages.md)。
+更新已通过此命令安装的 Skill，可先备份本地修改，再执行 `npx -y skills@1.12.2 update luma-ui -g`。只需要在当前项目中使用时，安装命令去掉 `-g`。安装包附带 40 个组件的参考、React 组件包、四个可离线生成的页面模板、[动效与键盘指南](skills/luma-ui/references/motion.md)和[页面接入说明](skills/luma-ui/references/pages.md)。
+
+也可以选择下面任一方式安装到 `$CODEX_HOME/skills/luma-ui`，未设置时使用 `~/.codex/skills/luma-ui`。
+
+- [下载 Skill ZIP](https://yhgcs.github.io/luma-ui/downloads/luma-ui-skill.zip)，手动将文件夹解压到技能目录，保留已有的自定义文件。
+- 源码仓库内执行 `npm ci` 和 `npm run skill:install`。内容相同时跳过安装，已有不同版本时停止。需要升级时运行 `npm run skill:update`，安装器会先把可识别的上一版备份到 Codex 目录下的 `skill-backups/`。
+- 使用 [Release](https://github.com/yhgcs/luma-ui/releases) 附件中的独立安装器。下载到当前目录，检查校验值后执行 `npx -y file:./luma-ui-skill-0.2.0.tgz`，可附加 `--update` 备份升级。
 
 在新会话中可这样调用。
 

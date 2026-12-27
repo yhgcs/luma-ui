@@ -211,19 +211,20 @@ test('Skill install and update commands work at narrow widths', async ({
   if (browserName === 'chromium') await context.grantPermissions(['clipboard-read', 'clipboard-write'])
   await page.setViewportSize({ width: 360, height: 800 })
   await go(page, 'skill')
-  const install = 'npx -y https://yhgcs.github.io/luma-ui/downloads/luma-ui-skill-' + version + '.tgz'
+  const install = 'npx -y skills@1.12.2 add https://yhgcs.github.io/luma-ui/ -g -a codex -y'
+  const update = 'npx -y skills@1.12.2 update luma-ui -g'
   const section = page.locator('.install-skill')
   await expect(section.locator('pre')).toHaveText(install)
   await page.getByRole('button', { name: '复制安装命令' }).click()
   await expect(page.locator('.skill-copy .copy')).toHaveAccessibleName('已复制')
   if (browserName === 'chromium')
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(install)
-  await section.getByRole('radio', { name: '备份更新' }).click()
-  await expect(section.locator('pre')).toHaveText(install + ' --update')
+  await section.getByRole('radio', { name: '更新版本' }).click()
+  await expect(section.locator('pre')).toHaveText(update)
   await section.getByRole('button', { name: '复制命令' }).click()
   await expect(section.locator('.copy')).toHaveAccessibleName('已复制')
   if (browserName === 'chromium')
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(install + ' --update')
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(update)
   await section.getByText('安装路径和离线安装').click()
   await expect(section.getByRole('link', { name: 'Skill ZIP' })).toHaveAttribute(
     'download',

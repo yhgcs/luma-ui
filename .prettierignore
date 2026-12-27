@@ -1,6 +1,7 @@
 node_modules/
 dist/
 apps/site/public/downloads/
+apps/site/public/.well-known/agent-skills/
 test-results/
 playwright-report/
 package-lock.json

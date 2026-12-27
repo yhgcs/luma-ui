@@ -25,6 +25,10 @@ jobs:
       - run: npm ci --no-audit
       - run: npm run build
       - run: npm test
+      - name: Check the public discovery index
+        run: |
+          test -f apps/site/dist/.well-known/agent-skills/index.json
+          test -z "$(find apps/site/dist -name '.*' ! -path 'apps/site/dist/.well-known' -print -quit)"
       - name: Validate the published package layout
         run: npm publish --dry-run --ignore-scripts --access public ./apps/site/public/downloads/luma-kit-react-*.tgz
       - name: Upload site
@@ -32,6 +36,7 @@ jobs:
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: apps/site/dist
+          include-hidden-files: true
 
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

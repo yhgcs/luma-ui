@@ -115,6 +115,25 @@ try {
   ])
     assert.ok(source.has(file), file)
   const skillFiles = archive('luma-ui', 'luma-ui-skill')
+  const discoveryDir = join(downloads, '../.well-known/agent-skills')
+  const index = JSON.parse(readFileSync(join(discoveryDir, 'index.json'), 'utf8'))
+  assert.equal(index.$schema, 'https://schemas.agentskills.io/discovery/0.2.0/schema.json')
+  assert.equal(index.skills.length, 1)
+  const [item] = index.skills
+  assert.equal(item.name, 'luma-ui')
+  assert.ok(
+    skillFiles
+      .get('SKILL.md')
+      .toString()
+      .includes('description: ' + item.description),
+  )
+  assert.equal(item.type, 'archive')
+  assert.equal(item.url, './luma-ui.zip')
+  const archiveBytes = readFileSync(join(discoveryDir, item.url))
+  assert.equal(item.digest, 'sha256:' + createHash('sha256').update(archiveBytes).digest('hex'))
+  const unpacked = unzipSync(archiveBytes)
+  assert.deepEqual(Object.keys(unpacked).sort(), Array.from(skillFiles.keys()).sort())
+  for (const [name, data] of Object.entries(unpacked)) equal(skillFiles, name, data)
   equal(skillFiles, 'assets/' + name, tgz)
   for (const [file, data] of skillFiles) {
     if (file === 'LICENSE') equal(source, 'LICENSE', data)

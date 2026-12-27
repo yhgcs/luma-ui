@@ -32,7 +32,9 @@ export function download(key: keyof typeof filenames) {
 
 export const GITHUB = repository.url.replace(/^git\+|\.git$/g, '')
 export const UI_INSTALL = homepage + 'downloads/' + filenames.ui
-export const SKILL_INSTALL = 'npx -y ' + homepage + 'downloads/luma-ui-skill-' + version + '.tgz'
+const skillsCLI = 'npx -y skills@1.12.2'
+export const SKILL_INSTALL = skillsCLI + ' add ' + homepage + ' -g -a codex -y'
+export const SKILL_UPDATE = skillsCLI + ' update luma-ui -g'
 export const Theme = createContext({ dark: false, toggle: () => {} })
 export const Notice = createContext<(text: string) => void>(() => {})
 export const useNotice = () => useContext(Notice)

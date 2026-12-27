@@ -45,10 +45,15 @@ function zip(prefix, entries) {
       Object.entries(entries).map(([name, value]) => {
         const data = typeof value === 'string' ? Buffer.from(value) : value
         // Stored entries let the single-file build reference the same already compressed assets.
-        return [prefix + '/' + name, /\.(mp3|webp|tgz)$/.test(name) ? [data, { level: 0 }] : data]
+        return [
+          (prefix ? prefix + '/' : '') + name,
+          /\.(mp3|webp|tgz)$/.test(name) ? [data, { level: 0 }] : data,
+        ]
       }),
     ),
-    { level: 6, mtime: new Date('2026-01-01T12:00:00Z') },
+    // ZIP stores wall-clock fields without a time zone. Use the same local
+    // fields everywhere so macOS and GitHub Actions produce identical bytes.
+    { level: 6, mtime: new Date(2026, 0, 1, 12, 0, 0) },
   )
 }
 function save(file, content) {
@@ -119,6 +124,30 @@ try {
   }
   save('luma-ui-skill.zip', zip('luma-ui', skill))
 
+  // Agent Skills discovery archives have SKILL.md at the root. The
+  // manual ZIP keeps its enclosing directory for convenient extraction.
+  const wellKnown = join(root, 'apps/site/public/.well-known/agent-skills')
+  mkdirSync(wellKnown, { recursive: true })
+  const direct = zip('', skill)
+  const description = Buffer.from(skill['SKILL.md'])
+    .toString('utf8')
+    .match(/^description: (.+)$/m)?.[1]
+  if (!description) throw new Error('Missing Skill description.')
+  const discovery = {
+    $schema: 'https://schemas.agentskills.io/discovery/0.2.0/schema.json',
+    skills: [
+      {
+        name: 'luma-ui',
+        description,
+        type: 'archive',
+        url: './luma-ui.zip',
+        digest: 'sha256:' + createHash('sha256').update(direct).digest('hex'),
+      },
+    ],
+  }
+  writeFileSync(join(wellKnown, 'luma-ui.zip'), direct)
+  writeFileSync(join(wellKnown, 'index.json'), JSON.stringify(discovery, null, 2) + '\n')
+
   // Keep npx self-contained. Installers and ZIP downloads use identical inputs.
   const cli = join(workspace, 'cli')
   mkdirSync(cli)
@@ -151,6 +180,7 @@ try {
   save(installer.filename, readFileSync(join(workspace, installer.filename)))
 
   const files = [
+    '.gitattributes',
     '.github/workflows/pages.yml',
     '.gitignore',
     '.npmrc',

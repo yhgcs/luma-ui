@@ -12,7 +12,16 @@ import {
 } from 'lucide-react'
 import { Button, Card, Checkbox, Segmented, Slider, Switch } from 'luma-kit-react'
 import { cases, caseURL } from './showcase/cases'
-import { Code, download, VERSION, CopyButton, UI_INSTALL, SKILL_INSTALL, GITHUB } from './shared'
+import {
+  Code,
+  download,
+  VERSION,
+  CopyButton,
+  UI_INSTALL,
+  SKILL_INSTALL,
+  SKILL_UPDATE,
+  GITHUB,
+} from './shared'
 import MotionPanel from '../../../skills/luma-ui/references/MotionPanel'
 import Starter from './Starter'
 import starter from './Starter?raw'
@@ -274,7 +283,9 @@ export function SkillPage() {
     ' 案例创建一个' +
     current.name +
     '，保留可操作的流程，验证手机布局和键盘操作后启动预览。'
-  const command = `node "\${CODEX_HOME:-$HOME/.codex}/skills/luma-ui/scripts/create-example.mjs" ${template} ./${template}-demo
+  const command = `skill="$HOME/.agents/skills/luma-ui"
+[ -f "$skill/SKILL.md" ] || skill="\${CODEX_HOME:-$HOME/.codex}/skills/luma-ui"
+node "$skill/scripts/create-example.mjs" ${template} ./${template}-demo
 cd ./${template}-demo
 npm install
 npm run dev`
@@ -299,7 +310,7 @@ npm run dev`
               <Download size={16} /> 下载 ZIP
             </a>
           </div>
-          <small>复制后在终端运行 · Node.js 18 或更高版本</small>
+          <small>复制后在终端运行 · 需要 Node.js 22.20+</small>
         </div>
         <div className="skill-example">
           <div className="skill-live">
@@ -330,7 +341,7 @@ npm run dev`
             label="安装方式"
             options={[
               { label: '首次安装', value: 'install' },
-              { label: '备份更新', value: 'update' },
+              { label: '更新版本', value: 'update' },
             ]}
             value={mode}
             onValueChange={setMode}
@@ -339,26 +350,31 @@ npm run dev`
         </div>
         <p aria-live="polite">
           {mode === 'install'
-            ? '在终端运行一条命令，装好 Skill、组件包和四个页面模板。已存在的文件会保留。'
-            : '先把可识别的旧版移到 Codex 目录的 skill-backups/，再安装新版。自定义修改保存在备份里。'}
+            ? '运行一条命令，装好 Skill、组件包和四个页面模板。如果已安装过，请选择「更新版本」。'
+            : '适用于通过 skills 命令安装的版本。若修改过本地文件，请先备份，再按终端提示更新 Luma UI。'}
         </p>
-        <Code mini title="Shell" code={SKILL_INSTALL + (mode === 'update' ? ' --update' : '')} />
+        <Code mini title="Shell" code={mode === 'update' ? SKILL_UPDATE : SKILL_INSTALL} />
         <p>
           安装完成后，在 Codex 新会话输入 <code>$luma-ui</code> 和你的需求。
         </p>
         <details>
           <summary>安装路径和离线安装</summary>
           <p>
-            默认目录为 <code>~/.codex/skills/luma-ui</code>。如果设置了 <code>CODEX_HOME</code>，则安装到{' '}
-            <code>$CODEX_HOME/skills/luma-ui</code>。
+            标准安装会把文件写入 <code>~/.agents/skills/luma-ui</code>
+            。安装器从官网读取索引并验证压缩包摘要。请只选择一种安装方式，避免重复加载。
           </p>
           <p>
-            离线时将{' '}
+            离线安装可将{' '}
             <a className="text-link" {...download('skill')}>
               Skill ZIP
             </a>{' '}
-            中的 <code>luma-ui</code> 文件夹解压到技能目录，避免覆盖现有文件。源码仓库中也可以运行{' '}
-            <code>npm ci</code> 和 <code>npm run skill:install</code>。
+            中的 <code>luma-ui</code> 文件夹解压到 <code>~/.codex/skills/</code> 或自定义的{' '}
+            <code>$CODEX_HOME/skills/</code>。请先备份同名目录。
+          </p>
+          <p>
+            已克隆仓库的用户可执行 <code>npm ci</code> 和 <code>npm run skill:install</code>
+            。使用这种方式升级时，<code>npm run skill:update</code> 会先把旧版移入 Codex 目录下的{' '}
+            <code>skill-backups/</code>。
           </p>
           <a
             href={GITHUB + '/tree/main/scripts'}

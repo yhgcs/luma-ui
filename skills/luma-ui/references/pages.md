@@ -5,14 +5,16 @@
 在工作区选一个新目录。官网 Skill 压缩包内已有组件和素材。若直接使用源码库中的脚本，先在仓库根目录运行 `npm ci` 和 `npm run bundle`。
 
 ```sh
-node "$HOME/.codex/skills/luma-ui/scripts/create-example.mjs" pulse ./pulse-demo
+skill="$HOME/.agents/skills/luma-ui"
+[ -f "$skill/SKILL.md" ] || skill="${CODEX_HOME:-$HOME/.codex}/skills/luma-ui"
+node "$skill/scripts/create-example.mjs" pulse ./pulse-demo
 cd pulse-demo
 npm install
 npm run build
 npm run dev
 ```
 
-按实际的 Skill 安装位置调整第一行。脚本只创建新目录，包含 Vite 入口、TypeScript 配置、依赖声明、样式、对应素材和 `vendor/` 下的本地组件包。框架与构建依赖仍需 npm 缓存或网络。生成后按用户需要改动功能和文案，交付时提供可操作的预览地址。
+示例适用于通过 skills 命令全局安装或放在 Codex 目录中的 Skill。若只在项目内安装，按实际路径调整 `skill`，例如 `.agents/skills/luma-ui`。脚本只创建新目录，包含 Vite 入口、TypeScript 配置、依赖声明、样式、对应素材和 `vendor/` 下的本地组件包。框架与构建依赖仍需 npm 缓存或网络。生成后按用户需要改动功能和文案，交付时提供可操作的预览地址。
 
 ## 在已有工程里复用
 
