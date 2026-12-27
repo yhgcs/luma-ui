@@ -6,6 +6,7 @@ coverage/
 *.log
 *.tsbuildinfo
 .vite/
+apps/site/public/preview.webp
 apps/site/public/downloads/
 apps/site/public/.well-known/agent-skills/
 playwright-report/

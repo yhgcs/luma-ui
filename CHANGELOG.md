@@ -2,7 +2,7 @@
 
 ## 0.2.0 · 首个公开版本
 
-- 在 GitHub 开源并提供交互官网。组件包名为 `luma-kit-react`，全局样式入口为 `luma-kit-react/style.css`。使用早期本地预览包的项目，需要同时替换依赖名、组件导入和样式路径。
+- 在 GitHub 开源并提供交互官网。组件包发布为 [luma-kit-react@0.2.0](https://www.npmjs.com/package/luma-kit-react/v/0.2.0)，全局样式入口为 `luma-kit-react/style.css`。使用早期本地预览包的项目，需要同时替换依赖名、组件导入和样式路径。
 - 新增支持一行命令安装的 Codex Skill、Agent Skills 发现索引和 SHA-256 校验。独立安装器支持重复安装检查和备份升级。
 
 - 新增 20 个组件，共 40 个。支持弹簧跟随、翻转卡片、手势卡组、数字滚动、旋钮、双端滑块、波形、照片对比和联动图表。

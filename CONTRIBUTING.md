@@ -26,5 +26,5 @@
 
 1. 在干净的检出目录执行 `npm ci`、`npm run check`。通过官网子路径测试组件详情、完整案例、Skill 安装和各项下载。
 2. 将 `apps/site/public/downloads/` 下当前版本的 `luma-kit-react-<version>.tgz` 用作待发布文件。先对该文件运行 `npm publish --dry-run --ignore-scripts --access public <文件路径>`，核对名称、版本、内容和完整性。
-3. 由授权维护者登录 npm，在确认新版本未占用后，对已检验的同一文件执行 `npm publish --ignore-scripts --access public <文件路径>`。按 npm 提示完成验证。不要把登录凭据写进仓库或构建日志。
+3. 由授权维护者登录 npm，在确认新版本未占用后，对已检验的同一文件执行 `npm stage publish --ignore-scripts --access public <文件路径>`。使用支持 [staged publishing](https://docs.npmjs.com/staged-publishing/) 的 npm CLI，在账号设置的 Staged Packages 确认包名、版本和校验值，再完成双重验证。也可按项目权限使用 `npm publish` 直接发布。不要把登录凭据写进仓库或构建日志。
 4. 通过 `npm view luma-kit-react@<version> dist.integrity` 对照发布结果，在独立项目从注册表安装验证后再标记发布。在 GitHub Release 附上组件包、Skill、独立工程、离线官网及对应的校验文件。

@@ -10,7 +10,7 @@ import {
 } from 'react'
 import { Check, Copy, Link2 } from 'lucide-react'
 import { Button } from 'luma-kit-react'
-import { homepage, repository, version } from '../../../packages/ui/package.json'
+import { homepage, name, repository, version } from '../../../packages/ui/package.json'
 import { asset } from './asset'
 import './syntax.css'
 
@@ -31,7 +31,8 @@ export function download(key: keyof typeof filenames) {
 }
 
 export const GITHUB = repository.url.replace(/^git\+|\.git$/g, '')
-export const UI_INSTALL = homepage + 'downloads/' + filenames.ui
+export const UI_INSTALL = name
+export const NPM = 'https://www.npmjs.com/package/' + name
 const skillsCLI = 'npx -y skills@1.12.2'
 export const SKILL_INSTALL = skillsCLI + ' add ' + homepage + ' -g -a codex -y'
 export const SKILL_UPDATE = skillsCLI + ' update luma-ui -g'

@@ -18,6 +18,7 @@ import {
   VERSION,
   CopyButton,
   UI_INSTALL,
+  NPM,
   SKILL_INSTALL,
   SKILL_UPDATE,
   GITHUB,
@@ -159,8 +160,11 @@ export function Docs() {
         </div>
         <Part section={chapters[0]}>
           <p>
-            在 React 项目根目录执行以下命令。支持 React 与 React DOM 18.2 以上的 18 系列和 19 系列，内置
-            TypeScript 类型。
+            在 React 项目根目录安装{' '}
+            <a href={NPM} className="text-link" target="_blank" rel="noopener noreferrer">
+              {UI_INSTALL}
+            </a>
+            。支持 React 与 React DOM 18.2+（18 系列）或 19.x，内置 TypeScript 类型。
           </p>
           <Segmented
             size="sm"

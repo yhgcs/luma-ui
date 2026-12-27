@@ -236,9 +236,18 @@ test('Skill install and update commands work at narrow widths', async ({
 test('documentation, theme editor, AI example and working downloads', async ({ page }) => {
   await go(page)
   await page.getByText('快速开始', { exact: true }).click()
-  await page.getByRole('radio', { name: 'pnpm', exact: true }).click()
-  await expect(page.locator('pre').first()).toContainText(
-    'pnpm add https://yhgcs.github.io/luma-ui/downloads/luma-kit-react-' + version + '.tgz',
+  for (const [tool, command] of Object.entries({
+    npm: 'npm install',
+    pnpm: 'pnpm add',
+    yarn: 'yarn add',
+    bun: 'bun add',
+  })) {
+    await page.getByRole('radio', { name: tool, exact: true }).click()
+    await expect(page.locator('pre').first()).toHaveText(command + ' luma-kit-react')
+  }
+  await expect(page.getByRole('link', { name: 'luma-kit-react', exact: true })).toHaveAttribute(
+    'href',
+    'https://www.npmjs.com/package/luma-kit-react',
   )
   await page.getByRole('button', { name: '松绿' }).click()
   await page.getByRole('slider', { name: '圆角' }).press('End')
@@ -283,6 +292,10 @@ test('documentation, theme editor, AI example and working downloads', async ({ p
   await expect(dialog.getByRole('link', { name: /在 GitHub 查看/ })).toHaveAttribute(
     'href',
     'https://github.com/yhgcs/luma-ui',
+  )
+  await expect(dialog.getByRole('link', { name: /在 npm 查看/ })).toHaveAttribute(
+    'href',
+    'https://www.npmjs.com/package/luma-kit-react',
   )
   const tgz = 'luma-kit-react-' + version + '.tgz'
   for (const [name, file] of [

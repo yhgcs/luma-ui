@@ -5,11 +5,12 @@ description: 用 Luma UI（luma-kit-react）搭建、迁移和检验 React 界�
 
 # Luma UI
 
-[在线组件与参数](https://yhgcs.github.io/luma-ui/#/components) · [完整应用](https://yhgcs.github.io/luma-ui/#/examples) · [安装与更新](https://yhgcs.github.io/luma-ui/#/skill) · [源码](https://github.com/yhgcs/luma-ui)
+[npm 包](https://www.npmjs.com/package/luma-kit-react) · [在线组件与参数](https://yhgcs.github.io/luma-ui/#/components) · [完整应用](https://yhgcs.github.io/luma-ui/#/examples) · [安装与更新](https://yhgcs.github.io/luma-ui/#/skill) · [源码](https://github.com/yhgcs/luma-ui)
 
 ## 选择入口
 
 - 要新建完整页面并以 Aural、Lenso、Pulse 或 Still 为起点，先读[页面案例](references/pages.md)。用 `node <技能目录>/scripts/create-example.mjs <shop|studio|pulse|focus> <新目录>` 生成需要的独立 React 19 项目。脚本只复制本地文件，目标必须是尚不存在的目录。随后使用项目包管理器安装、构建并在浏览器跑通业务流程。
+- 直接从源仓库复制的 Skill 缺少模板素材。需要独立项目时，从[官网](https://yhgcs.github.io/luma-ui/#/skill)安装完整 Skill，或在源码树中先运行 `npm ci` 和 `npm run bundle`。
 - 已有项目走下面的接入流程。借鉴案例时可从 `assets/examples/src/showcase` 选择所需源码，带上引用的辅助文件、素材和样式。避免替换宿主入口或锁文件。
 - 只需要一个组件，查[组件与主题参考](references/components.md)。涉及手势、进出场、数字滚动或图表，再读[动效与键盘](references/motion.md)和[可运行的联动示例](references/MotionPanel.tsx)。
 
@@ -17,8 +18,8 @@ description: 用 Luma UI（luma-kit-react）搭建、迁移和检验 React 界�
 
 1. 先读目标应用的入口、组件、锁文件和项目约定。确认用户想改的是页面、主题还是库本身，保留原有业务行为。仅需使用组件时，不修改组件库源码。
 2. 在目标应用目录运行 `node <本技能目录>/scripts/inspect.mjs .`。它只读取依赖和本地资源。先用工程已安装的版本，具体签名以该版本的类型声明为准。0.1.0 只有前 20 个基础组件，接入新组件前先核对版本和升级范围。源码仓库内的官网通过 workspace 和 Vite 别名使用本地实现。
-3. 目标工程未安装库且任务包含接入时，检查 React 与 React DOM 版本。0.2.0 的 40 个组件使用 React 18.2+ 的 18 系列或 React 19。优先使用技能自带 `assets/luma-kit-react-*.tgz`，在源码树工作时可在仓库根目录运行 `npm run bundle` 生成同一文件。缺少本地资源且任务允许联网时，可用 `npm install https://yhgcs.github.io/luma-ui/downloads/luma-kit-react-0.2.0.tgz` 或项目包管理器的等价命令。直接从仓库复制的 Skill 不含模板素材，先从官网安装完整包或在本仓库生成案例。
-4. 在独立项目，将压缩包复制到可随项目提交的相对路径，如 `vendor/`，保留文件并遵循其包管理器。例如 `npm install ./vendor/luma-kit-react-0.2.0.tgz`。不要将技能目录的绝对路径写进依赖或锁文件。安装前确认不会覆盖不同内容的同名文件。React 不兼容时不要强制升级或忽略 peer 依赖。
+3. 目标工程未安装库且任务包含接入时，检查 React 与 React DOM 版本。0.2.0 的 40 个组件使用 React 18.2+ 的 18 系列或 React 19。优先从 npm 安装 `luma-kit-react`，遵循项目的包管理器和版本约定。例如执行 `npm install luma-kit-react`，需要与本版示例一致时用 `luma-kit-react@0.2.0`。若发现项目使用旧的本地预览包，先确认迁移范围，连同依赖名、组件引用和样式路径一起迁移。
+4. 仅在离线环境或要求本地分发时，使用技能自带的 `assets/luma-kit-react-0.2.0.tgz`，源码树内可运行 `npm run bundle` 生成。将压缩包复制到可随项目提交的相对路径，如 `vendor/`，保留文件并遵循其包管理器。例如 `npm install ./vendor/luma-kit-react-0.2.0.tgz`。不要将技能目录的绝对路径写进依赖或锁文件。安装前确认不会覆盖不同内容的同名文件。React 不兼容时不要强制升级或忽略 peer 依赖。
 5. 从 `luma-kit-react` 命名导入，在框架允许的全局样式入口引入一次 `luma-kit-react/style.css`。使用状态与事件的 React Server Components 项目需要客户端边界。保留宿主路由、国际化、表单验证与数据请求。
 
 ## 组合与定制

@@ -1,19 +1,19 @@
 # Luma UI
 
-[交互官网](https://yhgcs.github.io/luma-ui/) · [组件目录](https://yhgcs.github.io/luma-ui/#/components) · [完整案例](https://yhgcs.github.io/luma-ui/#/examples) · [文档](https://yhgcs.github.io/luma-ui/#/docs) · [Codex Skill](https://yhgcs.github.io/luma-ui/#/skill)
+[交互官网](https://yhgcs.github.io/luma-ui/) · [npm](https://www.npmjs.com/package/luma-kit-react) · [组件目录](https://yhgcs.github.io/luma-ui/#/components) · [完整案例](https://yhgcs.github.io/luma-ui/#/examples) · [文档](https://yhgcs.github.io/luma-ui/#/docs) · [Codex Skill](https://yhgcs.github.io/luma-ui/#/skill)
 
 40 个基于 React 与 TypeScript 的开源组件，涵盖表单、动效、手势和图表。在线调整参数、复制实际运行的 TSX，或用配套 Skill 从四个完整应用开始。支持 React 18.2+ 和 19，附带类型声明与 CSS，运行时只需要 React 和 React DOM。
 
 40 accessible React components with live examples, four standalone applications and an installable Codex Skill. [MIT licensed](LICENSE).
 
-![Luma UI 官网预览](docs/preview.webp)
+[![Luma UI 官网预览](docs/preview.webp)](https://yhgcs.github.io/luma-ui/)
 
 ## 快速开始
 
 在已有 React 应用里安装组件库，按需导入组件，并在入口加载一次 `luma-kit-react/style.css`。
 
 ```sh
-npm install https://yhgcs.github.io/luma-ui/downloads/luma-kit-react-0.2.0.tgz
+npm install luma-kit-react
 ```
 
 使用 Codex 时，准备 Node.js 22.20+，即可在任意目录一键安装包含四个页面模板的 [Luma UI Skill](#安装-skill)。
@@ -47,7 +47,7 @@ npm run dev
 
 ## 体验四个应用
 
-![四个应用的交互入口](docs/examples.webp)
+[![四个应用的交互入口](docs/examples.webp)](https://yhgcs.github.io/luma-ui/#/examples)
 
 | 应用                                                                  | 可以动手试的操作                                                                                                               | 独立项目参数 |
 | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | ------------ |

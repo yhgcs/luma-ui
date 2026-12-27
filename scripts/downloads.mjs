@@ -85,6 +85,7 @@ function notices() {
 try {
   mkdirSync(out, { recursive: true })
   save('NOTICES.txt', notices())
+  writeFileSync(join(out, '../preview.webp'), bytes('docs/preview.webp'))
   const npmCli = process.env.npm_execpath
   const command = npmCli ? process.execPath : 'npm'
   const pack = [

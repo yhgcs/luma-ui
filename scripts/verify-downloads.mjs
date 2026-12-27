@@ -98,6 +98,7 @@ try {
     )
   }
   const source = archive('luma-ui-' + version)
+  equal(source, 'docs/preview.webp', readFileSync(join(downloads, '../preview.webp')))
   for (const [file, data] of source) {
     assert.equal(resolve(root, file), join(root, file))
     assert.ok(data.equals(readFileSync(join(root, file))), file)

@@ -10,6 +10,7 @@ import {
   Github,
   Menu,
   Moon,
+  Package,
   Search,
   Sparkles,
   Sun,
@@ -17,7 +18,7 @@ import {
   CornerDownLeft,
 } from 'lucide-react'
 import { Dialog } from 'luma-kit-react'
-import { Brand, Theme, VERSION, download, GITHUB } from './shared'
+import { Brand, Theme, VERSION, download, GITHUB, NPM, UI_INSTALL } from './shared'
 import { cases, caseURL } from './showcase/cases'
 import { catalog, matches } from './catalog'
 
@@ -146,6 +147,16 @@ export function Header({ route }: { route: string }) {
             <div>
               <strong>在 GitHub 查看</strong>
               <small>yhgcs/luma-ui · 源码、版本和反馈</small>
+            </div>
+            <ArrowUpRight size={17} />
+          </a>
+          <a href={NPM} target="_blank" rel="noopener noreferrer">
+            <Package size={20} />
+            <div>
+              <strong>在 npm 查看</strong>
+              <small>
+                {UI_INSTALL} · v{VERSION}
+              </small>
             </div>
             <ArrowUpRight size={17} />
           </a>
