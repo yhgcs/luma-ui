@@ -1,0 +1,15 @@
+node_modules/
+dist/
+coverage/
+.DS_Store
+*.local
+*.log
+*.tsbuildinfo
+.vite/
+apps/site/public/downloads/
+playwright-report/
+test-results/
+.env*
+!.env.example
+*.tgz
+*.dat
