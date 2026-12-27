@@ -1,0 +1,351 @@
+@layer luma {
+  :where(.lu-dial, .lu-range, .lu-swatches, .lu-rate, .lu-compare, .lu-waveform) {
+    max-width: 100%;
+    font: 500 14px/1.4 var(--lu-font);
+    color: var(--lu-ink);
+    -webkit-tap-highlight-color: transparent;
+  }
+  :where(.lu-dial, .lu-compare, .lu-waveform, .lu-range-rail) {
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: ew-resize;
+    position: relative;
+    isolation: isolate;
+  }
+  :where(.lu-compare, .lu-range [role='slider'], .lu-waveform):focus-visible,
+  .lu-swatch input:focus-visible + span,
+  .lu-rate input:focus-visible + svg {
+    outline: 3px solid var(--lu-accent-ink);
+    outline-offset: 3px;
+  }
+  :where(.lu-dial, .lu-waveform)[aria-disabled='true'],
+  .lu-range.lu-inactive,
+  .lu-swatch:has(:disabled),
+  .lu-rate label:has(:disabled) {
+    opacity: 0.47;
+    cursor: not-allowed;
+  }
+  .lu-dial {
+    width: var(--lu-dial-size);
+    aspect-ratio: 1;
+    touch-action: none;
+    cursor: grab;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .lu-dial[data-dragging] {
+    cursor: grabbing;
+  }
+  .lu-dial > svg {
+    width: 100%;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .lu-dial line {
+    transition: stroke 0.18s;
+  }
+  .lu-dial-cap {
+    width: 69%;
+    border-radius: 50%;
+    aspect-ratio: 1;
+    position: relative;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(153deg, var(--lu-panel) 12%, var(--lu-soft) 72%, var(--lu-line));
+    box-shadow:
+      0 10px 17px -7px #101a3460,
+      0 2px 4px #0606191a,
+      inset 0 2px 2px #fff5,
+      inset 0 -1px 2px #10162616,
+      0 0 0 1px color-mix(in srgb, var(--lu-line) 65%, transparent);
+    font-size: calc(var(--lu-dial-size) * 0.135);
+    font-weight: 640;
+    letter-spacing: -0.04em;
+    pointer-events: none;
+  }
+  .lu-dial-cap:before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle at 50% 10%,
+      var(--lu-dial-color, var(--lu-accent)) 3.4%,
+      transparent 4.7%
+    );
+    transform: rotate(var(--lu-dial-angle));
+    transition: transform 0.27s var(--lu-ease);
+  }
+  .lu-dial[data-dragging] .lu-dial-cap:before {
+    transition: none;
+  }
+  .lu-range {
+    width: 100%;
+    padding-inline: 11px;
+  }
+  .lu-range-rail {
+    height: 34px;
+    display: flex;
+    align-items: center;
+  }
+  .lu-inactive .lu-range-rail {
+    cursor: not-allowed;
+  }
+  .lu-range-rail:before,
+  .lu-range-rail > span:first-child {
+    position: absolute;
+    border-radius: 12px;
+    height: 6px;
+    pointer-events: none;
+  }
+  .lu-range-rail:before {
+    inset-inline: 0;
+    background: var(--lu-line);
+    content: '';
+  }
+  .lu-range-rail > span:first-child {
+    background: var(--lu-accent);
+  }
+  .lu-range [role='slider'] {
+    position: absolute;
+    width: 21px;
+    height: 21px;
+    background: white;
+    margin-inline-start: -10.5px;
+    border-radius: 50%;
+    box-shadow:
+      0 1px 6px #080d243f,
+      0 0 0 1px #06142b12;
+    transition: transform 0.18s;
+    z-index: 1;
+  }
+  .lu-range [role='slider']:focus {
+    z-index: 2;
+  }
+  .lu-range:not(.lu-inactive) [role='slider']:hover,
+  .lu-range-rail[data-dragging] [role='slider']:focus {
+    transform: scale(1.16);
+  }
+  .lu-swatches {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    --lu-size: 32px;
+  }
+  .lu-swatches.lu-lg {
+    --lu-size: 40px;
+  }
+  .lu-swatches.lu-sm {
+    --lu-size: 23px;
+    gap: 5px;
+  }
+  .lu-swatch {
+    width: calc(var(--lu-size) + 8px);
+    height: calc(var(--lu-size) + 8px);
+    border-radius: 50%;
+    display: grid;
+    position: relative;
+    place-items: center;
+    isolation: isolate;
+  }
+  .lu-swatch input,
+  .lu-rate input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+    z-index: 1;
+  }
+  .lu-swatch > span {
+    width: var(--lu-size);
+    height: var(--lu-size);
+    border-radius: 50%;
+    box-shadow:
+      inset 0 0 0 1px #0001,
+      inset 0 1px 3px #17202d24;
+    transition: transform 0.28s var(--lu-ease);
+  }
+  .lu-swatch::before {
+    position: absolute;
+    inset: 0;
+    content: '';
+    border-radius: 50%;
+    border: 2px solid var(--lu-ink);
+    opacity: 0;
+    transform: scale(0.54);
+    transition:
+      opacity 0.18s,
+      transform 0.39s cubic-bezier(0.18, 0.86, 0.31, 1.32);
+  }
+  .lu-swatch:has(input:checked)::before {
+    transform: none;
+    opacity: 1;
+  }
+  .lu-swatch:hover input:enabled:not(:checked) + span {
+    transform: scale(1.095);
+  }
+  .lu-swatch:active input:enabled + span {
+    transform: scale(0.86);
+  }
+  .lu-rate {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+  .lu-rate label {
+    display: grid;
+    place-items: center;
+    position: relative;
+    cursor: pointer;
+    min-width: 0;
+    color: var(--lu-dim);
+    flex: 1;
+    transition:
+      transform 0.2s,
+      color 0.19s;
+    padding-block: 4px;
+  }
+  .lu-rate label.lu-rated {
+    color: var(--lu-rate-color, #efa429);
+  }
+  .lu-rate label:hover:has(:enabled) {
+    transform: translateY(-2px);
+  }
+  .lu-rate svg {
+    border-radius: 5px;
+    max-width: 100%;
+  }
+  .lu-rate input:checked + svg {
+    animation: lu-star 0.43s var(--lu-ease);
+  }
+  @keyframes lu-star {
+    0% {
+      transform: rotate(-19deg) scale(0.65);
+    }
+    42% {
+      transform: rotate(9deg) scale(1.23);
+    }
+  }
+  .lu-compare {
+    width: 100%;
+    border-radius: var(--lu-radius);
+    overflow: hidden;
+    background: var(--lu-soft);
+    text-align: left;
+  }
+  .lu-compare-view {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    color: var(--lu-ink);
+    pointer-events: none;
+  }
+  .lu-compare-view > :is(img, canvas, video) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .lu-compare-view > span:last-child {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    padding: 4px 9px;
+    border-radius: 20px;
+    font: 500 11px var(--lu-font);
+    color: white;
+    background: #0b0b118c;
+    -webkit-backdrop-filter: blur(15px);
+    backdrop-filter: blur(15px);
+  }
+  .lu-compare-before {
+    clip-path: inset(0 calc(100% - var(--lu-split)) 0 0);
+  }
+  .lu-compare-before > span:last-child {
+    left: 10px;
+    right: auto;
+  }
+  .lu-compare-divider {
+    position: absolute;
+    height: 100%;
+    top: 0;
+    left: var(--lu-split);
+    margin-left: -1px;
+    width: 2px;
+    background: white;
+    box-shadow: 0 0 5px #0b102950;
+    pointer-events: none;
+  }
+  .lu-compare-divider > span {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    background: #fff;
+    color: #26262b;
+    border-radius: 50%;
+    translate: -50% -50%;
+    box-shadow: 0 4px 14px #0003;
+    transition: transform 0.3s var(--lu-ease);
+  }
+  .lu-compare:hover .lu-compare-divider > span {
+    transform: scale(1.09);
+  }
+  .lu-compare[data-dragging] .lu-compare-divider > span {
+    transform: scale(0.89);
+  }
+  .lu-waveform {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    border-radius: 6px;
+    color: var(--lu-accent);
+    gap: clamp(1px, 0.15vw, 3px);
+  }
+  .lu-waveform > span {
+    flex: 1;
+    max-width: 8px;
+    transform-origin: center;
+    border-radius: 12px;
+    background: currentColor;
+    opacity: 0.24;
+    transition:
+      transform 0.22s var(--lu-ease),
+      opacity 0.12s,
+      height 0.36s var(--lu-ease);
+    pointer-events: none;
+  }
+  .lu-waveform > span.lu-wave-played {
+    opacity: 1;
+  }
+  @media (forced-colors: active) {
+    .lu-swatch > span {
+      forced-color-adjust: none;
+    }
+    .lu-compare-divider,
+    .lu-range-rail > span:first-child,
+    .lu-wave-played {
+      background: Highlight;
+    }
+    .lu-range [role='slider'],
+    .lu-swatch::before {
+      border: 2px solid ButtonText;
+    }
+    .lu-rated svg {
+      color: Highlight;
+    }
+  }
+}

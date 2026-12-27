@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN" data-luma-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./mark.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta
+      name="description"
+      content="Luma UI 是一套可定制的开源 React 组件库。在线体验组件交互，调整参数、复制 TSX 示例，或配合 Luma UI Skill 搭建界面。"
+    />
+    <title>Luma UI · 开源 React 组件库</title>
+    <script>
+      try {
+        if (localStorage.getItem('luma-theme') === 'dark')
+          document.documentElement.dataset.lumaTheme = 'dark'
+      } catch {}
+    </script>
+  </head>
+  <body style="margin: 0">
+    <div id="root"></div>
+    <noscript>请启用 JavaScript，体验 Luma UI 的交互组件。</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

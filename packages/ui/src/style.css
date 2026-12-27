@@ -1,0 +1,973 @@
+@import './panels.css';
+@import './charts.css';
+@import './inputs.css';
+@import './motion.css';
+@layer luma {
+  :where(:root, [data-luma-theme='light']) {
+    --lu-font:
+      -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'PingFang SC',
+      'Microsoft YaHei', system-ui, sans-serif;
+    --lu-bg: #fff;
+    --lu-soft: #f4f5f7;
+    --lu-panel: #fff;
+    --lu-ink: #17181c;
+    --lu-muted: #636670;
+    --lu-line: #dfe1e6;
+    --lu-solid: #17181c;
+    --lu-on-solid: #fff;
+    --lu-accent: #0667d9;
+    --lu-on-accent: #fff;
+    --lu-accent-ink: #0058c1;
+    --lu-success: #087846;
+    --lu-danger: #bd2822;
+    --lu-warning: #965203;
+    --lu-switch-on: #29bf62;
+    --lu-dim: #c3c6cd;
+    --lu-glass: rgb(255 255 255 / 62%);
+    --lu-edge: rgb(255 255 255 / 79%);
+    --lu-lift: 0 12px 38px -8px rgb(31 43 75 / 15%), 0 2px 6px rgb(31 43 75 / 4%);
+    --lu-radius: 12px;
+    --lu-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  :where([data-luma-theme='dark']) {
+    --lu-bg: #111215;
+    --lu-soft: #26272c;
+    --lu-panel: #1c1d22;
+    --lu-ink: #f6f7fa;
+    --lu-muted: #afb1bb;
+    --lu-line: #40424b;
+    --lu-solid: #f7f8fa;
+    --lu-on-solid: #141519;
+    --lu-accent: #136cdd;
+    --lu-accent-ink: #80baff;
+    --lu-on-accent: #fff;
+    --lu-success: #64de99;
+    --lu-danger: #ff918e;
+    --lu-warning: #ffca76;
+    --lu-switch-on: #26b865;
+    --lu-dim: #5a5c64;
+    --lu-glass: rgb(17 24 39 / 63%);
+    --lu-edge: rgb(255 255 255 / 22%);
+    --lu-lift: 0 16px 46px -6px rgb(0 0 0 / 26%);
+    color-scheme: dark;
+  }
+  :where([data-luma-theme='light']) {
+    color-scheme: light;
+  }
+  :where(
+    .lu-button,
+    .lu-card,
+    .lu-badge,
+    .lu-avatar,
+    .lu-field,
+    .lu-toggle,
+    .lu-stepper,
+    .lu-segmented,
+    .lu-tabs,
+    .lu-accordion,
+    .lu-dialog,
+    .lu-toast,
+    .lu-tooltip,
+    .lu-calendar
+  ) {
+    color: var(--lu-ink);
+    font: 400 14px/1.5 var(--lu-font);
+    letter-spacing: normal;
+    text-align: start;
+    -webkit-font-smoothing: antialiased;
+  }
+  :where([class^='lu-'], [class*=' lu-'], [class^='lu-'] *, [class*=' lu-'] *) {
+    box-sizing: border-box;
+  }
+  :where(
+    .lu-button,
+    .lu-stepper button,
+    .lu-close,
+    .lu-segmented button,
+    .lu-tabs [role='tab'],
+    .lu-accordion-item > button,
+    .lu-calendar button
+  ) {
+    font: inherit;
+    color: inherit;
+    background: none;
+    padding: 0;
+    border: none;
+    margin: 0;
+    border-radius: 7px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      transform 0.2s var(--lu-ease),
+      background-color 0.18s,
+      color 0.18s,
+      opacity 0.18s,
+      box-shadow 0.2s;
+  }
+  :where(
+    .lu-button,
+    .lu-slider,
+    .lu-stepper button,
+    .lu-close,
+    .lu-segmented button,
+    .lu-tabs [role='tab'],
+    .lu-accordion-item > button,
+    .lu-calendar button
+  ):disabled,
+  .lu-toggle:has(input:disabled),
+  .lu-box:has(:disabled),
+  .lu-box:disabled {
+    opacity: 0.47;
+    cursor: not-allowed;
+  }
+  :where(
+    .lu-button,
+    .lu-slider,
+    .lu-stepper :is(button, input),
+    .lu-close,
+    .lu-segmented button,
+    .lu-tabs :is([role='tab'], [role='tabpanel']),
+    .lu-accordion-item > button,
+    .lu-calendar button
+  ):focus-visible,
+  .lu-toggle input:focus-visible + .lu-track {
+    outline: 3px solid var(--lu-accent-ink);
+    outline-offset: 3px;
+  }
+  .lu-sm {
+    --lu-h: 32px;
+    --lu-px: 12px;
+    --lu-text: 13px;
+  }
+  .lu-md {
+    --lu-h: 40px;
+    --lu-px: 17px;
+    --lu-text: 14px;
+  }
+  .lu-lg {
+    --lu-h: 48px;
+    --lu-px: 22px;
+    --lu-text: 16px;
+  }
+  .lu-neutral {
+    --lu-color: var(--lu-muted);
+  }
+  .lu-accent {
+    --lu-color: var(--lu-accent-ink);
+  }
+  .lu-success {
+    --lu-color: var(--lu-success);
+  }
+  .lu-warning {
+    --lu-color: var(--lu-warning);
+  }
+  .lu-danger {
+    --lu-color: var(--lu-danger);
+  }
+
+  .lu-button {
+    min-height: var(--lu-h);
+    gap: 0.52em;
+    padding: 6px var(--lu-px);
+    line-height: 1.2;
+    font-family: var(--lu-font);
+    font-size: var(--lu-text);
+    font-weight: 550;
+    white-space: nowrap;
+    border-radius: var(--lu-radius);
+    color: var(--lu-fg);
+    background: var(--lu-btn);
+    -webkit-font-smoothing: antialiased;
+  }
+  .lu-btn-primary {
+    --lu-fg: var(--lu-on-accent);
+    --lu-btn: var(--lu-accent);
+  }
+  .lu-btn-solid {
+    --lu-fg: var(--lu-on-solid);
+    --lu-btn: var(--lu-solid);
+  }
+  .lu-btn-secondary {
+    --lu-fg: var(--lu-ink);
+    --lu-btn: var(--lu-soft);
+  }
+  .lu-btn-ghost {
+    --lu-fg: var(--lu-ink);
+    --lu-btn: transparent;
+  }
+  .lu-btn-danger {
+    --lu-fg: white;
+    --lu-btn: #c22c28;
+  }
+  .lu-button.lu-pill {
+    border-radius: 999px;
+  }
+  @media (hover: hover) {
+    .lu-button:enabled:hover {
+      background: color-mix(in srgb, var(--lu-btn), var(--lu-fg) 9%);
+    }
+    .lu-button.lu-btn-ghost:enabled:hover {
+      background: var(--lu-soft);
+    }
+  }
+  .lu-button:enabled:active,
+  .lu-close:active,
+  .lu-stepper button:enabled:active {
+    transform: scale(0.96);
+  }
+  .lu-badge {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    padding: 4px 9px;
+    border-radius: 999px;
+    color: var(--lu-color);
+    font-size: 12px;
+    line-height: 1.3;
+    font-weight: 550;
+    background: color-mix(in srgb, var(--lu-color) 10%, var(--lu-bg));
+  }
+  .lu-badge.lu-dot::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .lu-card {
+    border-radius: calc(var(--lu-radius) * 1.7);
+    padding: 22px;
+    background: var(--lu-panel);
+  }
+  .lu-card-outline {
+    border: 1px solid var(--lu-line);
+  }
+  .lu-card-soft {
+    background: var(--lu-soft);
+  }
+  .lu-card-elevated {
+    box-shadow: var(--lu-lift);
+  }
+  .lu-card-glass {
+    background: var(--lu-glass);
+    border: 1px solid var(--lu-edge);
+    box-shadow:
+      inset 0 1px 1px rgb(255 255 255 / 16%),
+      var(--lu-lift);
+    -webkit-backdrop-filter: blur(28px) saturate(150%);
+    backdrop-filter: blur(28px) saturate(150%);
+  }
+  @supports not ((backdrop-filter: blur(2px)) or (-webkit-backdrop-filter: blur(2px))) {
+    .lu-card-glass {
+      background: var(--lu-panel);
+    }
+  }
+  .lu-avatar {
+    width: var(--lu-h);
+    height: var(--lu-h);
+    display: inline-grid;
+    place-items: center;
+    overflow: hidden;
+    background: color-mix(in srgb, var(--lu-accent-ink) 12%, var(--lu-panel));
+    color: var(--lu-accent-ink);
+    font-size: var(--lu-text);
+    font-weight: 600;
+    border-radius: 50%;
+  }
+  .lu-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .lu-progress {
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--lu-line);
+    overflow: hidden;
+  }
+  .lu-progress span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--lu-color);
+    transition: width 0.32s var(--lu-ease);
+  }
+  .lu-spinner {
+    display: inline-block;
+    vertical-align: middle;
+    width: 1.1em;
+    height: 1.1em;
+    border: 2px solid currentColor;
+    border-inline-end-color: transparent;
+    border-radius: 50%;
+    animation: lu-spin 0.75s linear infinite;
+  }
+  .lu-spinner.lu-sm {
+    font-size: 14px;
+  }
+  .lu-spinner.lu-md {
+    font-size: 20px;
+  }
+  .lu-spinner.lu-lg {
+    font-size: 30px;
+    border-width: 3px;
+  }
+  @keyframes lu-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .lu-field {
+    display: grid;
+    gap: 7px;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .lu-field label {
+    font-weight: 550;
+    font-size: 14px;
+  }
+  .lu-box {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    width: 100%;
+    height: var(--lu-h);
+    border: 1px solid var(--lu-line);
+    border-radius: var(--lu-radius);
+    padding: 0 12px;
+    color: var(--lu-ink);
+    background: var(--lu-panel);
+    font: inherit;
+    font-size: var(--lu-text, 14px);
+    transition:
+      box-shadow 0.2s,
+      border-color 0.2s;
+  }
+  .lu-box:focus-within {
+    border-color: var(--lu-accent-ink);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--lu-accent-ink) 16%, transparent);
+    outline: none;
+  }
+  .lu-box.lu-invalid {
+    border-color: var(--lu-danger);
+  }
+  .lu-box.lu-invalid:focus-within {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--lu-danger) 16%, transparent);
+  }
+  .lu-box:not(textarea) {
+    white-space: nowrap;
+  }
+  .lu-box :is(input, select) {
+    flex: 1 1 0%;
+    appearance: none;
+    min-width: 0;
+    width: 100%;
+    height: 100%;
+    background: none;
+    color: inherit;
+    outline: none;
+    border: 0;
+    border-radius: inherit;
+    padding: 0;
+    font: inherit;
+  }
+  .lu-box :disabled {
+    cursor: not-allowed;
+  }
+  .lu-hint {
+    font-size: 12px;
+    color: var(--lu-muted);
+  }
+  .lu-hint.lu-error {
+    color: var(--lu-danger);
+  }
+  textarea.lu-box {
+    padding: 10px 12px;
+    display: block;
+    height: auto;
+    min-height: 76px;
+    resize: vertical;
+  }
+  .lu-box :is(input, textarea)::placeholder,
+  textarea.lu-box::placeholder {
+    color: var(--lu-muted);
+    opacity: 1;
+  }
+  .lu-select {
+    padding: 0;
+    position: relative;
+  }
+  .lu-select select {
+    cursor: pointer;
+    padding: 0 12px;
+    padding-inline-end: 36px;
+  }
+  .lu-select svg {
+    position: absolute;
+    inset-inline-end: 12px;
+    pointer-events: none;
+  }
+  .lu-select option {
+    background: var(--lu-panel);
+    color: var(--lu-ink);
+  }
+  .lu-toggle {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+    min-height: 30px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .lu-toggle input {
+    width: var(--lu-track, 19px);
+    height: var(--lu-height, 19px);
+    opacity: 0;
+    position: absolute;
+    margin: 0;
+    inset-inline-end: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1;
+    cursor: inherit;
+  }
+  .lu-check input {
+    inset-inline-start: 0;
+    inset-inline-end: auto;
+  }
+  .lu-track {
+    display: inline-grid;
+    place-content: center;
+    flex-shrink: 0;
+    transition:
+      background-color 0.2s,
+      border-color 0.2s;
+  }
+  .lu-check .lu-track {
+    width: 19px;
+    height: 19px;
+    border-radius: 6px;
+    border: 1.25px solid var(--lu-dim);
+    background: var(--lu-panel);
+    color: var(--lu-on-accent);
+  }
+  .lu-check input:checked + .lu-track {
+    background: var(--lu-accent);
+    border-color: var(--lu-accent);
+  }
+  .lu-check svg {
+    opacity: 0;
+    transform: scale(0.6);
+    transition:
+      opacity 0.16s,
+      transform 0.28s var(--lu-ease);
+  }
+  .lu-check input:checked + .lu-track svg {
+    opacity: 1;
+    transform: none;
+  }
+  .lu-switch {
+    --lu-track: 44px;
+    --lu-height: 26px;
+    font-size: var(--lu-text);
+    justify-content: space-between;
+  }
+  .lu-switch.lu-sm {
+    --lu-track: 36px;
+    --lu-height: 22px;
+  }
+  .lu-switch.lu-lg {
+    --lu-track: 51px;
+    --lu-height: 31px;
+  }
+  .lu-switch .lu-track {
+    display: block;
+    padding: 2px;
+    width: var(--lu-track);
+    height: var(--lu-height);
+    border-radius: 100px;
+    background: var(--lu-dim);
+  }
+  .lu-switch .lu-track::after {
+    display: block;
+    content: '';
+    height: 100%;
+    width: calc(var(--lu-height) - 4px);
+    background: #fff;
+    border-radius: 100px;
+    box-shadow:
+      0 1px 4px #0003,
+      0 0 1px #0002;
+    transition:
+      transform 0.32s var(--lu-ease),
+      width 0.2s;
+  }
+  .lu-switch input:checked + .lu-track {
+    background: var(--lu-accent);
+  }
+  .lu-switch.lu-success input:checked + .lu-track {
+    background: var(--lu-switch-on);
+  }
+  .lu-switch input:checked + .lu-track::after {
+    transform: translateX(calc(var(--lu-track) - var(--lu-height)));
+  }
+  .lu-switch:dir(rtl) input:checked + .lu-track::after {
+    transform: translateX(calc(var(--lu-height) - var(--lu-track)));
+  }
+  .lu-slider {
+    --lu-slider-size: 20px;
+    --lu-slider-height: 6px;
+    --lu-slider-fg: var(--lu-accent);
+    --lu-slider-bg: var(--lu-line);
+    --lu-rail: linear-gradient(
+      to right,
+      var(--lu-slider-fg) var(--lu-fill),
+      var(--lu-slider-bg) var(--lu-fill)
+    );
+    appearance: none;
+    background: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    min-width: 0;
+    cursor: pointer;
+    height: 30px;
+    vertical-align: middle;
+    border-radius: 12px;
+    touch-action: pan-y;
+  }
+  .lu-slider:dir(rtl) {
+    --lu-rail: linear-gradient(
+      to left,
+      var(--lu-slider-fg) var(--lu-fill),
+      var(--lu-slider-bg) var(--lu-fill)
+    );
+  }
+  .lu-slider::-webkit-slider-runnable-track {
+    height: var(--lu-slider-height);
+    background: var(--lu-rail);
+    border-radius: 20px;
+  }
+  .lu-slider::-moz-range-track {
+    height: var(--lu-slider-height);
+    background: var(--lu-rail);
+    border-radius: 20px;
+  }
+  .lu-slider::-webkit-slider-thumb {
+    appearance: none;
+    background: white;
+    width: var(--lu-slider-size);
+    height: var(--lu-slider-size);
+    border-radius: 50%;
+    box-shadow:
+      0 1px 6px #0003,
+      0 0 1px #0003;
+    margin-top: calc((var(--lu-slider-height) - var(--lu-slider-size)) / 2);
+    transition: transform 0.22s;
+  }
+  .lu-slider::-moz-range-thumb {
+    background: white;
+    width: var(--lu-slider-size);
+    height: var(--lu-slider-size);
+    border: 0;
+    border-radius: 50%;
+    box-shadow:
+      0 1px 6px #0003,
+      0 0 1px #0003;
+    transition: transform 0.22s;
+  }
+  .lu-slider:enabled:active::-webkit-slider-thumb {
+    transform: scale(1.14);
+  }
+  .lu-slider:enabled:active::-moz-range-thumb {
+    transform: scale(1.14);
+  }
+  .lu-stepper {
+    display: inline-flex;
+    align-items: center;
+    border-radius: var(--lu-radius);
+    background: var(--lu-soft);
+    padding: 3px;
+  }
+  .lu-stepper input {
+    width: 3.5em;
+    font: inherit;
+    text-align: center;
+    appearance: textfield;
+    background: none;
+    color: inherit;
+    border: 0;
+    font-variant-numeric: tabular-nums;
+  }
+  .lu-stepper input::-webkit-inner-spin-button,
+  .lu-stepper input::-webkit-outer-spin-button {
+    appearance: none;
+  }
+  .lu-stepper button {
+    height: 33px;
+    width: 33px;
+    background: var(--lu-panel);
+    box-shadow: 0 1px 3px #0001;
+    font-size: 20px;
+    border-radius: calc(var(--lu-radius) * 0.77);
+  }
+
+  .lu-segmented {
+    display: inline-grid;
+    position: relative;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    isolation: isolate;
+    border-radius: var(--lu-radius);
+    background: var(--lu-soft);
+    padding: 3px;
+    min-height: var(--lu-h);
+    vertical-align: middle;
+    max-width: 100%;
+  }
+  .lu-stretch {
+    width: 100%;
+  }
+  .lu-segment-cursor {
+    position: absolute;
+    z-index: -1;
+    inset-block: 3px;
+    inset-inline-start: 3px;
+    width: calc((100% - 6px) / var(--lu-count));
+    border-radius: calc(var(--lu-radius) * 0.8);
+    background: var(--lu-panel);
+    box-shadow:
+      0 1px 4px #0002,
+      0 0 1px #0001;
+    transform: translateX(calc(var(--lu-index) * 100%));
+    transition: transform 0.32s var(--lu-ease);
+  }
+  .lu-segmented:dir(rtl) .lu-segment-cursor {
+    transform: translateX(calc(var(--lu-index) * -100%));
+  }
+  .lu-segmented button {
+    color: var(--lu-muted);
+    font-size: var(--lu-text);
+    white-space: nowrap;
+    padding: 3px var(--lu-px);
+    gap: 6px;
+    min-width: 0;
+    font-weight: 520;
+  }
+  .lu-segmented button[aria-checked='true'],
+  .lu-segmented button:enabled:hover {
+    color: var(--lu-ink);
+  }
+  .lu-tabs [role='tablist'] {
+    display: flex;
+    gap: 24px;
+    border-bottom: 1px solid var(--lu-line);
+  }
+  .lu-tabs [role='tab'] {
+    position: relative;
+    height: 42px;
+    font-weight: 550;
+    color: var(--lu-muted);
+  }
+  .lu-tabs [role='tab'][aria-selected='true'],
+  .lu-tabs [role='tab']:enabled:hover {
+    color: var(--lu-accent-ink);
+  }
+  .lu-tabs [role='tab']::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 2px;
+    border-radius: 4px;
+    transform: scaleX(0);
+    background: currentColor;
+    transition: transform 0.22s var(--lu-ease);
+  }
+  .lu-tabs [role='tab'][aria-selected='true']::after {
+    transform: scaleX(1);
+  }
+  .lu-tabs [role='tabpanel'] {
+    padding-top: 16px;
+  }
+  .lu-accordion-item {
+    border-block-end: 1px solid var(--lu-line);
+  }
+  .lu-accordion-item > button {
+    width: 100%;
+    text-align: start;
+    justify-content: space-between;
+    gap: 10px;
+    font-weight: 550;
+    padding: 15px 0;
+  }
+  .lu-accordion-item > button svg {
+    transition: transform 0.24s var(--lu-ease);
+    flex-shrink: 0;
+  }
+  .lu-accordion-item > button[aria-expanded='true'] svg {
+    transform: rotate(180deg);
+  }
+  .lu-accordion-item > [role='region'] {
+    padding: 0 0 16px;
+    color: var(--lu-muted);
+    animation: lu-enter 0.25s var(--lu-ease);
+  }
+
+  :root:has(.lu-dialog[open]) {
+    overflow: hidden;
+  }
+  .lu-dialog {
+    width: min(440px, calc(100vw - 32px));
+    border: 0;
+    background: var(--lu-panel);
+    color: var(--lu-ink);
+    padding: 0;
+    margin: auto;
+    border-radius: calc(var(--lu-radius) * 2);
+    box-shadow: 0 35px 110px #0003;
+    max-height: 88dvh;
+    overscroll-behavior: contain;
+  }
+  .lu-dialog[open] {
+    animation: lu-enter 0.28s var(--lu-ease);
+  }
+  .lu-dialog::backdrop {
+    background: rgb(15 20 32 / 33%);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+  .lu-dialog-body {
+    padding: 24px;
+  }
+  .lu-dialog-header,
+  .lu-dialog-footer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .lu-dialog-header {
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .lu-dialog-header h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 650;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+  .lu-dialog-description {
+    margin: 0 0 12px;
+    color: var(--lu-muted);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+  .lu-dialog-footer {
+    justify-content: flex-end;
+    margin-top: 24px;
+    flex-wrap: wrap;
+  }
+  .lu-close {
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--lu-soft);
+    color: var(--lu-muted);
+  }
+  .lu-close:hover {
+    color: var(--lu-ink);
+    background: var(--lu-line);
+  }
+  .lu-toast {
+    position: fixed;
+    inset: auto 0 max(28px, env(safe-area-inset-bottom));
+    z-index: 100;
+    margin-inline: auto;
+    width: fit-content;
+    max-width: calc(100% - 32px);
+    padding: 10px 12px 10px 17px;
+    border: 1px solid var(--lu-line);
+    border-radius: calc(var(--lu-radius) * 1.5);
+    background: var(--lu-panel);
+    box-shadow: var(--lu-lift);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    animation: lu-enter 0.26s var(--lu-ease);
+  }
+  .lu-toast > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .lu-toast::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--lu-color);
+    flex-shrink: 0;
+  }
+  .lu-tooltip {
+    display: inline-flex;
+    position: relative;
+  }
+  .lu-tooltip [role='tooltip'] {
+    position: absolute;
+    inset-inline-start: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: min(68vw, 260px);
+    background: var(--lu-solid);
+    color: var(--lu-on-solid);
+    padding: 6px 11px;
+    border-radius: 9px;
+    z-index: 10;
+    font: 500 12px/1.45 var(--lu-font);
+    box-shadow: var(--lu-lift);
+    overflow-wrap: anywhere;
+  }
+  .lu-tooltip-top {
+    bottom: calc(100% + 9px);
+  }
+  .lu-tooltip-bottom {
+    top: calc(100% + 9px);
+  }
+  .lu-tooltip [role='tooltip']::after {
+    content: '';
+    height: 10px;
+    position: absolute;
+    inset-inline: 0;
+  }
+  .lu-tooltip-top::after {
+    top: 100%;
+  }
+  .lu-tooltip-bottom::after {
+    bottom: 100%;
+  }
+  @keyframes lu-enter {
+    from {
+      opacity: 0;
+      transform: translateY(7px) scale(0.987);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .lu-calendar {
+    --lu-day: 32px;
+    max-width: 100%;
+    width: 278px;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .lu-calendar-header {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 8px;
+  }
+  .lu-calendar-header button {
+    min-width: 30px;
+    min-height: 30px;
+    border-radius: 40px;
+  }
+  .lu-calendar-header button:first-child {
+    font-weight: 650;
+    margin-inline-end: auto;
+    padding: 0 6px;
+    font-size: 1.08em;
+  }
+  .lu-calendar-header:dir(rtl) svg {
+    transform: scaleX(-1);
+  }
+  .lu-calendar [role='row'] {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    align-items: center;
+  }
+  .lu-calendar [role='columnheader'] {
+    font-size: 0.85em;
+    line-height: 2;
+    color: var(--lu-muted);
+    font-weight: 500;
+  }
+  .lu-calendar [role='gridcell'] {
+    display: grid;
+    place-items: center;
+    min-height: calc(var(--lu-day) + 1px);
+    min-width: 0;
+  }
+  .lu-calendar [role='gridcell'] button {
+    width: min(var(--lu-day), 100%);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    font-weight: 500;
+  }
+  .lu-calendar button:hover {
+    background: color-mix(in srgb, var(--lu-ink) 9%, transparent);
+  }
+  .lu-calendar [aria-current='date'] {
+    color: var(--lu-accent-ink);
+    font-weight: 700;
+  }
+  .lu-calendar [aria-selected='true'] button {
+    background: var(--lu-accent);
+    color: var(--lu-on-accent);
+  }
+  @media (max-width: 640px) {
+    .lu-box :is(input, select),
+    textarea.lu-box,
+    .lu-stepper input {
+      font-size: 16px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :is([class^='lu-'], [class*=' lu-'], [class^='lu-'] *, [class*=' lu-'] *) {
+      animation: none !important;
+      transition: none !important;
+    }
+    .lu-track::after {
+      transition: none !important;
+    }
+  }
+  @media (forced-colors: active) {
+    .lu-track,
+    .lu-button,
+    .lu-stepper button,
+    .lu-card,
+    .lu-badge,
+    .lu-slider,
+    .lu-dialog {
+      border: 1px solid ButtonText;
+    }
+    .lu-track::after {
+      background: ButtonText;
+    }
+    .lu-toggle input:checked + .lu-track,
+    .lu-segmented [aria-checked='true'],
+    .lu-calendar [aria-selected='true'] button {
+      outline: 2px solid Highlight;
+    }
+    .lu-progress span {
+      background: Highlight;
+    }
+  }
+}

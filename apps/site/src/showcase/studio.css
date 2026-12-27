@@ -1,0 +1,543 @@
+.le-app {
+  --lu-accent: #d7eeaa;
+  --lu-accent-ink: #daf6ac;
+  --lu-on-accent: #18200f;
+  --lu-line: #45464b;
+  --lu-panel: #2b2c31;
+  --lu-soft: #292a2e;
+  --lu-muted: #b1b1b9;
+  --le-head: 72px;
+  --le-pane: clamp(314px, 24vw, 370px);
+  background: #131416;
+  min-height: calc(100svh - var(--case-header));
+  font-size: 14px;
+}
+.le-header,
+.le-header h1,
+.le-history,
+.le-history button,
+.le-exports,
+.le-caption,
+.le-caption > div,
+.le-tray,
+.le-panel-head,
+.le-panel-head h2,
+.le-panel-head button,
+.le-param {
+  display: flex;
+  align-items: center;
+}
+.le-header {
+  height: var(--le-head);
+  padding: 0 clamp(18px, 2.6vw, 46px);
+  border-bottom: 1px solid #ffffff12;
+  background: #191a1d;
+}
+.le-header h1 {
+  gap: 9px;
+  font-size: 24px;
+  letter-spacing: -0.045em;
+}
+.le-header h1 svg {
+  color: var(--lu-accent);
+  stroke-width: 2;
+}
+.le-history {
+  gap: 6px;
+  margin-left: 26px;
+  border-left: 1px solid #ffffff26;
+  padding-left: 21px;
+}
+.le-history button {
+  width: 37px;
+  height: 37px;
+  justify-content: center;
+  border-radius: 50%;
+  color: #eee;
+}
+.le-history button:enabled:hover {
+  background: #ffffff13;
+}
+.le-app button:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+.le-exports {
+  gap: 18px;
+  margin-left: auto;
+}
+.le-exports .lu-menu-button {
+  padding-inline: 19px;
+  font-size: 14px;
+  border-radius: 40px;
+  box-shadow: none;
+  color: var(--lu-on-accent);
+  background: var(--lu-accent);
+}
+.le-exports .lu-menu-button:is(:hover, [aria-expanded='true']) {
+  background: #edffd1;
+}
+.le-workroom {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--le-pane);
+  min-height: calc(100svh - var(--case-header) - var(--le-head));
+}
+.le-work {
+  display: grid;
+  min-width: 0;
+  grid-template-rows: 72px minmax(280px, 1fr) 104px;
+  padding-inline: clamp(24px, 3.65vw, 78px);
+  align-self: start;
+  height: calc(100svh - var(--case-header) - var(--le-head));
+  min-height: 480px;
+  position: sticky;
+  top: var(--case-header);
+}
+.le-caption {
+  justify-content: space-between;
+  gap: 12px;
+}
+.le-caption > div:first-child {
+  min-width: 0;
+  gap: 14px;
+  flex-wrap: wrap;
+  line-height: 1.25;
+  row-gap: 3px;
+}
+.le-caption strong {
+  font-weight: 550;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.le-caption small {
+  color: var(--lu-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.le-caption .lu-segmented {
+  display: inline-grid;
+  flex-shrink: 0;
+  --lu-panel: #494b50;
+}
+.le-caption .lu-segmented button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.le-stage {
+  display: grid;
+  place-items: center;
+  container-type: size;
+  min-width: 0;
+  min-height: 0;
+}
+.le-frame {
+  width: min(100cqw, calc(100cqh * var(--le-ratio)));
+  aspect-ratio: var(--le-ratio);
+  animation: cs-lift 0.48s var(--lu-ease);
+  box-shadow: 0 9px 36px #03050833;
+  border-radius: 13px;
+}
+.le-frame .lu-compare,
+.le-frame > canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+.le-frame .lu-compare-view > span:last-child {
+  font-size: 12px;
+  top: 16px;
+  right: 16px;
+  padding: 5px 13px;
+}
+.le-frame .lu-compare-before > span:last-child {
+  left: 16px;
+  right: auto;
+}
+.le-frame .lu-compare-divider > span {
+  height: 39px;
+  width: 39px;
+}
+.le-tray {
+  justify-content: center;
+  gap: 14px;
+  max-width: 100%;
+  min-width: 0;
+}
+.le-tray button {
+  height: clamp(38px, 4.4vw, 57px);
+  aspect-ratio: 1.36;
+  min-width: 0;
+  position: relative;
+  border-radius: 9px;
+  transition: transform 0.4s var(--lu-ease);
+  background: var(--lu-soft);
+}
+.le-tray button[aria-pressed='true'] {
+  outline: 2px solid var(--lu-accent);
+  outline-offset: 3px;
+}
+.le-tray button:is(:focus-visible, :hover) {
+  transform: translateY(-3px);
+}
+.le-tray button:focus-visible {
+  outline: 3px solid #fff;
+}
+.le-tray img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+.le-tray .le-add {
+  border: 1px dashed #6e7076;
+  background: none;
+  color: #e3e4eb;
+}
+.le-inspect {
+  padding: 25px clamp(23px, 2vw, 35px);
+  background: #1d1e22;
+  border-left: 1px solid #ffffff0f;
+  display: flex;
+  flex-direction: column;
+}
+.le-panel-head,
+.le-param {
+  justify-content: space-between;
+}
+.le-panel-head h2 {
+  font-size: 17px;
+  gap: 9px;
+}
+.le-panel-head button {
+  font-size: 13px;
+  gap: 5px;
+  color: var(--lu-muted);
+  padding: 3px;
+}
+.le-panel-head button:enabled:hover {
+  color: white;
+}
+.le-histogram {
+  display: block;
+  isolation: isolate;
+  width: 100%;
+  height: clamp(48px, 8svh, 86px);
+  background: linear-gradient(to right, #ffffff12 1px, transparent 1px) 0/25% 100%;
+  border-bottom: 1px solid #ffffff28;
+  margin-top: 21px;
+}
+.le-histogram path {
+  mix-blend-mode: screen;
+}
+.le-inspect h3 {
+  font-size: 14px;
+  letter-spacing: 0;
+  font-weight: 500;
+  margin: 24px 0 12px;
+}
+.le-looks {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.le-looks button {
+  display: grid;
+  gap: 7px;
+  color: #c3c3c9;
+  font-size: 12px;
+}
+.le-looks button[aria-pressed='true'] {
+  color: var(--lu-accent);
+}
+.le-looks button span {
+  position: relative;
+  aspect-ratio: 1.1;
+  background: var(--lu-soft);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform 0.32s var(--lu-ease);
+}
+.le-looks button:active span {
+  transform: scale(0.94);
+}
+.le-looks button[aria-pressed='true'] span {
+  outline: 2px solid var(--lu-accent);
+  outline-offset: 2px;
+}
+.le-looks canvas {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+}
+.le-looks svg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  opacity: 0;
+  color: white;
+  filter: drop-shadow(0 2px 5px #000);
+  stroke-width: 3;
+}
+.le-looks button[aria-pressed='true'] svg {
+  opacity: 1;
+}
+.le-adjust {
+  display: grid;
+  gap: clamp(6px, 1.5svh, 19px);
+  border-top: 1px solid #ffffff1a;
+  padding-top: 18px;
+  margin: 20px 0 7px;
+}
+.le-param {
+  font-size: 13px;
+}
+.le-param button {
+  font-variant-numeric: tabular-nums;
+  color: #c5c5cb;
+  min-width: 38px;
+  line-height: 24px;
+  text-align: right;
+}
+.le-param button:hover {
+  color: var(--lu-accent);
+}
+.le-adjust .lu-slider {
+  display: block;
+  --lu-slider-size: 14px;
+  --lu-slider-height: 4px;
+  --lu-slider-fg: #ccced3;
+  height: 25px;
+}
+.le-adjust :nth-child(4) > .lu-slider {
+  --lu-rail: linear-gradient(to right, #89bafd, #ccc8c0, #fba05a);
+}
+.le-adjust .lu-range {
+  padding: 0 7px;
+  --lu-accent: #ccced3;
+}
+.le-adjust .lu-range [role='slider'] {
+  width: 14px;
+  height: 14px;
+  margin-inline-start: -7px;
+}
+.le-adjust .lu-range-rail {
+  height: 24px;
+}
+.le-adjust .lu-range-rail:before,
+.le-adjust .lu-range-rail > span:first-child {
+  height: 4px;
+}
+.le-inspect p {
+  margin-top: auto;
+  color: var(--lu-muted);
+  font-size: 12px;
+  padding-top: 10px;
+}
+@media (min-width: 921px) and (max-height: 840px) {
+  .le-app {
+    --le-head: 60px;
+  }
+  .le-inspect {
+    padding-block: 17px;
+  }
+  .le-histogram {
+    margin-top: 12px;
+    height: 48px;
+  }
+  .le-inspect h3 {
+    margin: 15px 0 10px;
+  }
+  .le-adjust {
+    gap: 6px;
+    margin-top: 12px;
+    padding-top: 12px;
+  }
+  .le-inspect p {
+    padding-top: 0;
+  }
+  .le-work {
+    grid-template-rows: 60px 1fr 88px;
+  }
+}
+@media (min-width: 921px) and (max-height: 730px) {
+  .le-histogram {
+    display: none;
+  }
+  .le-adjust {
+    gap: 4px;
+  }
+  .le-inspect {
+    padding-block: 14px;
+  }
+  .le-inspect p {
+    display: none;
+  }
+}
+@media (max-width: 920px) {
+  .le-app {
+    --le-head: 63px;
+  }
+  .le-header {
+    padding: 0 5vw;
+  }
+  .le-workroom {
+    display: block;
+  }
+  .le-work {
+    position: relative;
+    top: auto;
+    padding: 0 5vw;
+    height: auto;
+    grid-template-rows: 66px minmax(0, min(57svh, 61vw)) auto;
+    min-height: 0;
+  }
+  .le-tray {
+    gap: 12px;
+    padding: 20px 0;
+  }
+  .le-tray button {
+    height: auto;
+    width: 13%;
+    max-width: 82px;
+  }
+  .le-inspect {
+    padding: 24px 5vw 36px;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    column-gap: 5vw;
+    align-content: start;
+  }
+  .le-histogram {
+    margin-top: 14px;
+    height: 66px;
+  }
+  .le-adjust {
+    grid-column: 2;
+    grid-row: 1 / span 6;
+    border-top: none;
+    padding: 0;
+    margin: 0;
+    gap: 7px;
+  }
+  .le-looks {
+    gap: 9px;
+  }
+  .le-inspect p {
+    margin-top: 25px;
+    align-self: end;
+  }
+}
+@media (max-width: 610px) {
+  .le-import.lu-button {
+    display: none;
+  }
+  .le-app {
+    --le-head: 58px;
+  }
+  .le-header h1 {
+    font-size: 20px;
+    gap: 6px;
+  }
+  .le-header h1 svg {
+    width: 22px;
+  }
+  .le-history {
+    margin-left: 14px;
+    padding-left: 9px;
+    gap: 2px;
+  }
+  .le-history button {
+    width: 31px;
+  }
+  .le-exports .lu-menu-button {
+    padding: 9px 12px;
+    gap: 5px;
+    font-size: 13px;
+  }
+  .le-exports .lu-menu-button svg:first-child {
+    display: none;
+  }
+  .le-caption > div:first-child {
+    display: grid;
+  }
+  .le-caption small {
+    font-size: 11px;
+  }
+  .le-caption strong {
+    font-size: 13px;
+  }
+  .le-caption .lu-segmented button {
+    padding-inline: 10px;
+  }
+  .le-caption .lu-segmented svg {
+    display: none;
+  }
+  .le-frame .lu-compare-view > span:last-child {
+    font-size: 10px;
+    top: 10px;
+  }
+  .le-frame .lu-compare-divider > span {
+    width: 30px;
+    height: 30px;
+  }
+  .le-tray {
+    gap: 10px;
+  }
+  .le-tray button {
+    width: 16%;
+  }
+  .le-inspect {
+    display: block;
+    padding-top: 18px;
+  }
+  .le-inspect .le-histogram {
+    display: none;
+  }
+  .le-inspect h3 {
+    margin-top: 18px;
+  }
+  .le-looks {
+    gap: 14px;
+  }
+  .le-looks button span {
+    aspect-ratio: 1.25;
+  }
+  .le-adjust {
+    margin-top: 23px;
+    gap: 8px;
+  }
+  .le-adjust .lu-slider {
+    height: 32px;
+    --lu-slider-size: 18px;
+  }
+  .le-adjust .lu-range [role='slider'] {
+    width: 18px;
+    height: 18px;
+    margin-inline-start: -9px;
+  }
+}
+
+/* Keep the image visible while reaching the last color controls with a thumb. */
+@media (max-width: 610px) and (min-height: 540px) and (orientation: portrait) {
+  .le-work {
+    position: sticky;
+    top: var(--case-header);
+    z-index: 2;
+    background: #131416;
+    grid-template-rows: 58px min(34svh, 61vw) auto;
+  }
+  .le-tray {
+    padding-block: 14px;
+  }
+  .le-inspect :is(button, input, [role='slider']) {
+    scroll-margin-block-start: calc(min(34svh, 61vw) + 152px);
+  }
+}

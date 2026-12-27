@@ -1,0 +1,33 @@
+---
+name: luma-ui
+description: 用 Luma UI（luma-kit-react）搭建、迁移和检验 React 界面，包括动效控件、数据图表、主题、完整页面和独立案例工程。用于明确提到 Luma UI、$luma-ui、luma-kit-react 或已使用该依赖的项目。支持从 Aural 耳机商店、Lenso 调色台、Pulse 运动看板和 Still 专注播放器开始。避免用于无关的 UI 请求或同名视频工具。
+---
+
+# Luma UI
+
+[在线组件与参数](https://yhgcs.github.io/luma-ui/#/components) · [完整应用](https://yhgcs.github.io/luma-ui/#/examples) · [安装与更新](https://yhgcs.github.io/luma-ui/#/skill) · [源码](https://github.com/yhgcs/luma-ui)
+
+## 选择入口
+
+- 要新建完整页面并以 Aural、Lenso、Pulse 或 Still 为起点，先读[页面案例](references/pages.md)。用 `node <技能目录>/scripts/create-example.mjs <shop|studio|pulse|focus> <新目录>` 生成需要的独立 React 19 项目。脚本只复制本地文件，目标必须是尚不存在的目录。随后使用项目包管理器安装、构建并在浏览器跑通业务流程。
+- 已有项目走下面的接入流程。借鉴案例时可从 `assets/examples/src/showcase` 选择所需源码，带上引用的辅助文件、素材和样式。避免替换宿主入口或锁文件。
+- 只需要一个组件，查[组件与主题参考](references/components.md)。涉及手势、进出场、数字滚动或图表，再读[动效与键盘](references/motion.md)和[可运行的联动示例](references/MotionPanel.tsx)。
+
+## 接入已有工程
+
+1. 先读目标应用的入口、组件、锁文件和项目约定。确认用户想改的是页面、主题还是库本身，保留原有业务行为。仅需使用组件时，不修改组件库源码。
+2. 在目标应用目录运行 `node <本技能目录>/scripts/inspect.mjs .`。它只读取依赖和本地资源。先用工程已安装的版本，具体签名以该版本的类型声明为准。0.1.0 只有前 20 个基础组件，接入新组件前先核对版本和升级范围。源码仓库内的官网通过 workspace 和 Vite 别名使用本地实现。
+3. 目标工程未安装库且任务包含接入时，检查 React 与 React DOM 版本。0.2.0 的 40 个组件使用 React 18.2+ 的 18 系列或 React 19。优先使用技能自带 `assets/luma-kit-react-*.tgz`，在源码树工作时可在仓库根目录运行 `npm run bundle` 生成同一文件。缺少本地资源且任务允许联网时，可用 `npm install https://yhgcs.github.io/luma-ui/downloads/luma-kit-react-0.2.0.tgz` 或项目包管理器的等价命令。直接从仓库复制的 Skill 不含模板素材，先从官网安装完整包或在本仓库生成案例。
+4. 在独立项目，将压缩包复制到可随项目提交的相对路径，如 `vendor/`，保留文件并遵循其包管理器。例如 `npm install ./vendor/luma-kit-react-0.2.0.tgz`。不要将技能目录的绝对路径写进依赖或锁文件。安装前确认不会覆盖不同内容的同名文件。React 不兼容时不要强制升级或忽略 peer 依赖。
+5. 从 `luma-kit-react` 命名导入，在框架允许的全局样式入口引入一次 `luma-kit-react/style.css`。使用状态与事件的 React Server Components 项目需要客户端边界。保留宿主路由、国际化、表单验证与数据请求。
+
+## 组合与定制
+
+- 按 [组件与主题参考](references/components.md) 选用真实导出。需要联动开关、滑块、对话框、异步保存与错误处理时看 [通知设置示例](references/NotificationSettings.tsx)。缺少的业务组件可用语义 HTML 和现有原语组合，避免虚构导入。
+- 交互状态保留一个来源。受控组件读当前值并响应回调，非受控组件只传初始值。迁移时保留提交、取消、异常、禁用与恢复焦点行为。将模拟数据和真实保存区分开。
+- 优先在目标容器覆盖 `--lu-*` 变量，按需设置 `data-luma-theme="dark"` 或 `"light"`。复用现有主题来源。内容页优先用实色，玻璃面板要在实际背景上检查文字、焦点和禁用状态。
+- 新增库组件时同步 `packages/ui/src/components.ts` 的公开导出、样式、官网目录和参数、独立示例、属性说明、技能参考和测试。遵守该仓库的 CONTRIBUTING.md。
+
+## 验证
+
+运行目标工程已有的类型检查、相关测试与构建。操作实际发生变化的路径，检查窄屏溢出、键盘焦点、浅深色、减少动态效果以及错误恢复。确认压缩包能从其他工作目录安装。交付时说明接入位置、实现的状态，以及尚未实测的环境。

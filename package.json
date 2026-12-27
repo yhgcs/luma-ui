@@ -1,0 +1,54 @@
+{
+  "name": "luma-ui-workspace",
+  "private": true,
+  "version": "0.2.0",
+  "license": "MIT",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "dev": "npm run bundle && npm run dev -w @luma-kit/site",
+    "build": "npm run bundle && npm run verify:bundles && npm run typecheck && npm run build -w @luma-kit/site && node scripts/offline.mjs",
+    "offline": "npm run bundle && node scripts/offline.mjs",
+    "build:ui": "npm run build -w luma-kit-react",
+    "bundle": "npm run build:ui && node scripts/downloads.mjs",
+    "verify:bundles": "node scripts/verify-downloads.mjs",
+    "typecheck": "tsc --noEmit -p apps/site && tsc --noEmit -p tests",
+    "preview": "npm run preview -w @luma-kit/site",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "check": "npm run build && npm test && npm run test:e2e",
+    "skill:update": "npm run bundle && node scripts/install-skill.mjs --update",
+    "skill:install": "npm run bundle && node scripts/install-skill.mjs",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "@playwright/test": "1.55.0",
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/node": "^22.19.1",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "fflate": "^0.8.2",
+    "jsdom": "^27.4.0",
+    "prettier": "^3.7.4",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.0",
+    "vitest": "^4.0.0",
+    "axe-core": "^4.14.1"
+  },
+  "homepage": "https://yhgcs.github.io/luma-ui/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yhgcs/luma-ui.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yhgcs/luma-ui/issues"
+  }
+}

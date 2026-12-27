@@ -1,0 +1,57 @@
+{
+  "name": "luma-kit-react",
+  "version": "0.2.0",
+  "description": "Luma UI · Accessible, themeable React components and CSS tokens.",
+  "license": "MIT",
+  "keywords": [
+    "react",
+    "typescript",
+    "components",
+    "luma-ui",
+    "a11y"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "react-server": "./dist/index.js",
+      "browser": "./dist/components.js",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./style.css": "./dist/style.css",
+    "./package.json": "./package.json"
+  },
+  "peerDependencies": {
+    "react": "^18.2.0 || ^19.0.0",
+    "react-dom": "^18.2.0 || ^19.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p . && node build-css.mjs",
+    "prepack": "npm run build"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "homepage": "https://yhgcs.github.io/luma-ui/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yhgcs/luma-ui.git",
+    "directory": "packages/ui"
+  },
+  "bugs": {
+    "url": "https://github.com/yhgcs/luma-ui/issues"
+  }
+}

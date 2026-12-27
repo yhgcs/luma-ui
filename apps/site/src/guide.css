@@ -1,0 +1,443 @@
+.guide-layout {
+  max-width: 1080px;
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(46px, 6vw, 108px);
+  padding-bottom: 100px;
+}
+.contents {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: flex-start;
+  position: sticky;
+  top: calc(var(--header) + 64px);
+  color: var(--lu-muted);
+  font-size: 14px;
+}
+.contents strong {
+  color: var(--lu-ink);
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+.contents button:hover {
+  color: var(--lu-accent-ink);
+}
+.guide,
+.part {
+  min-width: 0;
+}
+.guide .page-intro {
+  padding: 62px 0 48px;
+  border-bottom: 1px solid var(--lu-line);
+}
+.guide .page-intro h1 {
+  font-size: clamp(40px, 4vw, 54px);
+}
+.part {
+  padding: 44px 0;
+  outline: none;
+}
+.part + .part {
+  border-top: 1px solid var(--lu-line);
+}
+.part h2 {
+  font-size: clamp(24px, 2.3vw, 32px);
+  margin-bottom: 20px;
+}
+.part > p,
+.install-skill p {
+  font-size: 16px;
+  line-height: 1.88;
+  color: var(--lu-muted);
+  text-wrap: pretty;
+}
+.part > * + *,
+.install-skill > * + *,
+.install-skill details > * + * {
+  margin-top: 18px;
+}
+.part .action {
+  font-size: 14px;
+  min-height: 43px;
+}
+.part > p code,
+.install-skill p code {
+  font: 0.87em/1.7 var(--mono);
+  overflow-wrap: anywhere;
+  background: var(--lu-soft);
+  color: var(--lu-ink);
+  padding: 3px 5px;
+  border-radius: 6px;
+}
+.part .code-mini {
+  margin-top: 14px;
+}
+.part .text-link,
+.install-skill .text-link {
+  font-size: 15px;
+  gap: 6px;
+}
+.part .text-link + .codebox {
+  margin-top: 18px;
+}
+.starter-preview {
+  display: grid;
+  place-items: center;
+  min-height: 150px;
+  border: 1px solid var(--lu-line);
+  border-radius: 17px;
+  background-image: radial-gradient(var(--lu-line) 0.8px, transparent 1px);
+  background-size: 15px 15px;
+}
+.starter-preview .lu-switch {
+  gap: 22px;
+}
+.builder {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 268px;
+  align-items: center;
+  gap: 20px;
+  background: var(--lu-soft);
+  border-radius: 20px;
+  padding: 28px;
+}
+.builder-demo {
+  display: grid;
+  place-items: center;
+}
+.builder-demo .lu-card {
+  display: grid;
+  gap: 20px;
+  width: min(100%, 250px);
+}
+.builder-panel {
+  border-inline-start: 1px solid var(--lu-line);
+  padding-left: 27px;
+}
+.builder-row,
+.builder-row > button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+}
+.builder-row > button {
+  gap: 6px;
+  color: var(--lu-muted);
+  font-size: 13px;
+}
+.builder-row > button:hover {
+  color: var(--lu-ink);
+}
+.builder-row > output {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.builder-row + .lu-slider {
+  margin-top: 8px;
+}
+.swatches {
+  display: flex;
+  gap: 13px;
+  margin: 16px 0 32px;
+}
+.swatches button {
+  display: grid;
+  place-items: center;
+  flex: 0 0 29px;
+  height: 29px;
+  border-radius: 50%;
+  transition: transform 0.2s;
+}
+.swatches button:hover {
+  transform: scale(1.09);
+}
+.guide-next {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--lu-soft);
+  padding: 22px 28px;
+  border-radius: 18px;
+  font-weight: 550;
+}
+.guide-next:hover {
+  color: var(--lu-accent-ink);
+}
+.skill-page {
+  padding-bottom: 104px;
+}
+.skill-intro {
+  padding-block: clamp(58px, 6.7vw, 92px);
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: clamp(42px, 6vw, 88px);
+  align-items: center;
+}
+.skill-copy h1 {
+  font-size: clamp(46px, 5.3vw, 76px);
+  line-height: 1.08;
+  letter-spacing: -0.062em;
+  font-weight: 700;
+}
+.skill-copy p {
+  max-width: 23em;
+  color: var(--lu-muted);
+  margin: 22px 0 32px;
+  font-size: clamp(17px, 1.56vw, 22px);
+  line-height: 1.65;
+}
+.skill-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  align-items: center;
+}
+.skill-actions .action {
+  min-width: 166px;
+}
+.skill-copy > small {
+  display: block;
+  margin-top: 16px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--lu-muted);
+}
+.skill-copy .text-link {
+  font-size: 15px;
+}
+.skill-example {
+  display: grid;
+  place-items: center;
+  background: url('/scenes/alpenglow.webp') center/cover;
+  min-height: 385px;
+  border-radius: 34px;
+}
+[data-luma-theme='dark'] .skill-example {
+  background-image: url('/scenes/aurora.webp');
+}
+.skill-live {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  grid-template-rows: auto 270px;
+  gap: 19px;
+  padding: 26px 0;
+  width: min(84%, 314px);
+}
+.skill-live .lu-segmented {
+  align-self: center;
+  --lu-radius: 22px;
+  --lu-soft: color-mix(in srgb, var(--lu-bg) 75%, transparent);
+  backdrop-filter: blur(18px);
+}
+.skill-live .lu-card {
+  width: 100%;
+  align-self: center;
+  animation: cs-lift 0.55s var(--lu-ease);
+}
+.skill-reading {
+  padding: 22px 12px;
+  text-align: center;
+  border-radius: 26px;
+}
+.skill-reading .lu-rings {
+  width: 128px !important;
+}
+.notifications {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 25px 28px 18px;
+  border-radius: 26px;
+}
+.notification-caption {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+  font-size: 18px;
+}
+.notification-caption i {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #e4484f;
+  color: white;
+}
+.notifications .lu-switch {
+  border-top: 1px solid #92929e45;
+  margin: 9px 0 4px;
+  padding-top: 16px;
+}
+.notifications .lu-slider {
+  margin-top: 0;
+}
+.prompt-section,
+.install-skill {
+  max-width: 800px;
+  margin-inline: auto;
+  padding-top: 54px;
+}
+.prompt-section h2,
+.install-skill h2 {
+  font-size: clamp(29px, 3vw, 40px);
+  letter-spacing: -0.05em;
+}
+.prompt-section > p {
+  color: var(--lu-muted);
+  margin: 12px 0 22px;
+}
+.skill-project-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 15px;
+  margin: 18px 0;
+  flex-wrap: wrap;
+}
+.skill-project-info .text-link {
+  font-size: 15px;
+}
+.prompt-example {
+  margin-top: 20px;
+  padding: 27px 26px 18px;
+  border-radius: 22px;
+  background: var(--lu-soft);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.prompt-example p {
+  line-height: 1.8;
+  align-self: flex-start;
+  animation: intro 0.32s var(--lu-ease);
+}
+.prompt-example .copy {
+  margin-top: 15px;
+  background: var(--lu-panel);
+}
+.install-skill {
+  border-top: 1px solid var(--lu-line);
+}
+.installer-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.install-skill summary {
+  cursor: pointer;
+  color: var(--lu-accent-ink);
+  width: fit-content;
+  font-size: 15px;
+  font-weight: 500;
+}
+.install-skill details[open] summary {
+  color: var(--lu-ink);
+}
+.install-skill .code-mini pre,
+.guide .code-mini pre {
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 980px) {
+  .guide-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    max-width: 800px;
+  }
+  .guide {
+    width: 100%;
+  }
+  .contents {
+    flex-direction: row;
+    position: static;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 36px;
+    font-size: 13px;
+  }
+  .contents strong {
+    display: none;
+  }
+  .guide .page-intro {
+    padding: 42px 0 32px;
+  }
+  .skill-intro {
+    gap: 26px;
+  }
+  .skill-example {
+    min-height: 335px;
+  }
+}
+@media (max-width: 740px) {
+  .skill-intro {
+    grid-template-columns: 1fr;
+    padding-block: 48px 18px;
+    gap: 38px;
+  }
+  .skill-example {
+    border-radius: 25px;
+    min-height: 320px;
+  }
+  .notifications {
+    padding-inline: 20px;
+  }
+  .guide-layout,
+  .skill-page {
+    padding-bottom: 68px;
+  }
+  .guide .lu-segmented.lu-sm button {
+    padding-inline: 7px;
+  }
+  .prompt-section .lu-segmented button {
+    padding-inline: 9px;
+  }
+  .skill-copy .action {
+    font-size: 15px;
+    padding-inline: 17px;
+  }
+  .prompt-example {
+    padding: 21px 20px 16px;
+  }
+  .builder {
+    grid-template-columns: 1fr;
+    gap: 29px;
+    padding: 24px 18px 16px;
+  }
+  .builder-panel {
+    padding: 0 0 21px;
+    border: none;
+  }
+  .swatches {
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+  .part > p,
+  .install-skill p {
+    font-size: 15px;
+  }
+
+  .codebox pre {
+    padding: 17px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 370px) {
+  .prompt-section .lu-segmented button {
+    font-size: 12px;
+    padding-inline: 5px;
+  }
+  .contents {
+    gap: 9px;
+  }
+}

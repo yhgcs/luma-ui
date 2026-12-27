@@ -1,0 +1,48 @@
+.codebox {
+  --syn-keyword: #9a2474;
+  --syn-value: #09623d;
+  --syn-attribute: #6b399c;
+  --syn-type: #005ca8;
+  --syn-note: #606572;
+  --syn-numeric: #984414;
+}
+[data-luma-theme='dark'] .codebox {
+  --syn-keyword: #ff93cc;
+  --syn-value: #93e7b4;
+  --syn-attribute: #d2a5ff;
+  --syn-type: #8dceff;
+  --syn-note: #b3b6bd;
+  --syn-numeric: #ffbd87;
+}
+.syntax-string,
+.syntax-attr-value,
+.syntax-selector {
+  color: var(--syn-value);
+}
+.syntax-keyword,
+.syntax-boolean {
+  color: var(--syn-keyword);
+}
+.syntax-class-name,
+.syntax-tag,
+.syntax-function {
+  color: var(--syn-type);
+}
+.syntax-attr-name,
+.syntax-property,
+.syntax-constant,
+.syntax-builtin {
+  color: var(--syn-attribute);
+}
+.syntax-punctuation,
+.syntax-comment,
+.syntax-operator {
+  color: var(--syn-note);
+}
+.syntax-number,
+.syntax-hexcode {
+  color: var(--syn-numeric);
+}
+.syntax-script {
+  color: var(--lu-ink);
+}

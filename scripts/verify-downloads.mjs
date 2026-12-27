@@ -1,0 +1,187 @@
+import { strict as assert } from 'node:assert'
+import { createHash } from 'node:crypto'
+import { spawnSync } from 'node:child_process'
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { unzipSync } from 'fflate'
+import { projects, publicFiles } from '../skills/luma-ui/scripts/projects.mjs'
+
+const root = fileURLToPath(new URL('../', import.meta.url))
+const { version } = JSON.parse(readFileSync(join(root, 'packages/ui/package.json'), 'utf8'))
+const downloads = join(root, 'apps/site/public/downloads')
+const name = 'luma-kit-react-' + version + '.tgz'
+const tgz = readFileSync(join(downloads, name))
+const work = mkdtempSync(join(tmpdir(), 'luma-bundle-test-'))
+const skill = join(work, 'skills/luma-ui')
+const installer = join(root, 'scripts/install-skill.mjs')
+const create = join(skill, 'scripts/create-example.mjs')
+
+// Compare the bytes a visitor receives with the real installed Skill and template output.
+function archive(prefix, filename = prefix) {
+  const zip = unzipSync(readFileSync(join(downloads, filename + '.zip')))
+  const entries = new Map()
+  for (const [path, data] of Object.entries(zip)) {
+    assert.ok(path.startsWith(prefix + '/') && !path.includes('\\') && !path.includes('..'), path)
+    const file = path.slice(prefix.length + 1)
+    assert.ok(
+      file &&
+        !file.startsWith('/') &&
+        !file.split('/').some((s) => ['node_modules', 'dist', '.git', '.env'].includes(s)),
+      file,
+    )
+    entries.set(file, Buffer.from(data))
+  }
+  return entries
+}
+function equal(entries, key, bytes) {
+  assert.ok(entries.get(key)?.equals(bytes), 'Missing or different content at ' + key)
+}
+function compareFiles(entries, dir, prefix = '') {
+  const files = []
+  for (const entry of readdirSync(join(dir, prefix), { withFileTypes: true })) {
+    const file = prefix + entry.name
+    if (entry.isDirectory()) files.push(...compareFiles(entries, dir, file + '/'))
+    else {
+      assert.ok(entry.isFile(), file)
+      equal(entries, file, readFileSync(join(dir, file)))
+      files.push(file)
+    }
+  }
+  return files
+}
+function compareAll(entries, dir) {
+  assert.deepEqual(compareFiles(entries, dir).sort(), Array.from(entries.keys()).sort())
+}
+function run(script, args = [], ok = true) {
+  const result = spawnSync(process.execPath, [script, ...args], {
+    cwd: work,
+    encoding: 'utf8',
+    env: { ...process.env, CODEX_HOME: work },
+  })
+  assert.equal(result.status, ok ? 0 : 1, result.stderr || result.stdout)
+}
+function runCLI(args, ok = true) {
+  const cli = join(downloads, 'luma-ui-skill-' + version + '.tgz')
+  const npm = process.env.npm_execpath
+  const result = spawnSync(
+    npm ? process.execPath : 'npm',
+    [
+      ...(npm ? [npm] : []),
+      'exec',
+      '--offline',
+      '--cache',
+      join(work, 'cache'),
+      '--yes',
+      '--',
+      'file:' + cli,
+      ...args,
+    ],
+    { cwd: work, encoding: 'utf8', env: { ...process.env, CODEX_HOME: join(work, 'cli') } },
+  )
+  assert.equal(result.status, ok ? 0 : 1, result.stderr || result.stdout)
+  return result.stdout.trim()
+}
+try {
+  const sums = readFileSync(join(downloads, 'SHA256SUMS'), 'utf8').trim().split('\n')
+  assert.equal(sums.length, Object.keys(projects).length + 5)
+  for (const line of sums) {
+    const [digest, file] = line.split('  ')
+    assert.match(file, /^[\w.-]+$/)
+    assert.equal(
+      createHash('sha256')
+        .update(readFileSync(join(downloads, file)))
+        .digest('hex'),
+      digest,
+      file,
+    )
+  }
+  const source = archive('luma-ui-' + version)
+  for (const [file, data] of source) {
+    assert.equal(resolve(root, file), join(root, file))
+    assert.ok(data.equals(readFileSync(join(root, file))), file)
+  }
+  for (const file of [
+    'package-lock.json',
+    'packages/ui/build-css.mjs',
+    'scripts/verify-downloads.mjs',
+    'scripts/skill-cli.mjs',
+    'scripts/skill-files.mjs',
+    '.github/workflows/pages.yml',
+    'skills/luma-ui/SKILL.md',
+    'apps/site/src/showcase/Showcase.tsx',
+    'tests/gallery.test.tsx',
+  ])
+    assert.ok(source.has(file), file)
+  const skillFiles = archive('luma-ui', 'luma-ui-skill')
+  equal(skillFiles, 'assets/' + name, tgz)
+  for (const [file, data] of skillFiles) {
+    if (file === 'LICENSE') equal(source, 'LICENSE', data)
+    else if (!file.startsWith('assets/')) equal(source, 'skills/luma-ui/' + file, data)
+  }
+  const fromCLI = join(work, 'cli/skills/luma-ui')
+  assert.equal(runCLI(['--version']), version)
+  runCLI(['--typo'], false)
+  assert.ok(!existsSync(fromCLI))
+  runCLI([])
+  compareAll(skillFiles, fromCLI)
+  runCLI([])
+  writeFileSync(join(fromCLI, 'saved.txt'), 'local changes')
+  runCLI([], false)
+  runCLI(['--update'])
+  compareAll(skillFiles, fromCLI)
+  const cliBackups = join(work, 'cli/skill-backups')
+  const versions = readdirSync(cliBackups)
+  assert.equal(versions.length, 1)
+  assert.equal(readFileSync(join(cliBackups, versions[0], 'luma-ui/saved.txt'), 'utf8'), 'local changes')
+  run(installer)
+  run(installer)
+  compareAll(skillFiles, skill)
+  const backupDir = join(work, 'skill-backups')
+  assert.ok(!existsSync(backupDir))
+  const marker = join(skill, 'SKILL.md')
+  const original = readFileSync(marker)
+  writeFileSync(marker, '# Unrelated directory')
+  run(installer, ['--update'], false)
+  assert.equal(readFileSync(marker, 'utf8'), '# Unrelated directory')
+  writeFileSync(marker, original)
+  writeFileSync(join(skill, 'saved.txt'), 'local changes')
+  run(installer, [], false)
+  assert.equal(readFileSync(join(skill, 'saved.txt'), 'utf8'), 'local changes')
+  run(installer, ['--update'])
+  compareAll(skillFiles, skill)
+  const backups = readdirSync(backupDir)
+  assert.equal(backups.length, 1)
+  compareAll(
+    new Map([...skillFiles, ['saved.txt', Buffer.from('local changes')]]),
+    join(backupDir, backups[0], 'luma-ui'),
+  )
+  run(create, ['unknown', 'unused'], false)
+  assert.ok(!existsSync(join(work, 'unused')))
+  for (const id of Object.keys(projects)) {
+    const examples = archive('luma-' + id + '-' + version)
+    const directory = join(work, id)
+    run(create, [id, id])
+    run(create, [id, id], false)
+    compareAll(examples, directory)
+    equal(examples, 'vendor/' + name, tgz)
+    assert.equal(
+      JSON.parse(examples.get('package.json').toString()).dependencies['luma-kit-react'],
+      'file:vendor/' + name,
+    )
+    for (const file of publicFiles(id)) {
+      equal(skillFiles, 'assets/examples/' + file, examples.get(file))
+      equal(source, 'apps/site/' + file, examples.get(file))
+    }
+  }
+  console.log(
+    'Verified',
+    source.size,
+    'source files, checksums, component archive, npx and ZIP install/backup and',
+    Object.keys(projects).length,
+    'standalone projects.',
+  )
+} finally {
+  rmSync(work, { recursive: true, force: true })
+}

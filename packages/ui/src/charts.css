@@ -1,0 +1,198 @@
+@layer luma {
+  .lu-number {
+    display: inline-flex;
+    vertical-align: baseline;
+    position: relative;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .lu-number > span[aria-hidden] {
+    display: inline-flex;
+    white-space: nowrap;
+    line-height: 1;
+  }
+  .lu-digit {
+    height: 1em;
+    overflow: hidden;
+    display: inline-block;
+    width: 1ch;
+    letter-spacing: normal;
+    line-height: 1;
+    text-align: center;
+  }
+  .lu-digit > span {
+    display: block;
+    width: 1ch;
+    line-height: 1;
+    white-space: pre;
+  }
+  .lu-digit > span:after {
+    content: '0\a 1\a 2\a 3\a 4\a 5\a 6\a 7\a 8\a 9\a 0\a 1\a 2\a 3\a 4\a 5\a 6\a 7\a 8\a 9\a 0\a 1\a 2\a 3\a 4\a 5\a 6\a 7\a 8\a 9';
+  }
+  .lu-rings {
+    max-width: 100%;
+    aspect-ratio: 1;
+    position: relative;
+    display: grid;
+    place-items: center;
+    isolation: isolate;
+  }
+  .lu-rings > svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+  }
+  .lu-rings-core {
+    z-index: 1;
+  }
+  .lu-arc {
+    transition:
+      stroke-dashoffset 0.78s var(--lu-ease),
+      opacity 0.3s;
+    animation: lu-arc-in 1.25s cubic-bezier(0.25, 0.76, 0.22, 1) backwards;
+  }
+  @keyframes lu-arc-in {
+    from {
+      stroke-dashoffset: 100;
+      opacity: 0;
+    }
+  }
+  .lu-trend,
+  .lu-heatmap {
+    font: 500 13px/1.4 var(--lu-font);
+    color: var(--lu-ink);
+    width: 100%;
+    min-width: 0;
+  }
+  .lu-trend-caption,
+  .lu-trend-ends {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    color: var(--lu-muted);
+  }
+  .lu-trend-caption strong {
+    color: var(--lu-ink);
+    font-weight: 620;
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+  }
+  .lu-trend-ends {
+    font-size: 11px;
+    direction: ltr;
+    margin-top: 7px;
+  }
+  .lu-trend-plot {
+    cursor: crosshair;
+    touch-action: pan-y;
+    user-select: none;
+    position: relative;
+    direction: ltr;
+    color: var(--lu-chart, var(--lu-accent));
+    margin: 9px 6px 0;
+    background: linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--lu-line) 60%, transparent) 1px,
+        transparent 1px
+      )
+      top/100% 25%;
+    outline-offset: 5px;
+  }
+  .lu-trend-plot:focus-visible {
+    outline: 3px solid var(--lu-accent-ink);
+    border-radius: 5px;
+  }
+  .lu-trend-plot svg {
+    pointer-events: none;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    position: absolute;
+    inset: 0;
+  }
+  .lu-curve {
+    animation: lu-curve-in 0.92s var(--lu-ease);
+  }
+  @keyframes lu-curve-in {
+    0% {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+    }
+    100% {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 0;
+    }
+  }
+  .lu-crosshair {
+    position: absolute;
+    pointer-events: none;
+    left: var(--lu-at);
+    top: 0;
+    height: 100%;
+    width: 1px;
+    background: color-mix(in srgb, currentColor 42%, transparent);
+  }
+  .lu-crosshair:before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: var(--lu-y);
+    transform: translate(-50%, -50%);
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: currentColor;
+    border: 3px solid var(--lu-panel);
+    box-shadow: 0 1px 6px #12152630;
+  }
+  .lu-heatmap {
+    display: grid;
+    grid-auto-flow: column;
+    gap: 4px;
+    isolation: isolate;
+  }
+  .lu-heat-cell {
+    aspect-ratio: 1;
+    min-width: 0;
+    position: relative;
+    border-radius: 24%;
+    background: color-mix(
+      in srgb,
+      var(--lu-chart, var(--lu-accent)) var(--lu-level),
+      color-mix(in srgb, var(--lu-muted) 13%, transparent)
+    );
+    transition:
+      transform 0.2s var(--lu-ease),
+      background-color 0.5s;
+    animation: lu-cell-in 0.45s var(--lu-ease) backwards;
+  }
+  .lu-heat-cell:hover {
+    transform: translateY(-2px) scale(1.12);
+    z-index: 2;
+  }
+  .lu-heat-cell[aria-pressed='true'] {
+    box-shadow:
+      0 0 0 1.5px var(--lu-panel),
+      0 0 0 3px var(--lu-ink);
+    z-index: 1;
+  }
+  @keyframes lu-cell-in {
+    from {
+      transform: scale(0.68);
+      opacity: 0;
+    }
+  }
+  @media (forced-colors: active) {
+    .lu-heat-cell,
+    .lu-rings svg,
+    .lu-trend-plot svg {
+      forced-color-adjust: none;
+    }
+    .lu-heat-cell[aria-pressed='true'] {
+      outline: 2px solid Highlight;
+    }
+  }
+}

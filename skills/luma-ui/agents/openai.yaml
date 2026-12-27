@@ -1,0 +1,4 @@
+interface:
+  display_name: 'Luma UI'
+  short_description: '用 Luma UI 的 40 个组件搭建动效界面，生成并验证四类完整 React 页面'
+  default_prompt: '用 $luma-ui 创建一个可运行的运动看板，联动活动圆环、趋势图和训练记录，验证键盘与窄屏交互。'
