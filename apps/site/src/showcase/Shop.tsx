@@ -1,4 +1,4 @@
-import { useCopy, nameStepper } from './copy'
+import { useCopy } from './copy'
 import { useState, useRef, useLayoutEffect } from 'react'
 import {
   Accordion,
@@ -336,8 +336,16 @@ export default function Shop() {
                       {stage === 1 ? ' × ' + line.units : ''}
                     </p>
                     {stage === 0 && (
-                      <div ref={copy.en ? nameStepper : undefined}>
+                      <div>
                         <Stepper
+                          labels={
+                            copy.en
+                              ? {
+                                  decrease: 'Decrease ' + name + copy('数量'),
+                                  increase: 'Increase ' + name + copy('数量'),
+                                }
+                              : undefined
+                          }
                           label={name + copy('数量')}
                           min={1}
                           max={9}

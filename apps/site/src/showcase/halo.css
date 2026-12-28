@@ -1,0 +1,386 @@
+.ha-app {
+  --ha-muted: #bcbabe;
+  --ha-line: #ffffff18;
+  background: #101012;
+  color: #faf9f6;
+}
+.ha-inner {
+  --g: clamp(20px, 3.6vw, 68px);
+  max-width: 1670px;
+  min-height: calc(100svh - var(--case-header));
+  margin: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(312px, 29vw, 388px);
+  padding-right: var(--g);
+  overflow: clip;
+}
+.ha-room {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--g);
+}
+.ha-app header,
+.ha-caption,
+.ha-room h1,
+.ha-panel header span,
+.ha-panel h3,
+.ha-mix,
+.ha-panel footer,
+.ha-actions,
+.ha-sequence,
+.ha-form-row {
+  display: flex;
+  align-items: center;
+}
+.ha-scene {
+  position: absolute;
+  inset: 0 -10% 0 -10%;
+  z-index: -1;
+  mask-image: linear-gradient(to right, transparent, black 12%, black 81%, transparent 100%);
+}
+.ha-lamp {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.ha-scene .ha-lamp {
+  transition: filter 0.55s ease;
+}
+.ha-scene[data-live='false'] .ha-lamp {
+  filter: brightness(0.72) saturate(0.5);
+}
+.ha-lamp stop {
+  transition: stop-color 0.46s;
+}
+.ha-scene .ha-lamp :is(ellipse, g) {
+  transition: opacity 0.28s;
+}
+.ha-room header {
+  gap: 20px;
+}
+.ha-room h1 {
+  gap: 9px;
+  font-size: 31px;
+  letter-spacing: -0.055em;
+}
+.ha-room h1 i {
+  width: 32px;
+  height: 17px;
+  border-radius: 50%;
+  border: 2.5px solid;
+  transform: rotate(-29deg);
+  box-shadow:
+    inset 0 0 7px #fffc,
+    0 0 8px #fff7;
+}
+.ha-room header span {
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: #e3e1df;
+  padding-left: 20px;
+  border-left: 1px solid #ffffff52;
+}
+.ha-caption {
+  align-items: end;
+  justify-content: space-between;
+  gap: 14px;
+  text-shadow: 0 1px 9px #000c;
+}
+.ha-caption h2 {
+  font-size: clamp(36px, 4.4vw, 70px);
+  font-weight: 530;
+  letter-spacing: -0.05em;
+  line-height: 1.18;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  animation: ha-lift 0.45s var(--lu-ease) both;
+}
+.ha-caption > div:first-child {
+  min-width: 0;
+}
+.ha-sequence {
+  font:
+    13px ui-monospace,
+    monospace;
+  letter-spacing: 0.025em;
+  gap: 11px;
+  color: #e6e4e2;
+  margin-bottom: 16px;
+}
+.ha-sequence i {
+  height: 1px;
+  width: 44px;
+  background: #ffffffa3;
+}
+.ha-sequence span {
+  font: 12px var(--lu-font);
+  margin-left: 4px;
+}
+.ha-actions {
+  gap: 10px;
+  margin-bottom: 7px;
+}
+.ha-actions button,
+.ha-reset {
+  background: #19181991;
+  backdrop-filter: blur(8px);
+  border: 1px solid #ffffff40;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  transition: background 0.3s;
+}
+.ha-actions button:hover,
+.ha-reset:hover {
+  background: #363439;
+}
+.ha-panel {
+  position: relative;
+  align-self: center;
+  padding: 25px 29px;
+  margin-block: 28px;
+  background: linear-gradient(122deg, #2b2a2dba, #202022f5 60%);
+  border-radius: 34px;
+  border: 1px solid #ffffff21;
+  box-shadow:
+    0 20px 60px #0002,
+    inset 0 1px #ffffff0c;
+  backdrop-filter: blur(24px);
+}
+.ha-panel header,
+.ha-panel .ha-mix {
+  justify-content: space-between;
+}
+.ha-panel h2 {
+  font-size: 24px;
+  font-weight: 590;
+}
+.ha-panel header span {
+  margin-top: 3px;
+  color: var(--ha-muted);
+  font-size: 13px;
+  gap: 9px;
+}
+.ha-panel header i {
+  height: 7px;
+  width: 7px;
+  border-radius: 50%;
+  box-shadow: 0 0 9px currentColor;
+  transition: background 0.42s;
+}
+.ha-controls {
+  border-block: 1px solid var(--ha-line);
+  margin-block: 19px;
+  padding-block: 22px;
+}
+.ha-mix {
+  gap: 20px;
+  justify-content: space-between;
+  padding-inline: 3%;
+}
+.ha-mix > div {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+}
+.ha-mix > div + div {
+  min-width: 68px;
+}
+.ha-panel h3 {
+  font: 550 14px/1.4 var(--lu-font);
+  letter-spacing: -0.015em;
+  gap: 7px;
+  color: #ecebee;
+}
+.ha-panel h3 span {
+  font-size: 13px;
+  font-weight: 450;
+  margin-left: auto;
+  color: var(--ha-muted);
+  max-width: 57%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ha-mix h3,
+.ha-aim h3 {
+  margin-bottom: 14px;
+}
+.ha-aim {
+  margin-top: 19px;
+}
+.ha-aim h3 span {
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+}
+.ha-aim .lu-xy {
+  background-color: #171719;
+  border: 1px solid #ffffff28;
+}
+.ha-panel .lu-coverflow {
+  --lu-radius: 12px;
+  padding-block: 17px 20px;
+}
+.ha-panel .lu-coverflow button[aria-pressed='true'] {
+  outline: 1px solid #fffc;
+  outline-offset: 3px;
+}
+.ha-panel footer {
+  gap: 13px;
+}
+.ha-panel footer > button + button {
+  flex: 1;
+}
+.ha-form-row {
+  gap: 12px;
+  margin-top: 22px;
+  justify-content: end;
+  flex-wrap: wrap;
+}
+@keyframes ha-lift {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@media (min-width: 761px) {
+  .ha-scene .ha-lamp {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    left: 0;
+    top: 0;
+  }
+  .ha-room {
+    overflow: clip;
+  }
+  .ha-inner {
+    min-height: min(1150px, calc(100svh - var(--case-header)));
+  }
+  .ha-scene {
+    width: min(120%, max(128svh, 1020px));
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+  }
+}
+@media (max-width: 1040px) {
+  .ha-inner {
+    --g: 24px;
+  }
+  .ha-panel {
+    padding: 24px;
+  }
+  .ha-mix {
+    padding: 0;
+  }
+  .ha-scene {
+    width: 134%;
+  }
+}
+@media (max-width: 760px) {
+  .ha-inner {
+    display: block;
+    padding-right: 0;
+    overflow: visible;
+    --g: 22px;
+  }
+  .ha-room {
+    position: sticky;
+    top: var(--case-header);
+    min-height: 270px;
+    height: min(45svh, 89vw, 480px);
+    z-index: 2;
+    overflow: clip;
+    background: #101012;
+    box-shadow: 0 10px 22px #101012bd;
+  }
+  .ha-scene {
+    width: 100%;
+    inset: 0;
+    mask-image: none;
+  }
+  .ha-room h1 {
+    font-size: 23px;
+  }
+  .ha-room h1 i {
+    width: 25px;
+    height: 14px;
+    border-width: 2px;
+  }
+  .ha-room header {
+    gap: 13px;
+  }
+  .ha-room header span {
+    padding-left: 13px;
+    font-size: 12px;
+  }
+  .ha-caption h2 {
+    font-size: 30px;
+  }
+  .ha-sequence {
+    margin-bottom: 6px;
+    gap: 7px;
+    font-size: 11px;
+  }
+  .ha-sequence i {
+    width: 23px;
+  }
+  .ha-actions {
+    gap: 6px;
+    margin-bottom: 0;
+  }
+  .ha-actions button {
+    width: 37px;
+    height: 37px;
+  }
+  .ha-panel {
+    max-width: 454px;
+    margin: 0 auto;
+    padding: 18px 26px 32px;
+    border-color: transparent;
+    background: none;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+  .ha-panel header {
+    scroll-margin-top: 50svh;
+  }
+  .ha-mix {
+    justify-content: space-around;
+  }
+  .ha-mix > div:first-child {
+    width: min(51vw, 172px);
+  }
+  .ha-panel :focus {
+    scroll-margin-top: calc(46svh + var(--case-header));
+  }
+}
+@media (min-width: 490px) and (max-width: 760px) {
+  .ha-scene {
+    left: 50%;
+    width: min(100%, 58svh);
+    transform: translateX(-50%);
+    mask-image: linear-gradient(90deg, transparent, black 15%, black 85%, transparent);
+  }
+}
+@media (max-height: 640px) and (max-width: 760px) {
+  .ha-room {
+    position: relative;
+    top: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ha-app *,
+  .ha-app .ha-lamp :is(ellipse, g, stop) {
+    animation: none !important;
+    transition: none !important;
+  }
+}

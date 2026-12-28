@@ -87,7 +87,9 @@ test('keyboard search has a focusable empty state and opens the right component'
   await expect(page).toHaveURL(/#\/components\/switch$/)
   await page.getByRole('button', { name: '搜索组件' }).click()
   await input.press('ArrowDown')
-  await expect(page.getByRole('listbox').getByRole('option', { selected: true })).toContainText('Card')
+  await expect(page.getByRole('listbox').getByRole('option', { selected: true })).toContainText(
+    catalog[1].name,
+  )
   await page.keyboard.press('Escape')
   await expect(page.getByRole('dialog')).toHaveCount(0)
 })
@@ -273,6 +275,10 @@ test('documentation, theme editor, AI example and working downloads', async ({ p
   )
   const templates = page.locator('.skill-projects')
   for (const [brand, id] of [
+    ['Halo', 'halo'],
+    ['Alto', 'alto'],
+    ['Forma', 'forma'],
+    ['Orbit', 'orbit'],
     ['Aural', 'shop'],
     ['Lenso', 'studio'],
     ['Still', 'focus'],

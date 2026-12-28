@@ -68,6 +68,139 @@
   z-index: -1;
   pointer-events: none;
 }
+.cs-halo {
+  background: #171419;
+}
+.cs-halo .ha-lamp {
+  width: 88%;
+  height: 100%;
+  position: absolute;
+  right: -14%;
+  mask-image: linear-gradient(90deg, transparent, #000 36%);
+  transition: transform 0.7s var(--lu-ease);
+}
+.cs-halo:hover .ha-lamp {
+  transform: scale(1.045);
+}
+.cs-strip .cs-halo .ha-lamp {
+  width: 105%;
+  right: -25%;
+  height: 96%;
+  bottom: -4%;
+  mask-image: linear-gradient(180deg, transparent, #000 40%);
+}
+.cs-alto {
+  color: #102d3a;
+  background: linear-gradient(180deg, #c8e1e8, #e1eff0);
+}
+.cs-alto .al-panorama {
+  width: 145%;
+  height: 74%;
+  position: absolute;
+  right: -15%;
+  bottom: 0;
+  mask-image: linear-gradient(180deg, transparent, #000 28%);
+}
+.cs-alto .al-train {
+  animation: none;
+  transition: transform 1.4s var(--lu-ease);
+  transform: translateX(-125px);
+}
+.cs-alto:hover .al-train {
+  transform: translateX(-28px);
+}
+.cs-strip .cs-alto .al-panorama {
+  width: 165%;
+  height: 85%;
+  right: -28%;
+}
+.cs-forma {
+  color: #221e34;
+  background: radial-gradient(circle at 80% 73%, #b6a7f7, #e6e1fb 76%);
+}
+.cs-posters {
+  position: absolute;
+  width: 42%;
+  right: 4%;
+  height: 100%;
+  top: 12%;
+  transform: rotate(12deg);
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+}
+.cs-posters > div {
+  position: absolute;
+  width: 100%;
+  aspect-ratio: 4/5;
+  box-shadow: 0 10px 5cqw #24064a36;
+  transform-origin: 50% 95%;
+  transition: transform 0.64s var(--lu-ease);
+}
+.cs-posters svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.cs-posters > div b {
+  position: absolute;
+  top: 13%;
+  left: 16%;
+  font-size: 13cqw;
+  letter-spacing: -0.08em;
+  line-height: 1;
+  transform: rotate(-8deg);
+  font-weight: 900;
+}
+.cs-posters > div:nth-child(2) b {
+  color: #fff;
+}
+.cs-posters > div:first-child {
+  transform: rotate(-21deg);
+}
+.cs-posters > div:nth-child(2) {
+  transform: rotate(-11deg);
+}
+.cs-forma:hover .cs-posters > div:first-child {
+  transform: rotate(-29deg);
+}
+.cs-forma:hover .cs-posters > div:nth-child(2) {
+  transform: rotate(-14deg);
+}
+.cs-forma:hover .cs-posters > div:last-child {
+  transform: rotate(6deg);
+}
+.cs-strip .cs-posters {
+  width: 56%;
+  right: 8%;
+  top: 11%;
+}
+.cs-strip .cs-posters > div b {
+  font-size: 16cqw;
+}
+.cs-orbit {
+  background: linear-gradient(145deg, #221b48, #6447a8 61%, #e9a295);
+}
+.cs-orbit .or-system {
+  position: absolute;
+  width: 92%;
+  height: auto;
+  right: -13%;
+  top: -2%;
+  transition: transform 0.8s var(--lu-ease);
+}
+.cs-orbit:hover .or-system {
+  transform: rotate(7deg) scale(1.04);
+}
+.cs-strip .cs-orbit .or-system {
+  width: 105%;
+  top: -1%;
+  right: -16%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cs-grid .cs-tile .cs-visual * {
+    transition: none;
+    animation: none;
+  }
+}
 .cs-shop {
   background: radial-gradient(ellipse at 64% 18%, #fffefb, #e6e2dd 84%);
   color: #22201f;

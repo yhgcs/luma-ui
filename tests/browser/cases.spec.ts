@@ -18,11 +18,12 @@ test.beforeEach(({ page }) => {
     throw Error(e.message)
   })
 })
-test('case gallery, real source files and deep links work across all four apps', async ({ page }) => {
+test('case gallery, real source files and deep links work across all eight apps', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('link', { name: '页面案例', exact: true }).click()
-  await expect(page.locator('.cs-tile')).toHaveCount(4)
-  await page.getByRole('link', { name: /耳机商店.*Aural/ }).click()
+  test.setTimeout(90000)
+  await expect(page.locator('.cs-tile')).toHaveCount(8)
+  await page.getByRole('link', { name: /灯光实验室.*Halo/ }).click()
   for (const [i, item] of cases.entries()) {
     if (i) {
       await page.getByRole('button', { name: /切换案例/ }).click()
@@ -276,6 +277,20 @@ test('mobile apps support touch and reduced motion', async ({ page }) => {
     } else if (id === 'pulse') {
       await control(page, '前一天').click()
       await expect(control(page, '回到今天')).toBeVisible()
+    } else if (id === 'halo') {
+      await control(page, '台灯电源').click()
+      await expect(control(page, '台灯电源')).toHaveAttribute('aria-pressed', 'false')
+    } else if (id === 'alto') {
+      await page.locator('.lu-seat-row button:enabled').first().click()
+      await expect(page.locator('.lu-slide button')).toBeEnabled()
+    } else if (id === 'forma') {
+      await expect(control(page, '播放')).toBeVisible()
+      await page.getByRole('radio', { name: '弧形' }).click()
+      await expect(page.getByRole('radio', { name: '弧形' })).toBeChecked()
+    } else if (id === 'orbit') {
+      await control(page, '新建任务').click()
+      await expect(page.getByRole('dialog')).toBeVisible()
+      await page.keyboard.press('Escape')
     } else {
       await control(page, '播放音乐').click()
       await expect(page.locator('.st-sticker img')).toHaveCSS('animation-name', 'none')

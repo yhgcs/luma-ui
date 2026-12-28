@@ -25,6 +25,8 @@ import {
   SKILL_UPDATE,
   GITHUB,
 } from './shared'
+import LightPanel from '../../../skills/luma-ui/references/LightPanel'
+import lightPanel from '../../../skills/luma-ui/references/LightPanel?raw'
 import MotionPanel from '../../../skills/luma-ui/references/MotionPanel'
 import Starter from './Starter'
 import starter from './Starter?raw'
@@ -152,6 +154,7 @@ const chapters = [
   { id: 'example', name: '第一个组件' },
   { id: 'theming', name: '定制主题' },
   { id: 'language', name: '语言与日期' },
+  { id: 'light', name: '多组件联动' },
   { id: 'dev', name: '本地开发' },
 ]
 function LocaleExample() {
@@ -259,6 +262,41 @@ export function Docs() {
         </Part>
         <Part section={chapters[4]}>
           <p>
+            {t(
+              '试着关灯再打开。父组件分别保存开关、色相与饱和度、亮度，关闭时只禁用控件，因此能保留上次的调节结果。',
+            )}
+          </p>
+          <LightPanel
+            labels={{
+              power: t('台灯电源'),
+              hue: t('色相'),
+              saturation: t('饱和度'),
+              color: t('色彩'),
+              level: t('亮度'),
+            }}
+          />
+          <p>{t('按 Tab 分别聚焦色相和饱和度，按方向键微调。推子也支持 Home 和 End。')}</p>
+          <a className="text-link" href="#/examples/halo">
+            {t('在 Halo 中体验场景保存')}
+            <ChevronRight size={16} />
+          </a>
+          <Code
+            title="LightPanel.tsx"
+            code={
+              t.en
+                ? lightPanel.trim()
+                : lightPanel
+                    .trim()
+                    .replace("'Power'", "'台灯电源'")
+                    .replace("'Hue'", "'色相'")
+                    .replace("'Saturation'", "'饱和度'")
+                    .replace("'Color'", "'色彩'")
+                    .replace("'Intensity'", "'亮度'")
+            }
+          />
+        </Part>
+        <Part section={chapters[5]}>
+          <p>
             {t('使用 Node.js 20.19+ 或 22.12+。克隆')}{' '}
             <a className="text-link" href={GITHUB} target="_blank" rel="noopener noreferrer">
               {t('GitHub 仓库')}
@@ -344,10 +382,10 @@ export function SkillPage() {
   const t = useT()
   const [task, setTask] = useState('motion')
   const [mode, setMode] = useState('install')
-  const [template, pick] = useState('pulse')
+  const [template, pick] = useState<string>(cases[0].id)
   const current = cases.find((c) => c.id === template)!
   const projectPrompt = t.en
-    ? `Use $luma-ui to build a ${t(current.name).toLowerCase()} from the ${current.brand} example. Keep the full flow interactive. Check the mobile layout and keyboard controls, then start a preview.`
+    ? `Use $luma-ui to build a page based on ${current.brand} (${t(current.name).toLowerCase()}). Keep the full flow interactive. Check the mobile layout and keyboard controls, then start a preview.`
     : '用 $luma-ui 从 ' +
       current.brand +
       ' 案例创建一个' +
@@ -370,9 +408,9 @@ npm run dev`
           </span>
           <h1>Luma UI Skill</h1>
           <p>
-            {t('让 Codex 用 40 个组件搭建交互界面，')}
+            {t('让 Codex 用 60 个组件搭建交互界面，')}
             <br />
-            {t('或从四个完整的页面案例开始。')}
+            {t('或从八个完整的页面案例开始。')}
           </p>
           <div className="skill-actions">
             <CopyButton label={t('复制安装命令')} code={SKILL_INSTALL} primary />
@@ -420,7 +458,7 @@ npm run dev`
         </div>
         <p aria-live="polite">
           {mode === 'install'
-            ? t('运行一条命令，装好 Skill、组件包和四个页面模板。如果已安装过，请选择「更新版本」。')
+            ? t('运行一条命令，装好 Skill、组件包和八个页面模板。如果已安装过，请选择「更新版本」。')
             : t(
                 '适用于通过 skills 命令安装的版本。若修改过本地文件，请先备份，再按终端提示更新 Luma UI。',
               )}
@@ -481,12 +519,20 @@ npm run dev`
         <p>
           {t('安装 Skill 后，选择案例并在新目录中生成独立的 React 项目。以下命令适用于 macOS 与 Linux。')}
         </p>
-        <Segmented
-          label={t('选择页面模板')}
-          value={template}
-          options={cases.map((c) => ({ label: c.brand, value: c.id }))}
-          onValueChange={pick}
-        />
+        <div className="template-pick" role="radiogroup" aria-label={t('选择页面模板')}>
+          {cases.map((c) => (
+            <label key={c.id}>
+              <input
+                type="radio"
+                name="template"
+                checked={c.id === template}
+                onChange={() => pick(c.id)}
+              />
+              <c.icon size={18} />
+              {c.brand}
+            </label>
+          ))}
+        </div>
         <div className="skill-project-info">
           <span>{t(current.description)}</span>
           <a className="text-link" href={caseURL(current)}>

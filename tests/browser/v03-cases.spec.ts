@@ -1,0 +1,182 @@
+import { test, expect, type Page, type Locator } from '@playwright/test'
+import { readFileSync } from 'node:fs'
+import { cases } from '../../apps/site/src/showcase/cases'
+import { additions } from '../../apps/site/src/catalog'
+
+const button = (page: Page | Locator, name: string) => page.getByRole('button', { name, exact: true })
+
+test.beforeEach(async ({ page }) => {
+  page.on('pageerror', (e) => {
+    throw e
+  })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+})
+
+test('each new component links to an app that imports it', async ({ page }) => {
+  for (const name of additions) {
+    await page.goto('/?lang=en#/components/' + name.toLowerCase())
+    const demo = cases.find((c) => c.components.some((part) => part === name))!
+    await expect(page.locator('.app-refs a[href="#/examples/' + demo.id + '"]')).toBeVisible()
+  }
+})
+test('Halo saves, recalls, edits and removes lighting scenes', async ({ page }) => {
+  await page.goto('/?lang=en#/examples/halo')
+  const intensity = page.getByRole('slider', { name: 'Intensity' })
+  await intensity.press('Home')
+  await intensity.press('PageUp')
+  await expect(intensity).toHaveAttribute('aria-valuenow', '10')
+  await button(page, 'Lamp power').click()
+  await expect(page.locator('.ha-scene')).toHaveAttribute('data-live', 'false')
+  await page.getByRole('slider', { name: 'Hue' }).press('End')
+  await expect(page.locator('.ha-scene')).toHaveAttribute('data-live', 'true')
+  await button(page, 'Save as scene').click()
+  await expect(button(page, 'Save')).toBeDisabled()
+  await page.getByLabel('Scene name').fill('Quiet light')
+  await button(page, 'Save').click()
+  await expect(page.locator('.ha-caption h2')).toHaveText('Quiet light')
+  await intensity.press('End')
+  await button(page, 'Restore scene').click()
+  await expect(intensity).toHaveAttribute('aria-valuenow', '10')
+  await page.reload()
+  await button(page, 'Afterglow').press('End')
+  await expect(page.locator('.ha-caption h2')).toHaveText('Quiet light')
+  await expect(page.getByRole('slider', { name: 'Hue' })).toHaveAttribute('aria-valuenow', '359')
+  await expect(intensity).toHaveAttribute('aria-valuenow', '10')
+  await button(page, 'Edit scene').click()
+  await page.getByLabel('Scene name').fill('After hours')
+  await button(page, 'Save').click()
+  await expect(page.locator('.ha-caption h2')).toHaveText('After hours')
+  await button(page, 'Edit scene').click()
+  await button(page, 'Delete').click()
+  await button(page, 'Cancel').click()
+  await button(page, 'Delete').click()
+  await button(page, 'Delete').click()
+  await expect(page.locator('.ha-caption h2')).toHaveText('Afterglow')
+  await expect(page.locator('.lu-coverflow button')).toHaveCount(5)
+})
+
+test('Alto issues a sample ticket, reserves seats by service and releases them after cancellation', async ({
+  page,
+}) => {
+  await page.goto('/?lang=en#/examples/alto')
+  await button(page, 'Bergün').click()
+  await page.getByRole('listbox', { name: 'Departure time' }).press('Home')
+  await page.getByRole('listbox', { name: 'Travel date' }).press('ArrowDown')
+  await expect(page.locator('.al-clock [role="img"]').first()).toHaveAccessibleName('06:25')
+  const free = page.locator('.lu-seat-row button:enabled')
+  const seat = (await free.first().innerText()).trim()
+  await button(page, seat).click()
+  await free.nth(1).click()
+  await expect(page.locator('.al-price strong')).toHaveText('CHF 78')
+  await button(page, 'Slide to book').click()
+  await button(page, 'Tap to book').click()
+  await expect(page.getByRole('dialog')).toHaveAccessibleName('Sample ticket')
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    button(page, 'Download SVG').click(),
+  ])
+  const data = readFileSync(await download.path(), 'utf8')
+  expect(data).toContain('NOT VALID FOR TRAVEL')
+  expect(data).toContain('Bergün')
+  expect(data).toContain('CHF 78')
+  expect(data).toContain(seat)
+  await page.keyboard.press('Escape')
+  await expect(button(page, seat)).toBeDisabled()
+  await page.reload()
+  await page.getByRole('listbox', { name: 'Departure time' }).press('Home')
+  await page.getByRole('listbox', { name: 'Travel date' }).press('ArrowDown')
+  await expect(button(page, seat)).toBeDisabled()
+  await page.getByRole('button', { name: /My tickets/ }).click()
+  await page.locator('.al-list button').first().click()
+  await button(page, 'Cancel ticket').click()
+  await button(page, 'Confirm cancellation').click()
+  await expect(page.locator('.al-list')).toContainText('No bookings')
+  await button(page, 'Back to booking').click()
+  await expect(button(page, seat)).toBeEnabled()
+})
+
+test('Forma edits, undoes, scrubs and exports a safe frame and an independent animation', async ({
+  page,
+}) => {
+  await page.goto('/?lang=en#/examples/forma')
+  await button(page, 'Orbit').click()
+  const headline = page.getByLabel('Headline')
+  await headline.fill('光&<梦❤️')
+  await expect(page.locator('.fo-word')).toHaveCSS('color', 'rgb(248, 244, 250)')
+  await button(page, 'Undo').click()
+  await expect(headline).toHaveValue('Orbit')
+  await button(page, 'Redo').click()
+  await expect(headline).toHaveValue('光&<梦❤️')
+  await button(page, 'Spring').click()
+  await expect(page.locator('.fo-timing')).toContainText('-0.33')
+  await page.getByRole('radio', { name: 'Stretch' }).click()
+  await page.getByRole('slider', { name: 'Animation timeline' }).press('PageUp')
+  await expect(page.locator('.fo-timeline')).toContainText('0.33 s')
+  await button(page, 'Play').click()
+  await expect(page.locator('.fo-timeline')).not.toContainText('0.33 s')
+  await button(page, 'Pause').click()
+  await button(page, 'Add stop').click()
+  await expect(page.locator('.lu-stop-track [role="slider"]')).toHaveCount(5)
+  async function exportFile(name: string) {
+    await button(page, 'Export').click()
+    const [dl] = await Promise.all([
+      page.waitForEvent('download'),
+      page.getByRole('menuitem', { name: new RegExp(name) }).click(),
+    ])
+    return readFileSync(await dl.path())
+  }
+  const png = await exportFile('PNG frame')
+  expect(png.toString('ascii', 1, 4)).toBe('PNG')
+  expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1600, 2000])
+  const still = await exportFile('SVG frame')
+  expect(still.toString()).not.toContain('@keyframes')
+  const animation = (await exportFile('Animated SVG')).toString()
+  expect(animation).toContain('@keyframes')
+  expect(animation).toContain('prefers-reduced-motion')
+  expect(animation).toContain('&amp;')
+  expect(animation).toContain('&lt;')
+  expect(animation).not.toMatch(/<script|<foreignObject/i)
+  await page.setContent(animation)
+  await expect(page.locator('svg')).toHaveCount(1)
+  expect(await page.locator('svg').textContent()).toContain('光&<梦❤️')
+  expect(await page.evaluate(() => document.getAnimations().length)).toBe(0)
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await expect.poll(() => page.evaluate(() => document.getAnimations().length)).toBeGreaterThan(60)
+})
+
+test('Orbit preserves real tasks when clearing samples and supports search, rescheduling and undo', async ({
+  page,
+}) => {
+  await page.goto('/?lang=en#/examples/orbit')
+  await button(page, 'New task').click()
+  await page.getByLabel('Task name').fill('Release guide')
+  await page.getByRole('radio', { name: 'Work' }).check()
+  await button(page, 'Save task').click()
+  await page.getByRole('checkbox', { name: 'Release guide' }).check()
+  await page.reload()
+  await expect(page.getByRole('checkbox', { name: 'Release guide' })).toBeChecked()
+  await button(page, 'Clear sample tasks').click()
+  await button(page, 'Clear samples').click()
+  await expect(page.locator('.or-task')).toHaveCount(1)
+  await expect(page.locator('.or-day strong')).toHaveText('100%')
+  await page.keyboard.press('Control+k')
+  const input = page.getByRole('combobox')
+  await input.fill('guide work')
+  await input.press('Enter')
+  await expect(page.getByLabel('Task name')).toHaveValue('Release guide')
+  await page.getByLabel('Task name').fill('Publish')
+  await button(page, 'Save task').click()
+  await button(page, 'Actions for Publish').click()
+  await button(page, 'Next day').click()
+  await expect(page.locator('.or-empty')).toBeVisible()
+  await button(page, 'Undo').click()
+  await expect(page.locator('.or-task')).toContainText('Publish')
+  await button(page, 'Actions for Publish').click()
+  await button(page, 'Delete').click()
+  await expect(page.locator('.or-empty')).toBeVisible()
+  await button(page, 'Undo').click()
+  await page.locator('.or-task button').click()
+  await button(page, 'Delete').click()
+  await page.reload()
+  await expect(page.locator('.or-empty')).toBeVisible()
+})

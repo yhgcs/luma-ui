@@ -35,12 +35,16 @@ export function Example({
     settings.defaultValue,
     settings.defaultIndex,
     settings.defaultActive,
+    settings.defaultPressed,
+    settings.initialHue,
+    settings.initialY,
+    settings.limit,
+    settings.initialX,
     settings.defaultFlipped,
     settings.defaultChecked,
     settings.start,
     settings.step,
     settings.expand,
-    settings.limit,
   ].join('/')
   return <Sample key={key} {...settings} />
 }

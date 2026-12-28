@@ -40,7 +40,80 @@ export type Setting = {
   max?: number
 }
 export type Values = Record<string, Setting['initial']>
+const signal = choice('光色', { '#57e8b4': '薄荷', '#ffbd5c': '琥珀', '#a89cff': '浅紫' }, '#57e8b4')
+const ink = choice('主色', { '#7355f5': '紫罗兰', '#0871d5': '海蓝', '#df5020': '珊瑚' }, '#7355f5')
 export const controls = {
+  PowerButton: {
+    defaultPressed: toggle('初始开启', true),
+    size: range('直径', 90, 48, 160),
+    color: signal,
+    disabled,
+  },
+  XYPad: {
+    initialX: range('横向位置', 62, 0, 100),
+    initialY: range('纵向位置', 58, 0, 100),
+    grid: range('网格密度', 12, 4, 24),
+    color: choice('光色', { '#86aeff': '海蓝', '#ffbd5c': '琥珀', '#a89cff': '浅紫' }, '#86aeff'),
+    disabled,
+  },
+  ColorWheel: {
+    initialHue: range('初始色相', 258, 0, 359),
+    size: range('直径', 142, 90, 205),
+    lightness: range('明度', 55, 10, 85),
+    disabled,
+  },
+  LevelFader: {
+    start: range('初始值', 72, 0, 100),
+    color: signal,
+    segments: range('刻度数量', 22, 6, 40),
+    disabled,
+  },
+  CoverFlow: {
+    defaultIndex: range('起始索引', 2, 0, 4),
+    size: range('封面边长', 111, 64, 170),
+    disabled,
+  },
+  WheelPicker: {
+    defaultIndex: range('起始索引', 3, 0, 6),
+    rows: choice('行数', { '3': '3', '5': '5', '7': '7' }, '5'),
+    disabled,
+  },
+  SeatMap: { limit: range('最多可选座位', 2, 1, 6), reserved: toggle('显示已占座位', true), disabled },
+  RouteMap: { defaultIndex: range('起始索引', 2, 0, 3), color: ink, disabled },
+  SlideConfirm: { label: text('文字', '滑动提交'), disabled },
+  SplitFlap: {
+    text: text('文字', 'ALTO'),
+    size: range('字号', 34, 16, 46),
+    duration: range('时长（毫秒）', 460, 0, 1000),
+  },
+  BezierEditor: {
+    start: range('控制点高度', 85, -45, 140),
+    progress: range('轨迹位置', 42, 0, 100),
+    disabled,
+  },
+  Scrubber: { start: range('初始值', 42, 0, 100), tickSpacing: range('刻度间距', 8, 6, 18), disabled },
+  GradientEditor: { maxStops: range('色标上限', 6, 3, 10), disabled },
+  TransformBox: { start: range('初始角度', -12, -90, 90), handles: toggle('显示控制柄', true), disabled },
+  KineticType: {
+    text: text('文字', 'MOTION'),
+    effect: choice('排列效果', { wave: '波浪', arc: '弧形', stretch: '拉伸' }, 'wave'),
+    amplitude: range('幅度（%）', 98, 0, 150),
+    duration: range('时长（毫秒）', 1800, 500, 4000),
+  },
+  WeekStrip: {
+    locale: choice('显示语言', { 'zh-CN': '中文', 'en-US': 'English', 'ja-JP': '日本語' }, 'zh-CN'),
+    sunday: toggle('周日起始', false),
+    dots: toggle('标记日程', true),
+  },
+  BarChart: {
+    defaultIndex: range('起始索引', 3, 0, 6),
+    height: range('图表高度', 97, 64, 200),
+    color: ink,
+    negative: toggle('包含负值', false),
+  },
+  ReorderList: { numbered: toggle('显示序号', true), disabled },
+  SwipeActions: { defaultActive: toggle('初始展开', false), more: toggle('显示删除操作', true) },
+  CommandPalette: { placeholder: text('占位文本', '输入命令'), shortcuts: toggle('显示提示', true) },
   Button: {
     variant: choice(
       '样式',

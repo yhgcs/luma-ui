@@ -269,13 +269,3 @@ const chinese = Object.assign((message: string) => message, { en: false, locale:
 export function useCopy() {
   return useEnglish() ? english : chinese
 }
-
-// Stepper 0.2.0 exposes the field label but hard-codes the two button prefixes.
-export function nameStepper(container: HTMLDivElement | null) {
-  const field = container?.querySelector('.lu-stepper input')
-  const label = field?.getAttribute('aria-label')
-  if (field && label) {
-    field.previousElementSibling?.setAttribute('aria-label', 'Decrease ' + label)
-    field.nextElementSibling?.setAttribute('aria-label', 'Increase ' + label)
-  }
-}

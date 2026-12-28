@@ -112,11 +112,18 @@ describe('官网示例', () => {
       const snippet = readFileSync('README' + lang + '.md', 'utf8').match(/```tsx\n([\s\S]+?)```/)?.[1]
       expect(snippet).toBeTruthy()
       virtual.set(join(root, 'Readme' + lang + '.tsx'), snippet!)
+      const packageGuide = readFileSync(
+        lang ? 'packages/ui/USAGE.en.md' : 'packages/ui/README.md',
+        'utf8',
+      ).match(/```tsx\n([\s\S]+?)```/)?.[1]
+      expect(packageGuide).toBeTruthy()
+      virtual.set(join(root, 'PackageReadme' + lang + '.tsx'), packageGuide!)
     }
     for (const file of [
       'apps/site/src/Starter.tsx',
       'skills/luma-ui/references/NotificationSettings.tsx',
       'skills/luma-ui/references/MotionPanel.tsx',
+      'skills/luma-ui/references/LightPanel.tsx',
     ]) {
       virtual.set(join(root, file.split('/').pop()!), readFileSync(file, 'utf8'))
     }

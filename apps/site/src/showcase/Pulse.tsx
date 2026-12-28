@@ -1,4 +1,4 @@
-import { useCopy, nameStepper } from './copy'
+import { useCopy } from './copy'
 import { useEffect, useMemo, useState, type CSSProperties, type FormEvent } from 'react'
 import {
   ActionMenu,
@@ -470,11 +470,19 @@ export default function Pulse() {
       >
         <div className="pu-targets">
           {metrics.map(({ label, key, max, unit, by }) => (
-            <div key={key} ref={copy.en ? nameStepper : undefined}>
+            <div key={key}>
               <span>
                 {copy(label)} · {copy(unit)}
               </span>
               <Stepper
+                labels={
+                  copy.en
+                    ? {
+                        decrease: 'Decrease ' + copy(label) + copy('目标'),
+                        increase: 'Increase ' + copy(label) + copy('目标'),
+                      }
+                    : undefined
+                }
                 label={copy(label) + copy('目标')}
                 value={targets[key]}
                 min={1}

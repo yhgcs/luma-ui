@@ -473,13 +473,13 @@ export function Hero() {
             <a className="text-link" href="#/components?group=new">
               {t.en ? additions.size + ' new components' : `新增 ${additions.size} 个组件`}
             </a>
-            {t('，支持拖动、翻转、缩放和数字滚动。')}
+            {t('，包括色轮、缓动曲线、座位图和拖拽排序。')}
           </li>
           <li>
             <a className="text-link" href="#/examples">
-              {t('4 个完整页面案例')}
+              {t('8 个完整页面案例')}
             </a>
-            {t('，涵盖购物、修图、运动和专注。')}
+            {t('，新增调灯、订票、海报设计和日程规划。')}
           </li>
           <li>{t('配套 Luma UI Skill 可随源码一起下载。')}</li>
         </ul>

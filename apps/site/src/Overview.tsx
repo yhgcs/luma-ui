@@ -7,18 +7,19 @@ import { catalog, type ComponentName } from './catalog'
 import { Playground } from './Playground'
 
 const highlights: ComponentName[] = [
+  'CoverFlow',
+  'ColorWheel',
+  'BezierEditor',
+  'SlideConfirm',
+  'TransformBox',
+  'PowerButton',
   'TiltCard',
   'Button',
-  'CardStack',
-  'ImageCompare',
-  'ActivityRings',
   'Switch',
-  'Dial',
-  'Sheet',
 ]
 export function Overview() {
   const t = useT()
-  const [selected, setSelected] = useState<ComponentName>('TiltCard')
+  const [selected, setSelected] = useState<ComponentName>(highlights[0])
   return (
     <>
       <Hero />

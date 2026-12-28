@@ -1,0 +1,485 @@
+.al-app {
+  --al-ink: #152f3b;
+  --al-muted: #536b75;
+  --al-line: #dce4e7;
+  --lu-accent: #d3391e;
+  --lu-accent-ink: #ba3219;
+  --lu-solid: #183643;
+  --lu-on-accent: white;
+  --lu-on-solid: white;
+  --lu-ink: var(--al-ink);
+  --lu-muted: var(--al-muted);
+  --lu-soft: #eff4f5;
+  --lu-line: var(--al-line);
+  color: var(--al-ink);
+  background: linear-gradient(175deg, #f1f6f6, #e4edef);
+  min-height: calc(100svh - var(--case-header));
+  padding: 0 5% 4%;
+}
+.al-shell {
+  max-width: 1210px;
+  margin: auto;
+}
+.al-top,
+.al-top h1,
+.al-top button,
+.al-hero p,
+.al-grid h3,
+.al-legend,
+.al-legend span,
+.al-date,
+.al-clock,
+.al-price,
+.al-seats,
+.al-ticket > div,
+.al-list > button,
+.al-cancel {
+  display: flex;
+  align-items: center;
+}
+.al-top {
+  justify-content: space-between;
+  padding-block: clamp(17px, 2vw, 31px);
+}
+.al-top h1 {
+  font-size: 35px;
+  letter-spacing: -0.054em;
+  font-weight: 740;
+  gap: 10px;
+}
+.al-top h1 i {
+  display: grid;
+  place-items: center;
+  background: #dd381d;
+  color: white;
+  border-radius: 12px;
+  width: 38px;
+  height: 38px;
+}
+.al-top button {
+  gap: 8px;
+  padding: 10px 17px;
+  background: #fff;
+  border: 1px solid var(--al-line);
+  border-radius: 40px;
+  font-size: 14px;
+  font-weight: 570;
+}
+.al-top button:hover {
+  box-shadow: 0 4px 18px #12334512;
+}
+.al-top button b {
+  background: var(--lu-accent);
+  color: white;
+  border-radius: 30px;
+  font-size: 12px;
+  min-width: 19px;
+}
+.al-paper {
+  background: #fff;
+  border-radius: 29px;
+  box-shadow:
+    0 1px 1px #12384615,
+    0 19px 69px -25px #18313530;
+  overflow: clip;
+}
+.al-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: grid;
+  align-items: center;
+  aspect-ratio: 1440/362;
+}
+.al-hero > div {
+  padding: 0 4.4%;
+  color: #123242;
+}
+.al-hero span {
+  letter-spacing: 0.17em;
+  font-size: clamp(12px, 1vw, 14px);
+  font-weight: 665;
+}
+.al-hero h2 {
+  font-size: clamp(42px, 5.4vw, 80px);
+  font-weight: 660;
+  line-height: 1.16;
+  letter-spacing: -0.06em;
+  margin-block: 10px 19px;
+}
+.al-hero p {
+  gap: 12px;
+  font-size: clamp(17px, 1.5vw, 23px);
+  font-weight: 550;
+}
+.al-hero p svg {
+  width: 32px;
+}
+.al-panorama {
+  overflow: clip;
+  width: 100%;
+  height: 100%;
+}
+.al-panorama :is(stop, circle, g) {
+  transition:
+    stop-color 0.9s,
+    transform 1.1s var(--lu-ease),
+    fill 0.8s,
+    cx 0.9s var(--lu-ease),
+    cy 0.9s var(--lu-ease);
+}
+.al-hero .al-panorama {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.al-train {
+  animation: al-arrive 2.5s cubic-bezier(0.1, 0.58, 0.32, 1) both;
+}
+@keyframes al-arrive {
+  from {
+    transform: translateX(-720px);
+  }
+}
+.al-grid {
+  --al-gap: clamp(26px, 3vw, 47px);
+  display: grid;
+  grid-template-columns: 1.16fr 1fr 1fr;
+}
+.al-grid section {
+  padding: var(--al-gap);
+  min-width: 0;
+}
+.al-grid h3 {
+  font-size: 18px;
+  font-weight: 610;
+  letter-spacing: -0.024em;
+  justify-content: space-between;
+}
+.al-grid h3 span {
+  font: 450 13px var(--lu-font);
+  color: var(--al-muted);
+}
+.al-route .lu-route {
+  margin: 14px 0 21px;
+}
+.al-route .lu-route-line {
+  height: 79px;
+}
+.al-route .lu-route-line button {
+  font-size: 13px;
+}
+.al-wheels {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 13px;
+}
+.al-wheels h3 {
+  font-size: 14px;
+  justify-content: center;
+  letter-spacing: -0.012em;
+  margin-bottom: 6px;
+}
+.al-wheels .lu-picker [role='option'] {
+  font-size: 15px;
+}
+.al-car {
+  position: relative;
+  display: grid;
+  align-content: space-between;
+  gap: 20px;
+}
+.al-car:before {
+  content: '';
+  position: absolute;
+  inset: var(--al-gap) auto var(--al-gap) 0;
+  border-left: 1px solid var(--al-line);
+}
+.al-car .lu-seats {
+  position: relative;
+  padding: 0 7px;
+}
+.al-car .lu-seat-row {
+  grid-template-columns: 1fr 1fr 0.6fr 1fr 1fr;
+}
+.al-legend {
+  font-size: 12px;
+  gap: 10px;
+  justify-content: space-between;
+  color: var(--al-muted);
+  flex-wrap: wrap;
+}
+.al-legend span {
+  gap: 5px;
+}
+.al-legend span::before {
+  content: '';
+  display: block;
+  width: 12px;
+  height: 12px;
+  border: 1px solid #aab7bb;
+  border-radius: 4px;
+}
+.al-legend span:nth-child(2)::before {
+  background: var(--lu-accent);
+  border-color: transparent;
+}
+.al-legend span:last-child::before {
+  background: repeating-linear-gradient(130deg, var(--lu-soft) 0 3px, #c7d0d3 3px 4px);
+}
+.al-summary {
+  background: #f9fbfb;
+  border-left: 2px dashed #d2dddf;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 17px;
+}
+.al-date,
+.al-seats,
+.al-price {
+  font-size: 14px;
+  font-weight: 480;
+  letter-spacing: -0.01em;
+  color: var(--al-muted);
+  font-variant-numeric: tabular-nums;
+}
+.al-date {
+  gap: 8px;
+}
+.al-date b {
+  margin-left: auto;
+  font:
+    650 13px ui-monospace,
+    monospace;
+  color: #bc351e;
+}
+.al-clock,
+.al-price,
+.al-seats {
+  justify-content: space-between;
+}
+.al-clock > div {
+  display: grid;
+  gap: 8px;
+}
+.al-clock strong {
+  font-size: 19px;
+  letter-spacing: -0.02em;
+}
+.al-clock > div:last-child {
+  text-align: right;
+}
+.al-clock svg {
+  color: #58717a;
+}
+.al-seats b {
+  font-weight: 570;
+  color: var(--al-ink);
+}
+.al-price {
+  border-top: 1px solid var(--al-line);
+  padding-top: 16px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.al-price strong {
+  font-size: 26px;
+  color: var(--al-ink);
+  letter-spacing: -0.04em;
+}
+.al-summary .lu-slide button:not(:disabled) {
+  color: #fff;
+  background: #ce351a;
+}
+.al-summary .lu-slide button:not(:disabled) i {
+  background: white;
+  color: #bd321a;
+}
+.al-summary .lu-slide button:disabled {
+  cursor: default;
+  background: #e0e9eb;
+  color: #445962;
+  opacity: 1;
+}
+.al-summary .lu-slide button:disabled i {
+  color: var(--al-muted);
+  background: white;
+  cursor: default;
+}
+.al-summary small {
+  font-size: 12px;
+  color: var(--al-muted);
+  text-align: center;
+}
+.al-pass {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.al-list,
+.al-ticket {
+  display: grid;
+  gap: 17px;
+}
+.al-list > button:not(:last-child),
+.al-ticket > div {
+  justify-content: space-between;
+  text-align: left;
+  gap: 9px;
+}
+.al-ticket > div {
+  flex-wrap: wrap;
+}
+.al-list > button:not(:last-child) {
+  background: var(--lu-soft);
+  border-radius: 14px;
+  padding: 13px 18px;
+}
+.al-list span {
+  display: grid;
+  gap: 6px;
+}
+.al-list small {
+  color: var(--al-muted);
+}
+.al-cancel {
+  justify-content: end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+@media (max-width: 1120px) {
+  .al-app {
+    padding-inline: 3.3%;
+  }
+  .al-grid {
+    --al-gap: 24px;
+  }
+}
+@media (max-width: 960px) {
+  .al-hero {
+    min-height: 198px;
+  }
+  .al-grid {
+    grid-template-columns: 1.2fr 1fr;
+  }
+  .al-summary {
+    border: 0;
+    border-top: 2px dashed #d2dddf;
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 9%;
+  }
+  .al-price {
+    grid-row: 1;
+    grid-column: 2;
+    padding-top: 0;
+    border: 0;
+  }
+  .al-hero h2 {
+    margin-block: 5px 10px;
+  }
+  .al-summary small {
+    align-self: center;
+  }
+}
+@media (max-width: 660px) {
+  .al-app {
+    padding: 0 14px 24px;
+  }
+  .al-top {
+    padding-inline: 5px;
+  }
+  .al-top h1 {
+    font-size: 29px;
+  }
+  .al-top h1 i {
+    width: 34px;
+    height: 34px;
+  }
+  .al-paper {
+    border-radius: 23px;
+  }
+  .al-hero {
+    aspect-ratio: 1.65;
+    min-height: 220px;
+    align-items: start;
+  }
+  .al-hero .al-panorama {
+    object-position: right;
+    width: 176%;
+    height: 74%;
+    bottom: 0;
+    top: auto;
+    left: -55%;
+  }
+  .al-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(#b7d9e3, #d9e9e9);
+  }
+  .al-hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(#e0eff0 0%, #e0eff0 26%, transparent 54%);
+  }
+  .al-hero > div {
+    padding: 17px 6%;
+  }
+  .al-hero span {
+    display: none;
+  }
+  .al-hero h2 {
+    font-size: clamp(31px, 7vw, 46px);
+    margin: 0 0 5px;
+  }
+  .al-hero p {
+    font-size: 15px;
+    gap: 6px;
+  }
+  .al-grid {
+    --al-gap: 24px;
+    display: block;
+  }
+  .al-car::before {
+    border-left: 0;
+    inset: 0 var(--al-gap) auto;
+    border-top: 1px solid var(--al-line);
+  }
+  .al-car .lu-seats {
+    padding: 0;
+  }
+  .al-summary {
+    display: flex;
+    gap: 18px;
+  }
+  .al-price {
+    border-top: 1px solid var(--al-line);
+    padding-top: 10px;
+  }
+}
+@media (max-width: 356px) {
+  .al-grid {
+    --al-gap: 18px;
+  }
+  .al-grid .lu-route-line button,
+  .al-legend {
+    font-size: 11px;
+  }
+  .al-wheels .lu-picker [role='option'] {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .al-train {
+    animation: none;
+  }
+  .al-panorama :is(stop, circle, g) {
+    transition: none;
+  }
+}

@@ -72,7 +72,7 @@ test('content fits narrow screens and tablet breakpoints', async ({ page, browse
   await page.goto('/')
   for (const width of browserName === 'chromium'
     ? [320, 360, 390, 768, 821, 1024, 1280]
-    : [375, 768, 1280]) {
+    : [320, 375, 768, 1280]) {
     await page.setViewportSize({ width, height: 800 })
     const routes = [
       '',

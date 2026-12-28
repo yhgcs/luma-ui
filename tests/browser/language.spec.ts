@@ -12,7 +12,7 @@ async function verifyEnglish(page: Page) {
         return ['aria-label', 'placeholder', 'title', 'alt'].map((name) => el.getAttribute(name) ?? '')
       },
     )
-    // 0.2.0 uses a full-width comma to separate the numeric values in its SVG ring summary.
+    // User-facing English copy should not inherit full-width punctuation from the source locale.
     return [
       ...new Set([
         ...text.filter((s) => /[\p{Script=Han}。！：，]/u.test(s)),
@@ -81,7 +81,7 @@ test('English docs cover every component, both search languages and interactive 
   await expect(page.getByRole('heading', { name: /Make interaction/ })).toBeVisible()
   await verifyEnglish(page)
   await page.getByRole('link', { name: 'Browse components' }).click()
-  await expect(page.locator('.component')).toHaveCount(40)
+  await expect(page.locator('.component')).toHaveCount(60)
   await verifyEnglish(page)
   await page.getByRole('button', { name: 'Motion', exact: true }).click()
   await page.getByLabel('Filter components').fill('翻转')
@@ -108,7 +108,9 @@ test('English docs cover every component, both search languages and interactive 
   }
 })
 
-test('four apps retain in-progress choices and expose bilingual project downloads', async ({ page }) => {
+test('all eight apps retain in-progress choices and expose bilingual project downloads', async ({
+  page,
+}) => {
   for (const app of cases) {
     await page.goto('/?lang=en#/examples/' + app.id)
     await expect(page.locator('.cs-view [class$="-app"]')).toBeVisible()
@@ -139,6 +141,29 @@ test('four apps retain in-progress choices and expose bilingual project download
       await expect(page.getByText('骑行', { exact: true })).toBeVisible()
       await expect(page.getByText('Riverside')).toBeVisible()
       await page.locator('.language-button').click()
+    } else if (app.id === 'halo') {
+      await page.getByRole('button', { name: 'Next scene' }).click()
+      await page.locator('.language-button').click()
+      await expect(page.locator('.ha-caption h2')).toHaveText('落日玫瑰')
+      await page.locator('.language-button').click()
+      await expect(page.locator('.ha-caption h2')).toHaveText('Sunset rose')
+    } else if (app.id === 'alto') {
+      const choice = page.locator('.lu-seat-row button:enabled').first()
+      const label = (await choice.innerText()).trim()
+      await choice.click()
+      await page.locator('.language-button').click()
+      await expect(page.locator('.al-seats')).toContainText(label)
+      await page.locator('.language-button').click()
+    } else if (app.id === 'forma') {
+      await page.getByLabel('Headline').fill('Custom')
+      await page.locator('.language-button').click()
+      await expect(page.getByLabel('海报文字')).toHaveValue('Custom')
+      await page.locator('.language-button').click()
+    } else if (app.id === 'orbit') {
+      await page.getByRole('checkbox', { name: 'Morning run' }).uncheck()
+      await page.locator('.language-button').click()
+      await expect(page.getByRole('checkbox', { name: '晨间慢跑' })).not.toBeChecked()
+      await page.locator('.language-button').click()
     } else {
       await page.getByRole('button', { name: 'Next track' }).click()
       await page.locator('.language-button').click()
@@ -146,6 +171,7 @@ test('four apps retain in-progress choices and expose bilingual project download
       await expect(page.getByText(/潮汐/)).toBeVisible()
       await page.locator('.language-button').click()
     }
+    await verifyEnglish(page)
     await page.getByRole('button', { name: 'View source' }).click()
     await expect(page.getByRole('link', { name: 'Download project' })).toHaveAttribute(
       'download',

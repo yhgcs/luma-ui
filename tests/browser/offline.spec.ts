@@ -62,6 +62,10 @@ test('standalone file runs without a server and preserves all downloads', async 
   }
   await page.keyboard.press('Escape')
   for (const [id, title] of [
+    ['halo', 'Halo'],
+    ['alto', 'Alto'],
+    ['forma', 'Forma'],
+    ['orbit', 'Orbit'],
     ['shop', 'Aural'],
     ['studio', 'Lenso'],
     ['pulse', '活动概览'],

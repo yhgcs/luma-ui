@@ -16,11 +16,33 @@ import { catalog } from '../catalog'
 import { asset, sceneImage } from '../asset'
 import { Code, VERSION, download } from '../shared'
 import { cases, caseURL, type CaseStudy } from './cases'
+import { Lamp } from './Lamp'
+import { Panorama } from './Panorama'
+import { OrbitArt } from './OrbitArt'
+import { PosterArt } from './PosterArt'
+import { designs } from './poster'
 import './showcase.css'
 
 function Cover({ id }: { id: CaseStudy['id'] }) {
   const t = useT()
   switch (id) {
+    case 'halo':
+      return <Lamp light={{ tone: [29, 98], level: 87, aim: [43, 46] }} />
+    case 'alto':
+      return <Panorama />
+    case 'forma':
+      return (
+        <div className="cs-posters">
+          {[2, 1, 0].map((i) => (
+            <div key={i}>
+              <PosterArt design={designs[i]} progress={0.08} mini />
+              <b>{designs[i].title}</b>
+            </div>
+          ))}
+        </div>
+      )
+    case 'orbit':
+      return <OrbitArt />
     case 'shop':
       return (
         <div className="cs-product">
@@ -99,7 +121,7 @@ export function Showcase() {
     <div className="shell cs-page">
       <div className="page-intro">
         <h1>{t('页面案例')}</h1>
-        <p>{t('亲手试用这四个应用，打开「查看源码」就能看到它们用到的组件。')}</p>
+        <p>{t('试用八个交互应用，查看源码，或下载独立的 React 项目。')}</p>
       </div>
       <div className="cs-grid">
         {cases.map((item) => (
@@ -124,7 +146,7 @@ export function CaseStrip() {
         </a>
       </div>
       <div className="cs-grid">
-        {cases.map((item) => (
+        {cases.slice(0, 4).map((item) => (
           <CaseCard item={item} key={item.id} />
         ))}
       </div>
@@ -186,6 +208,10 @@ function Source({ item }: { item: CaseStudy }) {
   )
 }
 const apps = {
+  halo: lazy(() => import('./Halo')),
+  alto: lazy(() => import('./Alto')),
+  forma: lazy(() => import('./Forma')),
+  orbit: lazy(() => import('./Orbit')),
   shop: lazy(() => import('./Shop')),
   studio: lazy(() => import('./Studio')),
   pulse: lazy(() => import('./Pulse')),

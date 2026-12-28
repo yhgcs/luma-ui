@@ -51,6 +51,261 @@ const point: Row[] = [
   ['color', 'string', '图表主色，支持 CSS 颜色。'],
 ]
 export const api: Record<ComponentName, { tip: string; rows: Row[] }> = {
+  PowerButton: {
+    tip: '用 aria-pressed 区分开关状态。保持 label 不变，另用文字显示当前状态。',
+    rows: [
+      ['label', 'string', '提供可访问名称。'],
+      ['pressed / defaultPressed', 'boolean', '受控或初始电源状态。'],
+      ['onPressedChange', '(on: boolean) => void', '点击或按空格键时切换。'],
+      ['size', 'number', '以像素指定大小。'],
+      ['color', 'string', 'CSS 颜色，可传入主题变量。'],
+      ['disabled', 'boolean', '禁用交互，保留显示。'],
+    ],
+  },
+  XYPad: {
+    tip: '左下角为原点，两轴范围均为 0–100。按 Tab 在两轴之间移动，方向键微调。',
+    rows: [
+      ['label', 'string', '提供可访问名称。'],
+      ['labels', 'readonly [string, string]', '分别设置两条轴的读屏名称。'],
+      ['value / defaultValue', 'readonly [number, number]', '受控的坐标对或一组初始值。'],
+      ['onValueChange', '(point: [number, number]) => void', '接收一对新数值。'],
+      ['grid', 'number', '每个方向的网格数，范围 2–40。'],
+      ['height', 'number', '显示区域高度，单位为像素。'],
+      ['color', 'string', 'CSS 颜色，可传入主题变量。'],
+      ['disabled', 'boolean', '禁用交互，保留显示。'],
+    ],
+  },
+  ColorWheel: {
+    tip: '按顺时针改变色相。中心为灰色，边缘饱和度最高。明度单独控制。',
+    rows: [
+      ['label', 'string', '提供可访问名称。'],
+      ['labels', 'readonly [string, string]', '分别设置两条轴的读屏名称。'],
+      ['value / defaultValue', 'readonly [number, number]', '色相为 0–359 度，饱和度为 0–100%。'],
+      ['onValueChange', '(point: [number, number]) => void', '接收一对新数值。'],
+      ['lightness', 'number', 'HSL 明度，默认 55%，范围 1–99。'],
+      ['size', 'number', '以像素指定大小。'],
+      ['disabled', 'boolean', '禁用交互，保留显示。'],
+    ],
+  },
+  LevelFader: {
+    tip: '将相邻推子的范围和高度设为相同值，便于对比。支持上下方向键和 Page Up、Page Down。',
+    rows: [
+      ['label', 'string', '提供可访问名称。'],
+      ['value / defaultValue', 'number', '受控读数或初始读数。'],
+      ['onValueChange', '(n: number) => void', '调整数值时回调。'],
+      ['min / max / step', 'number', '默认从 0 到 100，步长为 1。'],
+      ['formatValue', '(n: number) => string', '显示带单位的读数。'],
+      ['segments', 'number', '灯格数，范围 4–64。'],
+      ['showValue', 'boolean', '是否显示当前读数，默认开启。'],
+      ['height', 'number', '显示区域高度，单位为像素。'],
+      ['color', 'string', 'CSS 颜色，可传入主题变量。'],
+      ['disabled', 'boolean', '禁用交互，保留显示。'],
+    ],
+  },
+  CoverFlow: {
+    tip: '每个封面都是按钮，请使用非交互内容。点按两侧封面、滑动或用方向键切换。',
+    rows: [
+      ['label', 'string', '提供可访问名称。'],
+      [
+        'items',
+        '{ id: string; label: string; content: ReactNode }[]',
+        '按显示顺序提供唯一标识、名称和封面。',
+      ],
+      ['index / defaultIndex', 'number', '选中项的索引，从 0 开始。'],
+      ['onIndexChange', '(index: number) => void', '选择发生变化时收到新索引。'],
+      ['size', 'number', '以像素指定大小。'],
+      ['disabled', 'boolean', '禁用交互，保留显示。'],
+    ],
+  },
+  WheelPicker: {
+    tip: '上下拖动有惯性，开启减少动态效果后只按实际距离移动。也支持点选和方向键。',
+    rows: [
+      ['label', 'string', '提供可访问名称。'],
+      ['items', 'readonly string[]', '有序的选项文本。'],
+      ['index / defaultIndex', 'number', '选中项的索引，从 0 开始。'],
+      ['onIndexChange', '(index: number) => void', '选择发生变化时收到新索引。'],
+      ['rows', '3 | 5 | 7', '可见行数，默认为 5。'],
+      ['itemHeight', 'number', '单行高度，范围 26–72 像素。'],
+      ['disabled', 'boolean', '禁用交互，保留显示。'],
+    ],
+  },
+  SeatMap: {
+    tip: '用 null 留出走道。方向键绕过空位和不可用位置。限选 1 个时，点选新座位自动替换。',
+    rows: [
+      ['label', 'string', '提供可访问名称。'],
+      ['rows', '(string | null)[][]', '逐行提供唯一座位号或走道。'],
+      ['unavailable', 'readonly string[]', '不可选择的座位号。'],
+      ['value / defaultValue', 'readonly string[]', '受控或初始选座列表。'],
+      ['onValueChange', '(seats: string[]) => void', '返回所有选中的座位。'],
+      ['limit', 'number', '最大选择数，默认 1。'],
+      ['disabled', 'boolean', '禁用交互，保留显示。'],
+    ],
+  },
+  RouteMap: {
+    tip: '适合少量站点。标记使用短名称，在图外补充全称与时间。',
+    rows: [
+      ['label', 'string', '提供可访问名称。'],
+      ['stops', 'readonly string[]', '按经过顺序排列的站点简称。'],
+      ['index / defaultIndex', 'number', '选中项的索引，从 0 开始。'],
+      ['onIndexChange', '(index: number) => void', '选择发生变化时收到新索引。'],
+      ['color', 'string', 'CSS 颜色，可传入主题变量。'],
+      ['disabled', 'boolean', '禁用交互，保留显示。'],
+    ],
+  },
+  SlideConfirm: {
+    tip: '拖过九成后松手，或连续点按两次。聚焦后按回车或空格也能确认。业务提交由调用方处理。',
+    rows: [
+      ['label', 'string', '提供可访问名称。'],
+      ['confirmLabel / successLabel', 'string', '再次点按时的提示和完成文案。'],
+      ['confirmed / defaultConfirmed', 'boolean', '受控或初始完成状态。'],
+      [
+        'onConfirmedChange',
+        '(done: boolean) => void',
+        '确认后收到 true，下一次操作前将受控值重置为 false。',
+      ],
+      ['disabled', 'boolean', '禁用交互，保留显示。'],
+    ],
+  },
+  SplitFlap: {
+    tip: '适合短站名或时刻表。只为改变的字符翻页，读屏器会读出完整内容。',
+    rows: [
+      ['text', 'string', '要显示的文本。'],
+      ['label', 'string', '可选，默认朗读原文。'],
+      ['size', 'number', '以像素指定大小。'],
+      ['duration', 'number', '动画时长，单位为毫秒。'],
+    ],
+  },
+  BezierEditor: {
+    tip: '拖动控制点设置 CSS 缓动曲线。Tab 在四个坐标间移动，X 范围 0–1，Y 可在 −0.5 到 1.5 之间回弹。',
+    rows: [
+      ['label', 'string', '提供可访问名称。'],
+      ['value / defaultValue', 'BezierCurve', '依次传入 x1、y1、x2、y2。'],
+      ['onValueChange', '(curve: BezierCurve) => void', '接收可用于 cubic-bezier 的四元组。'],
+      ['progress', 'number', '可选轨迹点，传入曲线参数 t，范围 0–1。'],
+      ['disabled', 'boolean', '禁用交互，保留显示。'],
+    ],
+  },
+  Scrubber: {
+    tip: '刻度向左移动时读数增加。点按、拖动或用方向键定位。',
+    rows: [
+      ['label', 'string', '提供可访问名称。'],
+      ['value / defaultValue', 'number', '受控读数或初始读数。'],
+      ['onValueChange', '(n: number) => void', '调整数值时回调。'],
+      ['min / max / step', 'number', '默认从 0 到 100，步长为 1。'],
+      ['formatValue', '(n: number) => string', '显示带单位的读数。'],
+      ['tickSpacing', 'number', '相邻刻线的距离，单位为像素。'],
+      ['majorEvery', 'number', '每隔多少步显示主刻度，默认 10。'],
+      ['disabled', 'boolean', '禁用交互，保留显示。'],
+    ],
+  },
+  GradientEditor: {
+    tip: '拖动色标调整位置，点按下方色块修改当前颜色。新色标插入最长区间，保留至少两个色标。',
+    rows: [
+      ['label', 'string', '提供可访问名称。'],
+      [
+        'value / defaultValue',
+        'readonly GradientStop[]',
+        '按位置排列，offset 取 0–100，color 使用六位十六进制颜色。',
+      ],
+      ['onValueChange', '(stops: GradientStop[]) => void', '接收渐变的所有色标。'],
+      ['maxStops', 'number', '色标数量上限，默认 8。'],
+      ['labels', '{stop, color, add, remove}', '色标、取色、添加和删除的读屏名称。'],
+      ['disabled', 'boolean', '禁用交互，保留显示。'],
+    ],
+  },
+  TransformBox: {
+    tip: '给父容器设置高度。拖动内容移动中心，左上角旋转，右下角缩放。Tab 依次调整四个参数。',
+    rows: [
+      ['label', 'string', '提供可访问名称。'],
+      ['children', 'ReactNode', '放入非交互内容，使用父容器裁切。'],
+      [
+        'value / defaultValue',
+        'TransformValue',
+        'x、y 是百分比中心坐标，scale 为 0.35–2.2，rotate 为 −180 到 180 度。',
+      ],
+      [
+        'onValueChange / onCommit',
+        '(value: TransformValue) => void',
+        '分别用于实时预览和操作结束时的保存。',
+      ],
+      ['handles', 'boolean', '显示边框与角标，默认开启。'],
+      ['labels', '{scale, rotate}', '缩放与旋转的读屏名称。'],
+      ['disabled', 'boolean', '禁用交互，保留显示。'],
+    ],
+  },
+  KineticType: {
+    tip: '适合标题与短句，沿用父级字体。默认播放一次，传入进度可与时间轴联动。',
+    rows: [
+      ['text', 'string', '要显示的文本。'],
+      ['effect', "'wave' | 'arc' | 'stretch'", '选择波浪、弧形或拉伸。'],
+      ['amplitude', 'number', '形变幅度，范围 0–1.5。'],
+      ['progress', 'number', '传入 0 到 1 之间的进度，替代自动播放。'],
+      ['duration', 'number', '动画时长，单位为毫秒。'],
+    ],
+  },
+  WeekStrip: {
+    tip: '按左右方向键选择日期，Page Up 和 Page Down 切换周。使用本地日期，跨月仍保留星期位置。',
+    rows: [
+      ['label', 'string', '提供可访问名称。'],
+      ['value / defaultValue', 'Date', '受控或初始日期，默认为今天。'],
+      ['onValueChange', '(date: Date) => void', '返回所选日期的本地正午。'],
+      ['marks', 'readonly Date[]', '需要圆点标记的日期。'],
+      ['locale / weekStartsOn', 'string / 0 | 1', '本地化日期，0 为周日，1 为周一。'],
+      ['labels', '{previous, next}', '前后周按钮的名称。'],
+    ],
+  },
+  BarChart: {
+    tip: '按比例自动放置零线。按方向键逐项比较，颜色之外也会显示具体数值。',
+    rows: [
+      ['label', 'string', '提供可访问名称。'],
+      ['data', '{label: string; value: number; color?: string}[]', '按顺序传入数据，可在单列覆盖颜色。'],
+      ['index / defaultIndex', 'number', '选中项的索引，从 0 开始。'],
+      ['onIndexChange', '(index: number) => void', '选择发生变化时收到新索引。'],
+      ['formatValue', '(n: number) => string', '显示带单位的读数。'],
+      ['height', 'number', '显示区域高度，单位为像素。'],
+      ['color', 'string', 'CSS 颜色，可传入主题变量。'],
+    ],
+  },
+  SwipeActions: {
+    tip: '向行尾的反方向滑动，或点击更多按钮。按 Esc 收起。会删除数据的操作应允许撤销。',
+    rows: [
+      ['label', 'string', '提供可访问名称。'],
+      ['children', 'ReactNode', '未展开时显示的行内容。'],
+      ['actions', '{id, label, icon?, danger?, disabled?}[]', '每个操作需要唯一标识与短标签。'],
+      ['onAction', '(id: string) => void', '选中操作后面板收起，再返回标识。'],
+      ['open / defaultOpen', 'boolean', '受控或初始展开状态。'],
+      ['onOpenChange', '(open: boolean) => void', '可用于限制只展开一行。'],
+    ],
+  },
+  ReorderList: {
+    tip: '拖动手柄排序，按 Esc 取消拖动。也可以用方向键，或点按手柄后选择上移、下移。用回调返回的新顺序更新列表。',
+    rows: [
+      ['label', 'string', '提供可访问名称。'],
+      [
+        'items',
+        '{id: string; label: string; content: ReactNode}[]',
+        '使用稳定且唯一的标识，不要用数组索引。',
+      ],
+      ['onOrderChange', '(ids: string[]) => void', '接收排序后的完整标识数组。'],
+      ['labels', '{move, up, down}', '移动手柄和方向按钮的名称。'],
+      ['disabled', 'boolean', '禁用交互，保留显示。'],
+    ],
+  },
+  CommandPalette: {
+    tip: '面板内按上下方向键选择，回车执行，Esc 关闭。打开快捷键由宿主绑定，避免多个面板同时响应。',
+    rows: [
+      ['title', 'string', '面板的可访问标题。'],
+      ['open / onOpenChange', 'boolean / (open: boolean) => void', '由父组件控制打开与关闭。'],
+      [
+        'commands',
+        'readonly CommandItem[]',
+        '每项包含 id 和 label，可选 keywords、icon、hint、disabled。',
+      ],
+      ['onSelect', '(id: string) => void', '仅返回可用命令的标识。'],
+      ['placeholder / empty / closeLabel', 'string', '搜索提示、空状态和关闭按钮的文字。'],
+    ],
+  },
+
   Button: {
     tip: '默认使用 type="button"。用于提交表单时显式传入 type="submit"，仅有图标时添加 aria-label。',
     rows: [
@@ -324,6 +579,7 @@ export const api: Record<ComponentName, { tip: string; rows: Row[] }> = {
     rows: [
       ['label', 'string', '必填。用于输入框和加减按钮的名称。'],
       ['min / max', 'number', '默认范围 0 至 99。'],
+      ['labels', '{decrease, increase}', '为减号和加号分别传入本地化的完整名称。'],
       ...numeric,
     ],
   },
