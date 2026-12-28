@@ -2,11 +2,19 @@
 
 [English](CHANGELOG.en.md) · [项目首页](README.md)
 
-## 官网与文档 · 0.2.0 之后
+## 0.3.0 · 2026-12-28
 
-- 官网、40 份组件文档、交互示例、四个完整应用及独立模板支持中英文切换。分享链接会保留语言、外观和已修改的参数。
-- 新增英文 README、开发与贡献指南、Skill 参考，以及中英文组件动图和四个应用的操作演示。
-- 组件库继续使用 npm 上的 `luma-kit-react@0.2.0`，已发布版本的附件保留原样。
+一次安装提供 60 个 React 组件。[体验本版 20 个新组件](https://yhgcs.github.io/luma-ui/?lang=zh#/components?group=new)或[浏览八个可运行应用](https://yhgcs.github.io/luma-ui/?lang=zh#/examples)。
+
+- **Halo 灯光实验室**用 PowerButton、ColorWheel、XYPad、LevelFader、CoverFlow 模拟灯光并保存场景。
+- **Alto 高山列车**用 RouteMap、WheelPicker、SeatMap、SlideConfirm、SplitFlap 完成选班、选座、确认与下载样票。订票过程为模拟。
+- **Forma 动态海报**用 GradientEditor、BezierEditor、TransformBox、KineticType、Scrubber 编辑构图，导出 PNG、静态或循环动画 SVG。
+- **Orbit 每日计划**用 WeekStrip、BarChart、SwipeActions、ReorderList、CommandPalette 组织任务。支持键盘排序、侧滑改期、删除和撤销。
+- **组件与官网**新增双轴键盘输入、拖动替代操作和手势取消测试。Stepper 的可选 `labels` 可本地化两个按钮名称。组件导出与全局样式入口保持兼容。
+- **中英双语**覆盖官网、组件参考、应用、独立项目、README 与开发指南。切换语言会保留自定义参数和输入。README 增加真实交互实录与减少动态效果时显示的静态图。
+- **Skill**包含八套中英文项目模板、组件包、键盘操作指南和联动调灯示例。安装前可用 `inspect.mjs` 核对依赖与可用模板。
+
+升级现有项目可执行 `npm install luma-kit-react@0.3.0`。使用 skills CLI 全局安装的用户可运行 `npx -y skills@1.12.2 update luma-ui -g`。独立安装器和源码快照见 [GitHub Release](https://github.com/yhgcs/luma-ui/releases/tag/v0.3.0)。
 
 ## 0.2.0 · 首个公开版本
 

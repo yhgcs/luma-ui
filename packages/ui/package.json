@@ -1,6 +1,6 @@
 {
   "name": "luma-kit-react",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Luma UI · Accessible, themeable React components and CSS tokens.",
   "license": "MIT",
   "keywords": [
@@ -20,7 +20,8 @@
   "files": [
     "dist",
     "LICENSE",
-    "README.md"
+    "README.md",
+    "USAGE.en.md"
   ],
   "exports": {
     ".": {

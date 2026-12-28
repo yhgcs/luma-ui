@@ -2,11 +2,19 @@
 
 [简体中文](CHANGELOG.md) · [Overview](README.en.md)
 
-## Website and documentation since 0.2.0
+## 0.3.0 · 2026-12-28
 
-- Switch between English and Chinese on the website, all 40 component pages, interactive examples and four standalone projects. Preview links preserve language, appearance and customized props.
-- Added an English README, contributor and development guides, Skill references, and recordings of the components and four apps in both languages.
-- The React package remains `luma-kit-react@0.2.0`. Release attachments remain snapshots of their tagged versions.
+The package now includes 60 React components. [Try the 20 additions](https://yhgcs.github.io/luma-ui/?lang=en#/components?group=new) or [open one of eight working apps](https://yhgcs.github.io/luma-ui/?lang=en#/examples).
+
+- **Halo** combines PowerButton, ColorWheel, XYPad, LevelFader and CoverFlow in a lighting simulator with saved scenes.
+- **Alto** uses RouteMap, WheelPicker, SeatMap, SlideConfirm and SplitFlap to pick a departure and seats, confirm a simulated booking and download a sample ticket.
+- **Forma** links GradientEditor, BezierEditor, TransformBox, KineticType and Scrubber to edit a poster and export PNG, static SVG or animated SVG.
+- **Orbit** combines WeekStrip, BarChart, SwipeActions, ReorderList and CommandPalette for planning, keyboard reordering, rescheduling and undo.
+- **Components** include keyboard controls for two-axis inputs, alternatives to dragging and tests for canceled gestures. Stepper now accepts optional localized button `labels`. Existing component imports and stylesheet paths are unchanged.
+- **English and Chinese** are available on the site, component pages, example projects, READMEs and developer guides. Switching languages preserves in-progress edits. README recordings have still alternatives for reduced motion.
+- **Codex Skill** includes eight bilingual templates, the component archive, keyboard guidance and a linked lighting example. Use `inspect.mjs` to check versions and available templates.
+
+Run `npm install luma-kit-react@0.3.0` to upgrade. For a global skills CLI installation, use `npx -y skills@1.12.2 update luma-ui -g`. Find the standalone installer and snapshots in the [GitHub release](https://github.com/yhgcs/luma-ui/releases/tag/v0.3.0).
 
 ## 0.2.0 · First public release
 
