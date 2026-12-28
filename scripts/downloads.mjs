@@ -166,7 +166,7 @@ try {
     version,
     type: 'module',
     license: 'MIT',
-    description: 'Install the Luma UI Codex Skill with all four React examples.',
+    description: 'Install the Luma UI Codex Skill with all eight React examples.',
     bin: { 'luma-ui-skill': 'skill-cli.mjs' },
     engines: { node: '>=18' },
     homepage: homepage + '#/skill',

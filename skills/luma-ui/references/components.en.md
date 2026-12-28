@@ -1,4 +1,4 @@
-# Components and themes · Luma UI 0.2.0
+# Components and themes · Luma UI 0.3.0
 
 [简体中文](components.md) · [Skill guide](guide.en.md) · [Live component reference](https://yhgcs.github.io/luma-ui/?lang=en#/components)
 
@@ -13,7 +13,7 @@ import 'luma-kit-react/style.css'
 - `Card` supports `outline`, `soft`, `elevated` and `glass`. `Avatar` requires `name` and takes `src`, `fallback` and `size`. `Badge` takes `tone`, `dot` and children.
 - `Input`, `Textarea` and `Select` accept native `value`, `defaultValue` and `onChange(event)`. Use `label`, `hint` and `error` for associated text. `Input` supports `leading` and `trailing`. Supply option children or `options={[{ value, label, disabled }]}` for a single selection. `className` applies to the field wrapper and `ref` points to the native control.
 - `Checkbox` and `Switch` use `label`, `checked` with `onCheckedChange(boolean)` or `defaultChecked`. Both accept native `onChange`. Switch tones are `accent` and `success`.
-- `Slider` and `Stepper` take a numeric `value` with `onValueChange(number)` or `defaultValue`. They support `min`, `max`, `step` and `disabled`. Default ranges are 0–100 and 0–99 respectively. Label Slider via `aria-label` or an external label. Stepper requires `label`.
+- `Slider` and `Stepper` take a numeric `value` with `onValueChange(number)` or `defaultValue`. They support `min`, `max`, `step` and `disabled`. Default ranges are 0–100 and 0–99 respectively. Label Slider via `aria-label` or an external label. Stepper requires `label`. From 0.3.0, set `labels={{ decrease: 'Decrease quantity', increase: 'Increase quantity' }}` to provide localized names for both buttons.
 - `Segmented` requires `label` and `options` with labels, unique string values and optional disabled flags. Use `stretch` to fill the row. `Tabs` takes `label` and `items` that also include `content`. Both accept `value` with `onValueChange(string)` or `defaultValue`. Use Left, Right, Home and End.
 - `Accordion` takes `items={[{value, title, content}]}`. Its `value`, `defaultValue` and `onValueChange` always use string arrays. Set `multiple` to allow several open panels.
 - `Calendar` takes dates, a `locale`, `weekStartsOn` (0 for Sunday, 1 for Monday by default) and `value` or `defaultValue`. `onValueChange(date)` returns local noon. Read the local year, month and day. Arrow keys navigate and Enter selects. Page Up/Down moves by month, with Shift by year.
@@ -47,6 +47,40 @@ import 'luma-kit-react/style.css'
 - `RollingNumber` takes a numeric `value` and optional decimals, minDigits, group, locale and duration. Put units next to it.
 - `ActivityRings` takes `label` and `rings={[{label,value,max,color,endColor}]}`. Each ring has its own range with max defaulting to 100. Set size, thickness or center children.
 - `TrendChart` and `Heatmap` take `label`, `data={[{label,value}]}`, `index` with `onIndexChange(number)` or `defaultIndex`, `color` and `formatValue(n)`. TrendChart takes height and area. Heatmap fills columns with 7 rows by default. Use max to share a color scale.
+
+## New in 0.3.0
+
+### Light and spatial controls
+
+- [PowerButton](https://yhgcs.github.io/luma-ui/?lang=en#/components/powerbutton) Press a tactile, backlit button to toggle the power. `label`, `pressed / defaultPressed`, `onPressedChange`, `size`, `color`, `disabled`. Keep the label stable. Use aria-pressed for state and provide a visible status next to the button.
+- [XYPad](https://yhgcs.github.io/luma-ui/?lang=en#/components/xypad) Drag the crosshair to adjust two independent parameters at once. `label`, `labels`, `value / defaultValue`, `onValueChange`, `grid`, `height`, `color`, `disabled`. Both axes run from 0 to 100, from the lower left. Tab between axes and fine-tune with arrow keys.
+- [ColorWheel](https://yhgcs.github.io/luma-ui/?lang=en#/components/colorwheel) Move around the wheel for hue and toward the center for less saturation. `label`, `labels`, `value / defaultValue`, `onValueChange`, `lightness`, `size`, `disabled`. Hue runs clockwise. Move from neutral at the center to full saturation at the rim. Set lightness separately.
+- [LevelFader](https://yhgcs.github.io/luma-ui/?lang=en#/components/levelfader) Drag the illuminated fader vertically to adjust intensity or gain. `label`, `value / defaultValue`, `onValueChange`, `min / max / step`, `formatValue`, `segments`, `showValue`, `height`, `color`, `disabled`. Use matching heights and scales for adjacent channels. Adjust with Up, Down, Page Up and Page Down.
+- [CoverFlow](https://yhgcs.github.io/luma-ui/?lang=en#/components/coverflow) Swipe between covers. A quick flick carries you to the next one. `label`, `items`, `index / defaultIndex`, `onIndexChange`, `size`, `disabled`. Each cover is a button. Use non-interactive content. Tap a side cover, swipe or press an arrow key to switch.
+
+### Railway and confirmation
+
+- [WheelPicker](https://yhgcs.github.io/luma-ui/?lang=en#/components/wheelpicker) Flick the wheel vertically to snap the selected item to the center. `label`, `items`, `index / defaultIndex`, `onIndexChange`, `rows`, `itemHeight`, `disabled`. Flick to coast through options. Reduced motion removes inertia. Tap or use the arrow keys for exact selection.
+- [SeatMap](https://yhgcs.github.io/luma-ui/?lang=en#/components/seatmap) Pick seats across aisles while skipping unavailable places. `label`, `rows`, `unavailable`, `value / defaultValue`, `onValueChange`, `limit`, `disabled`. Use null for aisles. Arrows skip gaps and unavailable seats. With a limit of one, a new seat replaces the previous one.
+- [RouteMap](https://yhgcs.github.io/luma-ui/?lang=en#/components/routemap) Choose stops along a curved path and track the distance covered. `label`, `stops`, `index / defaultIndex`, `onIndexChange`, `color`, `disabled`. For short itineraries. Use compact station labels, then show the full stop name and time below.
+- [SlideConfirm](https://yhgcs.github.io/luma-ui/?lang=en#/components/slideconfirm) Slide all the way to confirm. Release early to return to the start. `label`, `confirmLabel / successLabel`, `confirmed / defaultConfirmed`, `onConfirmedChange`, `disabled`. Slide past 90% and release, tap twice, or focus and press Enter or Space. Handle any transaction in your app.
+- [SplitFlap](https://yhgcs.github.io/luma-ui/?lang=en#/components/splitflap) Watch each mechanical tile flip as the message changes. `text`, `label`, `size`, `duration`. Use for short codes or times. Only changed tiles flip. Screen readers receive the entire message.
+
+### Creative editing
+
+- [BezierEditor](https://yhgcs.github.io/luma-ui/?lang=en#/components/beziereditor) Drag two control points to adjust acceleration and overshoot. `label`, `value / defaultValue`, `onValueChange`, `progress`, `disabled`. Drag handles to edit a CSS easing curve. Tab through four coordinates. X spans 0–1 and Y spans −0.5–1.5 for overshoot.
+- [Scrubber](https://yhgcs.github.io/luma-ui/?lang=en#/components/scrubber) Drag the scale or tap a tick to fine-tune the reading. `label`, `value / defaultValue`, `onValueChange`, `min / max / step`, `formatValue`, `tickSpacing`, `majorEvery`, `disabled`. The value increases as the scale moves left. Tap, drag or use the arrow keys.
+- [GradientEditor](https://yhgcs.github.io/luma-ui/?lang=en#/components/gradienteditor) Move stops, add or remove colors, and preview the gradient as you edit. `label`, `value / defaultValue`, `onValueChange`, `maxStops`, `labels`, `disabled`. Drag stops and use the color well to edit the selected one. New stops split the widest gap. Keep at least two.
+- [TransformBox](https://yhgcs.github.io/luma-ui/?lang=en#/components/transformbox) Move content on a canvas and drag the corner handles to rotate or resize. `label`, `children`, `value / defaultValue`, `onValueChange / onCommit`, `handles`, `labels`, `disabled`. Give the parent a height. Drag to move, rotate at the top left or scale at the bottom right. Tab through all four parameters.
+- [KineticType](https://yhgcs.github.io/luma-ui/?lang=en#/components/kinetictype) Animate type along a wave or an arc, or stretch individual letters. `text`, `effect`, `amplitude`, `progress`, `duration`. For short headings. Inherits the surrounding typeface. Plays once unless driven by progress.
+
+### Planning and commands
+
+- [WeekStrip](https://yhgcs.github.io/luma-ui/?lang=en#/components/weekstrip) Browse dates by week, with dots under days that have plans. `label`, `value / defaultValue`, `onValueChange`, `marks`, `locale / weekStartsOn`, `labels`. Use Left and Right to move by day and Page Up and Page Down by week. Local dates preserve the weekday across months.
+- [BarChart](https://yhgcs.github.io/luma-ui/?lang=en#/components/barchart) Select a bar to see its value and compare changes above and below zero. `label`, `data`, `index / defaultIndex`, `onIndexChange`, `formatValue`, `height`, `color`. Zero is positioned automatically. Arrow through values for precise comparisons in addition to color.
+- [SwipeActions](https://yhgcs.github.io/luma-ui/?lang=en#/components/swipeactions) Swipe a row to reveal quick actions such as archive and delete. `label`, `children`, `actions`, `onAction`, `open / defaultOpen`, `onOpenChange`. Swipe away from the trailing edge or use the menu button. Press Escape to close. Offer undo for destructive actions.
+- [ReorderList](https://yhgcs.github.io/luma-ui/?lang=en#/components/reorderlist) Drag a handle to reorder the list, or move an item with the arrow keys. `label`, `items`, `onOrderChange`, `labels`, `disabled`. Drag a handle to reorder and press Escape to cancel. You can also use the arrow keys or tap the handle for move buttons. Apply the new order in the parent.
+- [CommandPalette](https://yhgcs.github.io/luma-ui/?lang=en#/components/commandpalette) Filter commands by keyword and press Enter to run the selected action. `title`, `open / onOpenChange`, `commands`, `onSelect`, `placeholder / empty / closeLabel`. Use Up and Down, Enter to run, and Escape to close. Bind the opening shortcut in the host to avoid collisions.
 
 ## Themes and localization
 

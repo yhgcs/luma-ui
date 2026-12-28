@@ -1,19 +1,27 @@
 import { strict as assert } from 'node:assert'
 import { createHash } from 'node:crypto'
 import { spawnSync } from 'node:child_process'
-import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import {
+  existsSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  realpathSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { unzipSync } from 'fflate'
-import { projects, publicFiles } from '../skills/luma-ui/scripts/projects.mjs'
+import { projects, publicFiles, bundledVersion } from '../skills/luma-ui/scripts/projects.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const { version } = JSON.parse(readFileSync(join(root, 'packages/ui/package.json'), 'utf8'))
 const downloads = join(root, 'apps/site/public/downloads')
 const name = 'luma-kit-react-' + version + '.tgz'
 const tgz = readFileSync(join(downloads, name))
-const work = mkdtempSync(join(tmpdir(), 'luma-bundle-test-'))
+const work = realpathSync(mkdtempSync(join(tmpdir(), 'luma-bundle-test-')))
 const skill = join(work, 'skills/luma-ui')
 const installer = join(root, 'scripts/install-skill.mjs')
 const create = join(skill, 'scripts/create-example.mjs')
@@ -84,6 +92,7 @@ function runCLI(args, ok = true) {
   return result.stdout.trim()
 }
 try {
+  assert.equal(version, bundledVersion)
   const sums = readFileSync(join(downloads, 'SHA256SUMS'), 'utf8').trim().split('\n')
   assert.equal(sums.length, Object.keys(projects).length + 5)
   for (const line of sums) {
@@ -139,7 +148,8 @@ try {
     ])
       assert.ok(source.has(name + suffix), name + suffix)
     const readme = source.get('README' + suffix).toString()
-    for (const id of ['components', ...Object.keys(projects)]) {
+    const galleries = ['components', 'controls', 'journey', 'planning', 'motion']
+    for (const id of [...galleries, ...Object.keys(projects)]) {
       const prefix = 'docs/demos/' + id + '-' + lang
       for (const extension of ['.gif', '.webp']) {
         const file = prefix + extension
@@ -152,7 +162,9 @@ try {
         data.includes(Buffer.from([0x21, 0xf9, 0x04]), data.length / 3),
         prefix + ' must contain multiple frames',
       )
-      const route = id === 'components' ? id : 'examples/' + id
+      const poster = source.get(prefix + '.webp')
+      assert.equal(poster.toString('ascii', 8, 12), 'WEBP', prefix + ' must have a WebP alternative')
+      const route = galleries.includes(id) ? 'components' : 'examples/' + id
       assert.ok(readme.includes('?lang=' + lang + '#/' + route), route)
     }
   }
@@ -218,6 +230,15 @@ try {
     new Map([...skillFiles, ['saved.txt', Buffer.from('local changes')]]),
     join(backupDir, backups[0], 'luma-ui'),
   )
+  const scan = spawnSync(process.execPath, [join(skill, 'scripts/inspect.mjs'), work], {
+    cwd: work,
+    encoding: 'utf8',
+  })
+  assert.equal(scan.status, 0, scan.stderr)
+  const report = JSON.parse(scan.stdout)
+  assert.deepEqual(report.templates, Object.keys(projects))
+  assert.equal(report.bundledVersion, version)
+  assert.equal(report.archive, join(skill, 'assets', name))
   run(create, ['unknown', 'unused'], false)
   assert.ok(!existsSync(join(work, 'unused')))
   for (const id of Object.keys(projects)) {
@@ -227,10 +248,10 @@ try {
     run(create, [id, id], false)
     compareAll(examples, directory)
     equal(examples, 'vendor/' + name, tgz)
-    assert.equal(
-      JSON.parse(examples.get('package.json').toString()).dependencies['luma-kit-react'],
-      'file:vendor/' + name,
-    )
+    const { dependencies } = JSON.parse(examples.get('package.json').toString())
+    assert.equal(dependencies['luma-kit-react'], 'file:vendor/' + name)
+    assert.match(dependencies.react, /^\d+\.\d+\.\d+$/)
+    assert.equal(dependencies.react, dependencies['react-dom'])
     for (const file of publicFiles(id)) {
       equal(skillFiles, 'assets/examples/' + file, examples.get(file))
       equal(source, 'apps/site/' + file, examples.get(file))

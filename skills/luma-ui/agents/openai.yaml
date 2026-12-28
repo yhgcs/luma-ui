@@ -1,4 +1,4 @@
 interface:
   display_name: 'Luma UI'
-  short_description: '用 Luma UI 的 40 个组件搭建动效界面，生成并验证四类完整 React 页面'
-  default_prompt: '用 $luma-ui 创建一个可运行的运动看板，联动活动圆环、趋势图和训练记录，验证键盘与窄屏交互。'
+  short_description: '用 Luma UI 的 60 个组件构建交互界面，从八套 React 页面模板起步并验证动效'
+  default_prompt: '用 $luma-ui 从 Forma 模板创建动态海报编辑器，支持拖拽排字、曲线调整和导出。验证键盘、窄屏与减少动态效果，启动预览。'

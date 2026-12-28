@@ -1,5 +1,43 @@
 // The same manifest drives the website downloads and the installed skill's scaffolder.
+export const bundledVersion = '0.3.0'
+export const packageFilename = 'luma-kit-react-' + bundledVersion + '.tgz'
 export const projects = {
+  halo: {
+    title: 'Halo · 灯光实验室',
+    english: 'Halo · Light lab',
+    about: 'A real-time vector light simulation. Scenes stay in this browser. No hardware is connected.',
+    theme: 'dark',
+    files: ['Halo.tsx', 'halo.css', 'Lamp.tsx', 'storage.ts'],
+    images: [],
+    note: '灯光为实时矢量模拟，仅在当前浏览器保存场景，不连接设备。',
+  },
+  alto: {
+    title: 'Alto · 高山列车',
+    english: 'Alto · Alpine railway',
+    about: 'Routes, fares, seats and bookings are simulated. Sample tickets are not valid for travel.',
+    theme: 'light',
+    files: ['Alto.tsx', 'alto.css', 'Panorama.tsx', 'rail.ts', 'storage.ts'],
+    images: [],
+    note: '线路、价格、余票与购票均为模拟。下载的样票不可乘车。',
+  },
+  forma: {
+    title: 'Forma · 动态海报',
+    english: 'Forma · Motion poster',
+    about: 'Editing and export run locally in your browser.',
+    theme: 'light',
+    files: ['Forma.tsx', 'forma.css', 'PosterArt.tsx', 'poster.ts', 'exportPoster.tsx'],
+    images: [],
+    note: '编辑和导出均在浏览器本地完成。',
+  },
+  orbit: {
+    title: 'Orbit · 每日计划',
+    english: 'Orbit · Daily planner',
+    about: 'Tasks stay in the current browser. You can remove the sample tasks at any time.',
+    theme: 'light',
+    files: ['Orbit.tsx', 'orbit.css', 'OrbitArt.tsx', 'planner.ts', 'storage.ts'],
+    images: [],
+    note: '任务只在当前浏览器保存。可随时清除示例任务。',
+  },
   shop: {
     title: 'Aural · 耳机商店',
     english: 'Aural · Headphone store',
@@ -53,6 +91,8 @@ export function projectFiles(id, read, archive, tgz, license) {
   const def = projects[id]
   const json = (value) => JSON.stringify(value, null, 2) + '\n'
   const entry = def.files[0].slice(0, -4)
+  // Keep both renderers on the same tested release even with staggered npm caches.
+  const reactVersion = '19.3.1'
   return {
     ...Object.fromEntries(publicFiles(id).map((file) => [file, read(file)])),
     ['vendor/' + archive]: tgz,
@@ -69,8 +109,8 @@ export function projectFiles(id, read, archive, tgz, license) {
       dependencies: {
         'luma-kit-react': 'file:vendor/' + archive,
         'lucide-react': '^0.577.0',
-        react: '^19.2.4',
-        'react-dom': '^19.2.4',
+        react: reactVersion,
+        'react-dom': reactVersion,
       },
       devDependencies: {
         '@types/react': '^19.2.14',

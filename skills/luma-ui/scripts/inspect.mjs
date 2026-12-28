@@ -1,4 +1,5 @@
-import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import { projects, publicFiles, packageFilename, bundledVersion } from './projects.mjs'
+import { existsSync, readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -20,10 +21,8 @@ function inspect(name) {
 
 function archive(dir) {
   if (!existsSync(dir)) return
-  const files = readdirSync(dir).filter((f) => /^luma-kit-react-\d+\.\d+\.\d+\.tgz$/.test(f))
-  const current = files.find((name) => name === 'luma-kit-react-0.2.0.tgz')
-  if (current) return join(dir, current)
-  if (files.length === 1) return join(dir, files[0])
+  const match = join(dir, packageFilename)
+  if (existsSync(match)) return match
 }
 
 const ui = inspect('luma-kit-react')
@@ -32,12 +31,12 @@ const result = {
   react: inspect('react')?.version ?? null,
   reactDOM: inspect('react-dom')?.version ?? null,
   ui,
-  bundledVersion: '0.2.0',
-  templates:
-    existsSync(join(skill, 'assets/examples/src/showcase/Shop.tsx')) ||
-    existsSync(resolve(skill, '../../apps/site/src/showcase/Shop.tsx'))
-      ? ['shop', 'studio', 'pulse', 'focus']
-      : [],
+  bundledVersion,
+  templates: Object.keys(projects).filter((id) =>
+    [join(skill, 'assets/examples'), resolve(skill, '../../apps/site')].some((root) =>
+      publicFiles(id).every((file) => existsSync(join(root, file))),
+    ),
+  ),
   types: ui ? existsSync(join(ui.path, 'dist/index.d.ts')) : false,
   stylesheet: ui ? existsSync(join(ui.path, 'dist/style.css')) : false,
   archive:

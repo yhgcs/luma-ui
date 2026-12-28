@@ -1,11 +1,11 @@
 import { readFileSync, existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import { join, resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { projectFiles, projects } from './projects.mjs'
+import { projectFiles, projects, packageFilename } from './projects.mjs'
 
 const [id, target, ...extra] = process.argv.slice(2)
 if (!Object.hasOwn(projects, id) || !target || extra.length) {
-  console.error('用法  node create-example.mjs <shop|studio|pulse|focus> <新目录>')
+  console.error('node create-example.mjs <' + Object.keys(projects).join('|') + '> <new-directory>')
   process.exit(1)
 }
 const dest = resolve(target)
@@ -16,7 +16,7 @@ const installed = existsSync(join(assets, 'examples'))
 const workspace = resolve(skill, '../..')
 const site = installed ? join(assets, 'examples') : join(workspace, 'apps/site')
 const pkg = installed ? assets : join(site, 'public/downloads')
-const filename = 'luma-kit-react-0.2.0.tgz'
+const filename = packageFilename
 if (!existsSync(join(pkg, filename)))
   throw new Error('找不到版本匹配的组件包。请在源码根目录运行 npm run bundle，或重新解压官网 Skill 包。')
 const files = projectFiles(
