@@ -81,7 +81,7 @@ test('English docs cover every component, both search languages and interactive 
   await expect(page.getByRole('heading', { name: /Make interaction/ })).toBeVisible()
   await verifyEnglish(page)
   await page.getByRole('link', { name: 'Browse components' }).click()
-  await expect(page.locator('.component')).toHaveCount(80)
+  await expect(page.locator('.component')).toHaveCount(100)
   await verifyEnglish(page)
   await page.getByRole('button', { name: 'Motion', exact: true }).click()
   await page.getByLabel('Filter components').fill('翻转')
@@ -108,15 +108,51 @@ test('English docs cover every component, both search languages and interactive 
   }
 })
 
-test('all 13 apps retain in-progress choices and expose bilingual project downloads', async ({
+test('all 20 apps retain in-progress choices and expose bilingual project downloads', async ({
   page,
 }) => {
+  test.setTimeout(120000)
   for (const app of cases) {
     await page.goto('/?lang=en#/examples/' + app.id)
     await expect(page.locator('.cs-view [class$="-app"]')).toBeVisible()
     await expect(page).toHaveTitle(english(app.name) + ' · Luma UI')
     await verifyEnglish(page)
-    if (app.id === 'astra') {
+    if (app.id === 'atelier') {
+      await page.getByRole('radio', { name: 'Rose gold' }).click()
+      await page.locator('.language-button').click()
+      await expect(page.locator('.at-part').first()).toContainText('玫瑰金')
+      await page.locator('.language-button').click()
+    } else if (app.id === 'cirrus') {
+      await page.getByRole('button', { name: 'Birch Pass' }).click()
+      await page.locator('.language-button').click()
+      await expect(page.locator('.ci-copy h2')).toHaveText('白桦岭')
+      await page.locator('.language-button').click()
+    } else if (app.id === 'posta') {
+      await page.locator('.po-writing textarea').fill('Across the bay')
+      await page.locator('.language-button').click()
+      await expect(page.locator('.po-writing textarea')).toHaveValue('Across the bay')
+      await page.locator('.language-button').click()
+    } else if (app.id === 'pico') {
+      await page.locator('.pi-strip button').nth(1).click()
+      await page.locator('.language-button').click()
+      await expect(page.locator('.pi-strip button').nth(1)).toHaveAttribute('aria-pressed', 'true')
+      await page.locator('.language-button').click()
+    } else if (app.id === 'kino') {
+      await page.locator('.ki-dates button').nth(1).click()
+      await page.locator('.language-button').click()
+      await expect(page.locator('.ki-info h2')).toHaveText('在风里计数')
+      await page.locator('.language-button').click()
+    } else if (app.id === 'grid') {
+      await page.locator('.gr-settings input').first().press('Home')
+      await page.locator('.language-button').click()
+      await expect(page.locator('.gr-settings input').first()).toHaveValue('0')
+      await page.locator('.language-button').click()
+    } else if (app.id === 'crumb') {
+      await page.getByRole('button', { name: 'More servings' }).click()
+      await page.locator('.language-button').click()
+      await expect(page.locator('.cr-items b').first()).toContainText('350 g')
+      await page.locator('.language-button').click()
+    } else if (app.id === 'astra') {
       await page.locator('.as-switch button').nth(1).click()
       await page.locator('.lu-compass').press('Home')
       await page.locator('.language-button').click()

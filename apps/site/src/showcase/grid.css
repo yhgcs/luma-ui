@@ -1,0 +1,411 @@
+.gr-app {
+  --lu-solid: #142832;
+  --lu-soft: #f6f8f9;
+  --lu-ink: #16262e;
+  --lu-muted: #54666e;
+  --lu-line: #e5eaed;
+  --lu-switch-on: #068366;
+  --lu-accent: #05795e;
+  --lu-accent-ink: #00694d;
+  min-height: calc(100svh - var(--case-header));
+  background: #f4f7f8;
+  color: var(--lu-ink);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.gr-app > header,
+.gr-app h1,
+.gr-app h1 span,
+.gr-app > header > span,
+.gr-bar,
+.gr-bar > div,
+.gr-layout h3,
+.gr-metrics > div > span,
+.gr-foot,
+.gr-foot > span,
+.gr-ratios > div,
+.gr-key button,
+.gr-data button,
+.gr-settings > div > div,
+.gr-devices td button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.gr-app > header {
+  background: white;
+  border-bottom: 1px solid var(--lu-line);
+  padding: 15px max(5vw, (100vw - 1420px)/2);
+  gap: 20px;
+}
+.gr-app h1 {
+  font-size: 24px;
+  font-weight: 680;
+  letter-spacing: -0.058em;
+}
+.gr-app h1 span {
+  background: #a6facd;
+  width: 31px;
+  height: 31px;
+  justify-content: center;
+  border-radius: 9px;
+}
+.gr-app header > span {
+  margin-left: auto;
+  background: #e0f6ea;
+  color: #12614c;
+  border-radius: 20px;
+  font-size: 12px;
+  padding: 5px 10px;
+}
+.gr-app i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #088264;
+  flex: none;
+}
+.gr-shell {
+  width: min(90%, 1420px);
+  margin: auto;
+  padding: 28px 0 52px;
+}
+.gr-bar {
+  justify-content: space-between;
+  margin-bottom: 21px;
+  flex-wrap: wrap;
+}
+.gr-bar h2 {
+  font-size: clamp(26px, 2.5vw, 44px);
+  letter-spacing: -0.045em;
+}
+.gr-bar > div > span {
+  white-space: nowrap;
+  font-size: 13px;
+  color: var(--lu-muted);
+}
+.gr-bar .lu-combo {
+  width: 165px;
+}
+.gr-bar input {
+  height: 38px;
+  border-radius: 9px;
+  font-weight: 550;
+}
+.gr-metrics,
+.gr-layout {
+  display: grid;
+  gap: 18px;
+}
+.gr-metrics {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 18px;
+}
+.gr-metrics > div,
+.gr-layout section {
+  border: 1px solid var(--lu-line);
+  background: white;
+  border-radius: 16px;
+  min-width: 0;
+  box-shadow: 0 2px 4px #172a4110;
+  padding: 21px clamp(18px, 1.8vw, 30px);
+}
+.gr-metrics > div:first-child {
+  background: #153d37;
+  color: #ecfff4;
+  border-color: #153d37;
+}
+.gr-metrics > div:first-child > span,
+.gr-metrics > div:first-child small {
+  color: #a7f9cf;
+}
+.gr-metrics > div > span {
+  font-size: 13px;
+  color: var(--lu-muted);
+}
+.gr-metrics strong {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 7px;
+  font-size: clamp(29px, 2.5vw, 48px);
+  font-weight: 570;
+  letter-spacing: -0.05em;
+  margin-top: 12px;
+  line-height: 1.15;
+}
+.gr-metrics .lu-number {
+  font: inherit;
+  color: inherit;
+}
+.gr-metrics small {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--lu-muted);
+  letter-spacing: 0;
+}
+.gr-layout {
+  grid-template-columns: minmax(0, 1.46fr) minmax(0, 1fr);
+}
+.gr-layout h3 {
+  font-weight: 600;
+  font-size: 17px;
+  letter-spacing: -0.025em;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  line-height: 1.4;
+}
+.gr-layout h3 > span {
+  font-size: 12px;
+  color: var(--lu-muted);
+  font-weight: 500;
+}
+.gr-flow {
+  display: flex;
+  flex-direction: column;
+}
+.gr-flow .lu-sankey {
+  width: 100%;
+  height: clamp(178px, 21svh, 285px);
+  margin: auto;
+}
+.gr-flow .lu-sankey text {
+  font-weight: 550;
+  font-size: 15.5px;
+}
+.gr-foot {
+  justify-content: center;
+  color: var(--lu-muted);
+  font-size: 13px;
+  gap: 18px;
+  margin-top: 11px;
+  flex-wrap: wrap;
+  min-height: 23px;
+}
+.gr-foot > button {
+  background: #e7f4ef;
+  padding: 3px 10px;
+  border-radius: 7px;
+  color: #146354;
+}
+.gr-foot b,
+.gr-key b {
+  font-weight: 600;
+  color: #203844;
+}
+.gr-empty {
+  margin: auto;
+  padding: 60px 0;
+  color: var(--lu-muted);
+}
+.gr-ratios {
+  display: flex;
+  flex-direction: column;
+}
+.gr-ratios > div {
+  flex: 1;
+  justify-content: space-evenly;
+  gap: 5%;
+}
+.gr-ratios .lu-donut {
+  width: min(51%, 260px);
+  flex: none;
+}
+.gr-ratios .lu-donut b {
+  font-size: 14cqw;
+  letter-spacing: -0.05em;
+}
+.gr-ratios .lu-donut small {
+  font-size: max(10px, 6cqw);
+  color: #55636a;
+}
+.gr-key {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+}
+.gr-key button {
+  width: 100%;
+  background: #fff;
+  font-size: 13px;
+  border-radius: 9px;
+  padding: 7px;
+  color: #3f555f;
+}
+.gr-key button[aria-pressed='true'],
+.gr-key button:enabled:hover {
+  background: #eaf0f2;
+}
+.gr-key button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.gr-key b,
+.gr-settings b {
+  margin-left: auto;
+}
+.gr-devices .lu-data {
+  border: 0;
+  border-radius: 9px;
+  font-size: 13px;
+}
+.gr-devices .lu-data :is(td, th) {
+  padding: 10px clamp(7px, 1vw, 16px);
+}
+.gr-devices .lu-toggle {
+  vertical-align: middle;
+}
+.gr-devices td button {
+  font-size: 13px;
+  height: 26px;
+}
+.gr-devices td button:hover {
+  color: #027359;
+}
+.gr-devices td button svg {
+  color: #607683;
+}
+.gr-settings > div {
+  display: grid;
+  gap: 9px;
+  margin-top: 19px;
+}
+.gr-settings > div > div {
+  font-size: 14px;
+}
+.gr-settings b {
+  font-size: 13px;
+  font-weight: 600;
+}
+.gr-settings .lu-slider {
+  width: 100%;
+}
+.gr-settings p {
+  font-size: 12px;
+  color: #566971;
+  margin-top: 14px;
+}
+.gr-edit {
+  display: grid;
+  gap: 22px;
+}
+.gr-edit .lu-slider {
+  width: 100%;
+}
+@media (max-width: 1090px) {
+  .gr-shell {
+    width: 94%;
+  }
+  .gr-app > header {
+    padding-inline: 3%;
+  }
+  .gr-metrics,
+  .gr-layout {
+    gap: 12px;
+  }
+  .gr-layout {
+    grid-template-columns: 1.2fr 1fr;
+  }
+  .gr-metrics > div,
+  .gr-layout section {
+    padding: 18px 16px;
+  }
+  .gr-ratios > div {
+    gap: 1%;
+  }
+  .gr-ratios .lu-donut {
+    width: 45%;
+  }
+  .gr-key button {
+    gap: 5px;
+  }
+}
+@media (max-width: 841px) {
+  .gr-layout {
+    grid-template-columns: 1fr;
+  }
+  .gr-metrics {
+    grid-template-columns: repeat(2, 1fr);
+    margin-bottom: 12px;
+  }
+  .gr-layout .gr-devices {
+    grid-row: 4;
+  }
+  .gr-ratios .lu-donut {
+    width: min(50%, 201px);
+  }
+  .gr-key {
+    max-width: 260px;
+  }
+}
+@media (max-width: 600px) {
+  .gr-app > header {
+    gap: 6px;
+    padding: 14px 4%;
+  }
+  .gr-app h1 {
+    font-size: 21px;
+    margin-right: auto;
+  }
+  .gr-app header > span,
+  .gr-bar > div > span {
+    display: none;
+  }
+  .gr-shell {
+    padding-top: 22px;
+    width: 92%;
+  }
+  .gr-bar {
+    margin-bottom: 15px;
+  }
+  .gr-bar h2 {
+    font-size: 23px;
+  }
+  .gr-bar .lu-combo {
+    width: 134px;
+  }
+  .gr-metrics {
+    gap: 9px;
+  }
+  .gr-metrics > div {
+    padding: 15px;
+  }
+  .gr-metrics strong {
+    font-size: 25px;
+    margin-top: 7px;
+  }
+  .gr-metrics small {
+    font-size: 12px;
+  }
+  .gr-metrics > div > span {
+    font-size: 12px;
+  }
+  .gr-foot {
+    gap: 7px;
+    font-size: 11px;
+  }
+  .gr-foot > span {
+    gap: 4px;
+  }
+  .gr-devices .lu-data :is(td, th) {
+    padding: 9px 7px;
+  }
+  .gr-flow .lu-sankey {
+    height: auto;
+    aspect-ratio: 420/230;
+  }
+  .gr-devices td button {
+    gap: 5px;
+  }
+}
+@media (max-width: 370px) {
+  .gr-key button {
+    padding: 6px 4px;
+    font-size: 11px;
+  }
+  .gr-metrics > div {
+    padding: 13px;
+  }
+}

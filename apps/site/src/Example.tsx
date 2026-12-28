@@ -46,6 +46,8 @@ export function Example({
     settings.defaultFlipped,
     settings.defaultChecked,
     settings.start,
+    settings.descending,
+    settings.sortable,
     settings.step,
     settings.expand,
   ].join('/')

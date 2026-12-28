@@ -45,6 +45,7 @@ test('fourth scene, lazy playground and linked guide work on a direct visit and 
   await expect(page.locator('.hero-orbit .lu-planet')).toBeVisible()
   await expect(page.locator('html')).toHaveAttribute('data-luma-theme', 'dark')
   await page.locator('.explore').scrollIntoViewIfNeeded()
+  await page.locator('.categories button').filter({ hasText: 'Planet' }).click()
   await expect(page.locator('.playground .lu-planet')).toBeVisible()
   await page.goto('/?lang=en#/docs')
   const globe = page.locator('#planet .lu-planet')
@@ -53,10 +54,10 @@ test('fourth scene, lazy playground and linked guide work on a direct visit and 
   await page.locator('#planet .lu-compass').press('ArrowRight')
   await expect(globe).toHaveAttribute('aria-valuenow', '0')
 })
-test('the new gallery keeps pointer gestures on tree nodes, dividers and thumbnails, with usable document links', async ({
+test('the full gallery keeps pointer gestures on tree nodes, dividers and thumbnails, with usable document links', async ({
   page,
 }) => {
-  await page.goto('/?lang=en#/components?group=new')
+  await page.goto('/?lang=en#/components')
   const node = page.getByRole('treeitem', { name: 'Themes' })
   await node.click()
   await page.getByRole('treeitem', { name: 'night.css' }).click()
@@ -68,7 +69,7 @@ test('the new gallery keeps pointer gestures on tree nodes, dividers and thumbna
   await expect(split).toHaveAttribute('aria-valuenow', '43')
   await page.locator('.lu-strip button').nth(1).click()
   await expect(page.locator('.lu-strip button').nth(1)).toHaveAttribute('aria-pressed', 'true')
-  await expect(page).toHaveURL(/components\?group=new$/)
+  await expect(page).toHaveURL(/components$/)
   await page.locator('a[href="#/components/treeview"]').click()
   await expect(page.locator('h1')).toContainText('TreeView')
 })

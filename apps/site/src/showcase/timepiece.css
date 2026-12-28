@@ -1,0 +1,277 @@
+.at-watch {
+  position: relative;
+  aspect-ratio: 1;
+  width: 100%;
+  isolation: isolate;
+  container-type: inline-size;
+  --at-deep: color-mix(in srgb, var(--at-metal) 55%, #100b07);
+  --at-mid: color-mix(in srgb, var(--at-metal) 82%, white);
+  --at-shine: color-mix(in srgb, var(--at-metal) 42%, #fffbef);
+  --at-steel: conic-gradient(
+    from -32deg,
+    var(--at-shine),
+    var(--at-metal) 10deg,
+    #fff8df 27deg,
+    var(--at-deep) 55deg,
+    var(--at-mid) 83deg,
+    var(--at-deep) 111deg,
+    var(--at-shine) 154deg,
+    var(--at-metal) 170deg,
+    var(--at-shine) 188deg,
+    var(--at-deep) 221deg,
+    #30241a 232deg,
+    var(--at-mid) 259deg,
+    var(--at-metal) 273deg,
+    #fff6df 282deg,
+    var(--at-deep) 305deg,
+    var(--at-shine) 334deg,
+    var(--at-shine)
+  );
+}
+.at-flat,
+.at-back,
+.at-watch .at-layer {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.at-watch .at-layer {
+  outline-color: #f2d8a8;
+  perspective: 2000px;
+}
+.at-flat > * {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+}
+.at-belt {
+  position: absolute;
+  inset: -63% 30%;
+  overflow: hidden;
+  border-radius: 5cqw;
+  box-shadow:
+    inset 0 0 0 0.42cqw #0006,
+    inset 0 0 1.2cqw #0005,
+    2cqw 3cqw 6cqw #0009;
+  background:
+    repeating-linear-gradient(11deg, #0000 0 1px, #fff1 1.5px 2px),
+    repeating-linear-gradient(-27deg, #0002 0 1px, transparent 1px 3px),
+    linear-gradient(
+      90deg,
+      #0006,
+      transparent 5%,
+      #0003 13%,
+      #fff2 16%,
+      #0001 54%,
+      #0002 82%,
+      #0007 92%,
+      #fff1 95%,
+      #0007
+    ),
+    var(--at-band);
+}
+.at-belt:before,
+.at-belt:after {
+  content: '';
+  position: absolute;
+  inset: 0 5%;
+  border-inline: 0.44cqw dashed color-mix(in srgb, var(--at-band) 55%, #eed59c);
+  box-shadow:
+    inset 1.3cqw 0 0.4cqw #1009001a,
+    inset -1.3cqw 0 0.4cqw #1009001a;
+}
+.at-belt:after {
+  inset: 0 8.5%;
+  border-inline: 0.2cqw solid #0002;
+}
+.at-belt i {
+  position: absolute;
+  inset: -1% 0 71%;
+  background:
+    linear-gradient(0deg, #110900ad, transparent 15%),
+    repeating-linear-gradient(1deg, #0003 0, #0000 0.5cqw, #0000 7cqw, #0002 8cqw);
+  box-shadow: 0 0.6cqw 0.9cqw #0007;
+}
+.at-belt i + i {
+  inset: 71% 0 -1%;
+  transform: rotate(180deg);
+}
+.at-lugs {
+  position: absolute;
+  inset: -1.3% 13%;
+}
+.at-lugs i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 23%;
+  height: 28%;
+  background: linear-gradient(
+    107deg,
+    var(--at-deep) 15%,
+    #fffae9 30%,
+    var(--at-mid) 34%,
+    var(--at-metal) 49%,
+    var(--at-shine) 68%,
+    var(--at-deep) 75%
+  );
+  clip-path: polygon(44% 2%, 82% 0, 100% 99%, 0 100%);
+  border-radius: 25%;
+}
+.at-lugs i:nth-child(2) {
+  left: auto;
+  right: 0;
+  transform: scaleX(-1);
+}
+.at-lugs i:nth-child(3) {
+  top: auto;
+  bottom: 0;
+  transform: scaleY(-1);
+}
+.at-lugs i:last-child {
+  inset: auto 0 0 auto;
+  transform: rotate(180deg);
+}
+.at-winder {
+  position: absolute;
+  inset: 44% 3% 44% auto;
+  width: 8%;
+  background: linear-gradient(var(--at-deep), var(--at-shine), var(--at-deep));
+  box-shadow: 0.4cqw 1cqw 1cqw #0005;
+}
+.at-winder i {
+  position: absolute;
+  inset: -6% -21% -6% 52%;
+  border-radius: 21%;
+  background:
+    repeating-linear-gradient(0deg, #0006 0 0.28cqw, transparent 0.4cqw 0.72cqw),
+    linear-gradient(
+      var(--at-metal),
+      #fff2ce 23%,
+      var(--at-metal) 55%,
+      var(--at-deep) 83%,
+      var(--at-metal)
+    );
+  box-shadow:
+    inset 0.4cqw 0 0.32cqw #0004,
+    0.32cqw 0 var(--at-shine);
+}
+.at-body,
+.at-bezel,
+.at-bezel div,
+.at-bezel i,
+.at-body div,
+.at-crystal,
+.at-dial {
+  border-radius: 50%;
+  aspect-ratio: 1;
+}
+.at-body,
+.at-bezel,
+.at-body div,
+.at-bezel div {
+  background: var(--at-steel);
+  display: grid;
+  place-items: center;
+}
+.at-body {
+  position: absolute;
+  inset: 7%;
+  box-shadow:
+    inset 0 0 0 0.2cqw #fff8,
+    0 0.6cqw 0 var(--at-deep),
+    0 2cqw 2cqw #0008,
+    0 0.3cqw 1.3cqw #000b;
+}
+.at-body div {
+  width: 79%;
+  transform: rotate(60deg);
+  box-shadow: 0 0 1.2cqw #000a;
+}
+.at-body span {
+  position: absolute;
+  color: var(--at-deep);
+  text-align: center;
+  letter-spacing: 1cqw;
+  font: 4cqw/2 Georgia;
+}
+.at-bezel {
+  position: relative;
+  width: 85%;
+  box-shadow:
+    0 0.5cqw 0.9cqw #0006,
+    inset 0 0 0 0.25cqw #fff8;
+  mask: radial-gradient(circle closest-side, transparent 86%, #000 86.5%);
+}
+.at-flat > .at-bezel {
+  position: absolute;
+}
+.at-bezel div {
+  width: 96%;
+  transform: rotate(72deg);
+  box-shadow:
+    0 0 0 0.19cqw #3227159e,
+    0 0 0 0.29cqw #fff9,
+    0 0.3cqw 0.5cqw #0005;
+}
+.at-bezel i {
+  position: absolute;
+  inset: 4%;
+  background: repeating-conic-gradient(#0002 0 1deg, transparent 1deg 2deg), var(--at-steel);
+  box-shadow:
+    0 0 0 0.32cqw #fff5,
+    0 0 0.7cqw #241f17;
+}
+.at-crystal {
+  width: 74%;
+  background: linear-gradient(152deg, #fff3, #fff0 30% 58%, #c5d9ff0d 59%, #fff0 79%);
+  box-shadow:
+    inset 0 0 0.42cqw 0.35cqw #fffc,
+    inset 1.2cqw 1.2cqw 1.2cqw #0004,
+    inset -2cqw -0.6cqw 1.6cqw #fff1,
+    0 0 0 0.28cqw #b9d5eb8a;
+}
+.at-dial {
+  width: 75%;
+  position: relative;
+  box-shadow: 0 1cqw 2cqw #0006;
+}
+.at-flat > .at-dial {
+  position: absolute;
+}
+.at-dial:before {
+  position: absolute;
+  inset: 14%;
+  border: 0.19cqw solid #a48d704d;
+  border-radius: 50%;
+  content: '';
+  z-index: 1;
+}
+.at-dial > span,
+.at-dial > i {
+  position: absolute;
+  top: 66%;
+  width: 100%;
+  text-align: center;
+  font: 1.55cqw/1.5 Georgia;
+  opacity: 0.9;
+}
+.at-dial > i {
+  inset: 47% 13% auto auto;
+  width: 7%;
+  font: 600 2.8cqw/1.45 var(--lu-font);
+  letter-spacing: -0.02em;
+  color: #201506;
+  background: #fbefcd;
+  box-shadow: inset 0.18cqw 0.3cqw 0.4cqw #0006;
+  opacity: 1;
+}
+.at-dial .lu-analog {
+  transition:
+    background-color 0.65s,
+    color 0.65s;
+}
+.at-dial .lu-analog svg text {
+  font-family: Georgia, serif;
+  font-weight: 500;
+}

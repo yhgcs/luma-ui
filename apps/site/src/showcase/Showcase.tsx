@@ -1,167 +1,33 @@
-import { Terrain } from './Terrain'
-import { plates } from './plates'
-import { Glass } from './Glass'
 import { useT, LanguageButton } from '../i18n'
 import { useState, lazy, Suspense, useEffect } from 'react'
-import { ActivityRings, ActionMenu, Sheet, Spinner, Select, Planet, Starfield } from 'luma-kit-react'
+import { ActionMenu, Sheet, Spinner, Select } from 'luma-kit-react'
 import {
-  FileInput,
-  CopyMinus,
-  FileOutput,
   ArrowUpRight,
   ArrowLeft,
   ChevronDown,
-  ChevronsLeftRight,
   CodeXml,
   Download,
   ChevronRight,
   Layers,
-  Footprints,
 } from 'lucide-react'
 import { catalog } from '../catalog'
-import { asset, sceneImage } from '../asset'
+import { asset } from '../asset'
 import { Code, VERSION, download } from '../shared'
 import { cases, caseURL, type CaseStudy } from './cases'
-import { Lamp } from './Lamp'
-import { Panorama } from './Panorama'
-import { OrbitArt } from './OrbitArt'
-import { PosterArt } from './PosterArt'
-import { designs } from './poster'
 import './showcase.css'
 
-function Cover({ id }: { id: CaseStudy['id'] }) {
-  const t = useT()
-  switch (id) {
-    case 'astra':
-      return (
-        <>
-          <Starfield count={310} paused />
-          <div className="cs-world">
-            <Planet disabled size={920} label="Vesper" defaultValue={18} />
-          </div>
-        </>
-      )
-    case 'fizz':
-      return <Glass still />
-    case 'folio':
-      return (
-        <div className="cs-plate">
-          <span>FL. 01 &nbsp; / &nbsp; Nocturne</span>
-          <img alt="" src={plates[0].src} />
-          <i>Folio</i>
-        </div>
-      )
-    case 'relay':
-      return (
-        <div className="cs-network">
-          <svg viewBox="0 0 100 100" aria-hidden="true">
-            <path d="M68 16C68 40 24 18 24 50S72 60 72 85" />
-          </svg>
-          <i>
-            <FileInput />
-          </i>
-          <i>
-            <CopyMinus />
-          </i>
-          <i>
-            <FileOutput />
-          </i>
-        </div>
-      )
-    case 'ridge':
-      return (
-        <div className="cs-contours">
-          <Terrain />
-          <svg aria-hidden="true" viewBox="0 0 100 69" fill="none">
-            <path
-              d="M14 53L26 41L39 43L32 29L47 27L55 12L62 26L75 31L84 46"
-              stroke="#fcf9ed"
-              strokeWidth="2.8"
-              strokeLinejoin="round"
-            />
-            <path
-              d="M14 53L26 41L39 43L32 29L47 27L55 12L62 26L75 31L84 46"
-              stroke="#d44312"
-              strokeWidth="1.45"
-              strokeLinejoin="round"
-            />
-            <circle cx="55" cy="12" r="2.4" fill="#d44312" stroke="white" />
-          </svg>
-        </div>
-      )
-    case 'halo':
-      return <Lamp light={{ tone: [29, 98], level: 87, aim: [43, 46] }} />
-    case 'alto':
-      return <Panorama />
-    case 'forma':
-      return (
-        <div className="cs-posters">
-          {[2, 1, 0].map((i) => (
-            <div key={i}>
-              <PosterArt design={designs[i]} progress={0.08} mini />
-              <b>{designs[i].title}</b>
-            </div>
-          ))}
-        </div>
-      )
-    case 'orbit':
-      return <OrbitArt />
-    case 'shop':
-      return (
-        <div className="cs-product">
-          <img alt="" src={sceneImage('pearl')} draggable={false} />
-        </div>
-      )
-    case 'studio':
-      return (
-        <div className="cs-landscape">
-          <img alt="" src={sceneImage('lofoten')} />
-          <img alt="" src={sceneImage('lofoten')} />
-          <span>
-            <ChevronsLeftRight size={24} />
-          </span>
-        </div>
-      )
-    case 'pulse':
-      return (
-        <div className="cs-watch">
-          <ActivityRings
-            label={t('运动进度')}
-            size={384}
-            thickness={19}
-            rings={[
-              { label: t('消耗'), color: '#6040ed', endColor: '#a586ff', value: 82 },
-              { label: t('训练'), color: '#ff5d47', endColor: '#ff989a', value: 67 },
-              { label: t('步行'), color: '#00a281', endColor: '#40d5ac', value: 91 },
-            ]}
-          >
-            <Footprints strokeWidth={1.8} />
-          </ActivityRings>
-        </div>
-      )
-    case 'focus':
-      return (
-        <div className="cs-sleeve">
-          <div className="cs-disc">
-            <img alt="" src={sceneImage('first')} />
-          </div>
-          <div className="cs-album">
-            <img src={sceneImage('first')} alt="" />
-            <strong>First Light</strong>
-            <small>STILL　01</small>
-          </div>
-        </div>
-      )
-  }
-}
+// Cards reserve their size in CSS. Direct app and component links can skip all the cover art.
+const Cover = lazy(() => import('./CaseCover'))
 
 function CaseCard({ item }: { item: CaseStudy }) {
   const t = useT()
   const Icon = item.icon
   return (
-    <a className={'cs-tile cs-' + item.id} href={caseURL(item)}>
+    <a className={'cs-tile cs-' + (item.id === 'grid' ? 'gridline' : item.id)} href={caseURL(item)}>
       <div className="cs-visual" aria-hidden="true">
-        <Cover id={item.id} />
+        <Suspense fallback={null}>
+          <Cover id={item.id} />
+        </Suspense>
       </div>
       <div className="cs-label">
         <span>
@@ -169,7 +35,7 @@ function CaseCard({ item }: { item: CaseStudy }) {
           {t(item.name)}
         </span>
         <h2>{item.brand}</h2>
-        {item.id === 'astra' && <p>{t(item.description)}</p>}
+        {(item.id === 'astra' || item.id === 'atelier') && <p>{t(item.description)}</p>}
       </div>
       <span className="cs-cta">
         {t('进入体验')}
@@ -185,7 +51,7 @@ export function Showcase() {
     <div className="shell cs-page">
       <div className="page-intro">
         <h1>{t('页面案例')}</h1>
-        <p>{t('试用十三个不同风格的交互应用，查看源码，或下载独立的 React 项目。')}</p>
+        <p>{t('试用 20 个不同风格的交互应用，查看源码，或下载独立的 React 项目。')}</p>
       </div>
       <div className="cs-grid">
         {cases.map((item) => (
@@ -219,7 +85,15 @@ export function CaseStrip() {
 }
 
 const files = import.meta.glob<string>(
-  ['./*.tsx', './*.ts', './*.css', '!./Showcase.tsx', '!./showcase.css', '!./cases.ts'],
+  [
+    './*.tsx',
+    './*.ts',
+    './*.css',
+    '!./Showcase.tsx',
+    '!./CaseCover.tsx',
+    '!./showcase.css',
+    '!./cases.ts',
+  ],
   { query: '?raw', import: 'default' },
 )
 function Source({ item }: { item: CaseStudy }) {
@@ -272,6 +146,13 @@ function Source({ item }: { item: CaseStudy }) {
   )
 }
 const apps = {
+  atelier: lazy(() => import('./Atelier')),
+  cirrus: lazy(() => import('./Cirrus')),
+  posta: lazy(() => import('./Posta')),
+  pico: lazy(() => import('./Pico')),
+  kino: lazy(() => import('./Kino')),
+  grid: lazy(() => import('./Grid')),
+  crumb: lazy(() => import('./Crumb')),
   astra: lazy(() => import('./Astra')),
   fizz: lazy(() => import('./Fizz')),
   folio: lazy(() => import('./Folio')),

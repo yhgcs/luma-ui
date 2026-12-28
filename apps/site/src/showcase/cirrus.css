@@ -1,0 +1,396 @@
+.ci-app {
+  min-height: calc(100svh - var(--case-header));
+  padding: 0 4%;
+  background: #edf2f6;
+  color: #18364b;
+  --lu-solid: #164560;
+  --lu-ink: #18364b;
+  --lu-accent: #286380;
+  --lu-accent-ink: #245975;
+  font-variant-numeric: tabular-nums;
+}
+.ci-app > header,
+.ci-body {
+  max-width: 1520px;
+  margin: auto;
+}
+.ci-app > header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 15px;
+  padding: 22px 6px;
+}
+.ci-app h1,
+.ci-places,
+.ci-tools,
+.ci-title,
+h3:where(.ci-app *),
+.ci-places button,
+.ci-tools button,
+.ci-save,
+.ci-copy > div,
+.ci-days,
+.ci-days button,
+.ci-time span,
+.ci-list > div,
+.ci-list button:first-child {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.ci-app h1 {
+  font-size: 27px;
+  letter-spacing: -0.06em;
+}
+.ci-places {
+  gap: 3px;
+  padding: 4px;
+  border-radius: 40px;
+  background: #dce6ee;
+  font-size: 14px;
+}
+.ci-places button,
+.ci-tools button {
+  border-radius: 40px;
+  padding: 8px 20px;
+  justify-content: center;
+  min-height: 38px;
+  transition:
+    background 0.28s,
+    color 0.28s;
+}
+.ci-places [aria-pressed='true'],
+.ci-tools button {
+  background: white;
+  box-shadow: 0 3px 11px #213c5314;
+}
+.ci-places button:hover,
+.ci-tools button:hover {
+  background: #fbfcff;
+}
+.ci-tools {
+  justify-self: end;
+  font-size: 14px;
+  font-weight: 600;
+}
+.ci-tools button {
+  min-width: 42px;
+  padding-inline: 12px;
+}
+.ci-hero {
+  height: clamp(385px, 48svh, 620px);
+  border-radius: 32px;
+  overflow: hidden;
+  position: relative;
+  isolation: isolate;
+  color: white;
+  background: #354871;
+}
+.ci-hero .lu-sky,
+.ci-hero:after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  z-index: -2;
+}
+.ci-hero .lu-sky {
+  animation: ci-arrive 1.3s cubic-bezier(0.18, 0.85, 0.14, 1);
+}
+.ci-hero:after {
+  content: '';
+  background:
+    linear-gradient(90deg, #101e47ad, transparent 56%), linear-gradient(0deg, #13213385, transparent 26%);
+  z-index: -1;
+}
+@keyframes ci-arrive {
+  from {
+    transform: scale(1.16);
+    opacity: 0.35;
+  }
+}
+.ci-copy {
+  position: absolute;
+  top: 9%;
+  left: 4%;
+  text-shadow: 0 2px 24px #14164024;
+}
+.ci-copy > span {
+  font:
+    500 11px/1.2 ui-monospace,
+    monospace;
+  letter-spacing: 0.12em;
+  white-space: pre;
+}
+.ci-copy h2 {
+  font-size: clamp(24px, 2.35vw, 40px);
+  font-weight: 550;
+  letter-spacing: -0.05em;
+  margin-top: 12px;
+}
+.ci-copy strong {
+  font: 300 clamp(84px, 12svh, 157px)/1.07 var(--display);
+  letter-spacing: -0.087em;
+}
+.ci-copy > div {
+  margin-top: 12px;
+  font-weight: 500;
+}
+.ci-copy i {
+  width: 1px;
+  height: 14px;
+  background: #fff8;
+  margin-inline: 7px;
+}
+.ci-days {
+  position: absolute;
+  bottom: 8%;
+  left: 4%;
+  font-size: 13px;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 21px;
+  border: 1px solid #fff3;
+  background: #15203e47;
+  backdrop-filter: blur(20px);
+}
+.ci-days button {
+  padding: 9px 17px;
+  text-align: start;
+  border-radius: 16px;
+  line-height: 1.3;
+  transition: 0.28s;
+}
+.ci-days button:hover {
+  background: #fff2;
+}
+.ci-days [aria-pressed='true'] {
+  background: #fffffff5;
+  color: #233851;
+}
+.ci-days strong {
+  display: block;
+  font-weight: 550;
+  font-size: 15px;
+  margin-top: 3px;
+}
+.ci-time {
+  position: absolute;
+  bottom: 8%;
+  right: 4%;
+  text-align: end;
+  line-height: 1.1;
+  text-shadow: 0 2px 9px #10152766;
+}
+.ci-time b {
+  font-size: clamp(40px, 3.8vw, 78px);
+  font-weight: 450;
+  letter-spacing: -0.04em;
+}
+.ci-time span {
+  justify-content: end;
+  margin-top: 11px;
+  font-size: 14px;
+}
+.ci-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.08fr;
+  gap: 18px;
+  margin-top: 20px;
+}
+.ci-cards section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+  gap: 12px;
+  background: #fff;
+  border-radius: 26px;
+  padding: 24px clamp(18px, 2vw, 30px);
+  box-shadow: 0 8px 18px #23345604;
+}
+.ci-title,
+.ci-save {
+  width: 100%;
+  justify-content: space-between;
+  font-size: 14px;
+  flex-wrap: wrap;
+}
+.ci-app h3 {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.014em;
+}
+.ci-title b {
+  font-size: 13px;
+  font-weight: 550;
+  letter-spacing: -0.009em;
+  color: #386782;
+}
+.ci-cards .lu-sunpath {
+  margin-block: auto;
+}
+.ci-cards .lu-rose {
+  width: 162px;
+}
+.ci-cards .lu-brush {
+  height: 75px;
+  width: 96%;
+}
+.ci-save > span {
+  font-size: 13px;
+  color: #456078;
+}
+.ci-save b {
+  font-size: 19px;
+  margin-left: 4px;
+  color: #163d56;
+}
+.ci-body > p {
+  text-align: center;
+  padding: 18px 12px 28px;
+  color: #526478;
+  font-size: 12px;
+}
+.ci-list {
+  display: grid;
+  gap: 16px;
+}
+.ci-list button:first-child {
+  flex: 1;
+  text-align: start;
+  gap: 15px;
+}
+.ci-list small {
+  display: block;
+  margin-top: 3px;
+}
+.ci-list .lu-sky {
+  width: 84px;
+  aspect-ratio: 1.35;
+  border-radius: 10px;
+}
+@media (max-width: 997px) {
+  .ci-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .ci-range {
+    grid-column: 1/-1;
+  }
+  .ci-app > header {
+    padding-inline: 0;
+  }
+  .ci-places button {
+    padding-inline: 13px;
+  }
+}
+@media (max-width: 740px) {
+  .ci-app {
+    padding: 0 15px;
+  }
+  .ci-app > header {
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    padding: 15px 4px;
+  }
+  .ci-places {
+    grid-area: 2/1/3/-1;
+    gap: 0;
+    font-size: 13px;
+  }
+  .ci-places button {
+    flex: 1;
+    min-width: 0;
+    padding: 6px 0;
+    min-height: 35px;
+    gap: 3px;
+  }
+  .ci-hero {
+    border-radius: 21px;
+    height: clamp(379px, 49svh, 502px);
+  }
+  .ci-hero .lu-sky {
+    left: auto;
+    right: -13%;
+    width: max(113%, clamp(758px, 98svh, 1004px));
+  }
+  .ci-hero[data-scene='alpine'] .lu-sky {
+    right: -4%;
+  }
+  .ci-copy {
+    left: 6%;
+    top: 7%;
+  }
+  .ci-copy > span {
+    font-size: 10px;
+  }
+  .ci-copy h2 {
+    font-size: 23px;
+    margin-top: 8px;
+  }
+  .ci-copy strong {
+    font-size: 76px;
+  }
+  .ci-copy > div {
+    font-size: 14px;
+    gap: 7px;
+  }
+  .ci-time {
+    right: 6%;
+    bottom: 25%;
+  }
+  .ci-time b {
+    font-size: 32px;
+  }
+  .ci-time span {
+    margin-top: 6px;
+    font-size: 12px;
+  }
+  .ci-days {
+    inset: auto 4% 4%;
+    gap: 2px;
+    padding: 4px;
+    font-size: 12px;
+    border-radius: 18px;
+  }
+  .ci-days button {
+    flex: 1;
+    padding: 9px 4px;
+    gap: 6px;
+    justify-content: center;
+    text-align: center;
+  }
+  .ci-days strong {
+    font-size: 13px;
+  }
+  .ci-days svg {
+    width: 17px;
+  }
+  .ci-cards {
+    gap: 13px;
+    margin-top: 13px;
+    grid-template-columns: 1fr;
+  }
+  .ci-cards section {
+    padding: 20px 22px;
+    border-radius: 21px;
+    gap: 20px;
+  }
+  .ci-cards .ci-range {
+    grid-row: 2;
+  }
+}
+@media (max-width: 420px) {
+  .ci-days svg {
+    display: none;
+  }
+  .ci-places button {
+    font-size: 12px;
+  }
+  .ci-time {
+    bottom: 26%;
+  }
+}

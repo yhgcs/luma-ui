@@ -51,6 +51,254 @@ const point: Row[] = [
   ['color', 'string', '图表主色，支持 CSS 颜色。'],
 ]
 export const api: Record<ComponentName, { tip: string; rows: Row[] }> = {
+  Sky: {
+    tip: '试试日落前后。只作装饰时省略 label，组件会自动暂停离屏动效。',
+    rows: [
+      ['label', 'string', '说明画面的天气和时刻。'],
+      ['hour', 'number', '使用当地小时数，支持小数，跨午夜自动回绕。'],
+      ['weather', 'clear / cloudy / rain / snow', '默认 clear，每种天气有独立的色彩和粒子。'],
+      ['scene', 'coast / alpine / sky', '默认海岸，也可只画天空。'],
+      ['paused', 'boolean', '暂停云层、水面和降水，保留静态画面。'],
+    ],
+  },
+  AnalogClock: {
+    tip: '不传 seconds 时读取系统时间，适合用同一个时刻对照多个时区。',
+    rows: [
+      ['label', 'string', '提供可访问名称。'],
+      ['seconds', 'number', '从午夜开始的秒数，传值后暂停走时。'],
+      ['offsetMinutes', 'number', '实时模式下相对 UTC 的固定分钟偏移，默认本地时区。'],
+      ['size', 'number', '直径为 56–1024 像素，受父容器宽度限制。'],
+      ['dial / ink / accent', 'string', '分别为表盘、刻度与指针、秒针颜色。'],
+      ['signature / numerals', 'string / boolean', '设置表盘短铭文与小时数字。'],
+    ],
+  },
+  MaterialPicker: {
+    tip: '使用方向键试色。为每个材质提供有意义的文字名称。',
+    rows: [
+      ...selection,
+      ['items', 'MaterialOption[]', '每项包含 value、label、color，可设 finish 和 disabled。'],
+      ['items[].finish', 'metal / matte / woven / pearl', '默认为拉丝金属，支持哑光、织物和珠光。'],
+      ['showLabels', 'boolean', '在样片下方显示文字。'],
+      disabled,
+    ],
+  },
+  ExplodedView: {
+    tip: '向上拖动展开，向下合拢。方向键微调，Home 和 End 直达两端。',
+    rows: [
+      ['label', 'string', '提供可访问名称。'],
+      ['layers', 'ReactNode[]', '按从底到顶的顺序提供等大的装饰层。请把操作按钮放在视图外。'],
+      ['tilt', 'number', '展开时绕水平轴旋转的角度，默认 52°。'],
+      ['spread', 'number', '最远两层的间距占容器宽度的百分比，默认 80。'],
+      ...scale,
+    ],
+  },
+  MorphPanel: {
+    tip: '面板保持子元素状态。按 Escape 收起并将焦点还给标题。',
+    rows: [
+      ['summary', 'ReactNode', '始终可见的按钮内容，请勿嵌套其他控件。'],
+      ['children', 'ReactNode', '展开后显示的内容，可以包含表单。'],
+      ['open / defaultOpen', 'boolean', '当前或初始展开状态。'],
+      ['onOpenChange', '(open: boolean) => void', '展开或收起时触发。'],
+      disabled,
+    ],
+  },
+  Envelope: {
+    tip: '点按、回车或空格翻开信封。为纸片弹出预留上方空间。',
+    rows: [
+      ['label', 'string', '提供可访问名称。'],
+      ['children', 'ReactNode', '展示在信封中的非交互内容。'],
+      ['seal', 'ReactNode', '在蜡封上显示图标或字母。'],
+      ['color', 'string', '信封纸张的基色。'],
+      ['open / defaultOpen', 'boolean', '当前或初始展开状态。'],
+      ['onOpenChange', '(open: boolean) => void', '展开或收起时触发。'],
+      disabled,
+    ],
+  },
+  CardFan: {
+    tip: '拖动或点按卡片边缘，键盘用户可通过方向键切换。',
+    rows: [
+      ...selection,
+      [
+        'items',
+        'FanItem[]',
+        '每张卡包含 value、label、content 和可选的 disabled。卡面不应包含可聚焦控件。',
+      ],
+      ['angle', 'number', '相邻卡片的扇形夹角，范围为 0–30°。'],
+      disabled,
+    ],
+  },
+  SignaturePad: {
+    tip: '用触控笔或手指书写。空格落笔，再按空格结束。用方向键移动，Shift 加速，Escape 取消当前笔。',
+    rows: [
+      ['label', 'string', '提供可访问名称。'],
+      [
+        'value / defaultValue',
+        'readonly SignatureStroke[]',
+        '每笔是一列 [x, y] 坐标，逻辑画布为 300 × 112。',
+      ],
+      [
+        'onValueChange',
+        '(strokes: readonly SignatureStroke[]) => void',
+        '落笔完成、撤销或清空时返回全部笔迹。',
+      ],
+      ['ink / weight', 'string / number', '笔迹颜色和线宽，线宽范围为 0.5–18。'],
+      ['undoLabel / clearLabel', 'string', '本地化撤销与清空按钮。'],
+      disabled,
+    ],
+  },
+  InkStamp: {
+    tip: '保持按钮名称不变，使用按下状态表达确认与撤回。',
+    rows: [
+      ['label', 'string', '提供可访问名称。'],
+      ['children', 'ReactNode', '印章上的文字或图标。'],
+      ['pressed / defaultPressed', 'boolean', '控制当前或初始盖章状态。'],
+      ['onPressedChange', '(next: boolean) => void', '每次盖章或撤销时接收布尔值。'],
+      ['ink / angle', 'string / number', '印泥颜色与旋转角度，默认 −12°。'],
+      disabled,
+    ],
+  },
+  SunPath: {
+    tip: '沿弧线选择一天中的时刻。日出和日落由调用方提供。',
+    rows: [
+      ['label', 'string', '提供可访问名称。'],
+      ['sunrise / sunset', 'number', '本地十进制小时，默认 6 和 18。'],
+      ['value / defaultValue', 'number', '以小时为单位，从 0 到 24。'],
+      ['step', 'number', '默认 0.25 小时，即 15 分钟。'],
+      ['onValueChange', '(hour: number) => void', '时刻变化时返回十进制小时。'],
+      ['formatValue', '(hour: number) => string', '自定义辅助技术读出的时刻。'],
+      disabled,
+    ],
+  },
+  WindRose: {
+    tip: '从正北顺时针传入等间隔数据，拖动选区或用方向键对比。',
+    rows: [
+      ['label', 'string', '提供可访问名称。'],
+      ['data / labels', 'number[] / string[]', '各扇区数值和可选短标签，负值按零处理。'],
+      ['value / defaultValue', 'number', '当前或初始扇区索引，从零开始。'],
+      ['onValueChange', '(index: number) => void', '方向改变时返回索引。'],
+      ['formatValue', '(index: number, value: number) => string', '为当前方向补充单位和读数。'],
+      ['accent', 'string', '设置扇区颜色。'],
+      disabled,
+    ],
+  },
+  RangeBrush: {
+    tip: '拖动两侧手柄或平移选框。Tab 依次聚焦两个端点，方向键按样本移动。',
+    rows: [
+      ['labels', '[string, string]', '分别描述起点与终点。'],
+      ['data', 'number[]', '按时间或采样顺序排列，允许负数。'],
+      ['value / defaultValue', '[number, number]', '包含两端的样本索引区间，从零开始。'],
+      ['onValueChange', '(range: [number, number]) => void', '更新时返回有序的起止索引。'],
+      ['formatValue', '(index: number) => string', '将索引格式化为时间或名称。'],
+      ['accent', 'string', '设置趋势线与手柄颜色。'],
+      disabled,
+    ],
+  },
+  PixelCanvas: {
+    tip: '拖动连续绘制，一笔只触发一次提交。方向键移动，回车或空格上色，Delete 擦除。',
+    rows: [
+      ['label', 'string', '提供可访问名称。'],
+      ['columns / rows', 'number', '列数和行数范围为 1–64，默认 12 列，行数默认与列数一致。'],
+      ['color', 'string', '使用空字符串擦除，否则传入 CSS 颜色。'],
+      ['value / defaultValue', 'PixelFrame', '按行展开的颜色数组，左上角为首格。'],
+      ['onValueChange', '(frame: string[]) => void', '返回绘制后的完整画布，便于维护撤销栈。'],
+      ['grid', 'boolean', '显示辅助网格，默认开启。'],
+      disabled,
+    ],
+  },
+  SpritePlayer: {
+    tip: '按相同网格尺寸提供所有帧。离屏、切换标签页或开启减少动态效果时自动暂停。',
+    rows: [
+      ['label', 'string', '提供可访问名称。'],
+      ['columns / rows', 'number', '列数和行数范围为 1–64，默认 12 列，行数默认与列数一致。'],
+      ['frames', 'readonly PixelFrame[]', '每帧是按行展开的颜色数组，空字符串表示透明。'],
+      ['mode', 'loop / pingpong / once', '默认循环。往返模式不会重复首尾两帧。'],
+      ['fps / startFrame', 'number / number', '帧率为 0.25–60，起始索引默认为 0。'],
+      ['paused', 'boolean', '暂停时保留当前帧。'],
+      ['onFrameChange', '(index: number) => void', '播放时通知当前帧索引。'],
+    ],
+  },
+  DPad: {
+    tip: '支持点按、长按和键盘方向键。连续移动时请使用函数式状态更新。',
+    rows: [
+      ['label', 'string', '提供可访问名称。'],
+      ['labels', 'Record<PadDirection, string>', '为 up、right、down、left 指定本地化名称。'],
+      ['onPress', '(direction: PadDirection) => void', '按下及持续连发时通知方向。'],
+      ['repeat', 'boolean', '长按 370 毫秒后开始连发，默认开启。'],
+      disabled,
+    ],
+  },
+  Marquee: {
+    tip: '点击切换暂停，左右键或拖动可手动滚动。减少动态效果时仍可手动浏览。',
+    rows: [
+      ['label', 'string', '提供可访问名称。'],
+      ['children', 'ReactNode', '只放非交互内容，第二份循环副本会对辅助技术隐藏。'],
+      ['speed', 'number', '每秒移动的像素数，默认为 37。'],
+      ['reverse / fade', 'boolean', '反向滚动或关闭边缘渐隐。'],
+      ['paused / defaultPaused', 'boolean', '当前或初始暂停状态。'],
+      ['onPausedChange', '(next: boolean) => void', '手动暂停或恢复时触发。'],
+    ],
+  },
+  Sankey: {
+    tip: '适合对比两列之间的流量。点选流带或用 Tab 和回车追踪一条路径。',
+    rows: [
+      ['label', 'string', '提供可访问名称。'],
+      ['links', 'readonly SankeyLink[]', '提供唯一 id、source、target 和正数 value，节点按名称汇总。'],
+      ['links[].color / targetColor', 'string', '指定流带起点和终点的颜色。'],
+      ['value / defaultValue', 'string', '当前或初始选项的 id。'],
+      ['onValueChange', '(id: string) => void', '选中图形后接收其 id。'],
+      ['formatValue', '(value: number) => string', '格式化读数。'],
+      ['paused', 'boolean', '停止流带上的光点。'],
+      disabled,
+    ],
+  },
+  DonutChart: {
+    tip: '点击弧段或使用 Tab 和回车。无正数时保留空环，避免显示无效百分比。',
+    rows: [
+      ['label', 'string', '提供可访问名称。'],
+      ['data', 'readonly DonutSlice[]', '每项提供唯一 id、label、value 及可选 color。'],
+      ['center', 'ReactNode', '自定义中心内容，默认显示合计或所选项。'],
+      ['thickness / gap', 'number', '环宽为 3–32 个视图单位，间距按周长百分比计算。'],
+      ['value / defaultValue', 'string', '当前或初始选项的 id。'],
+      ['onValueChange', '(id: string) => void', '选中图形后接收其 id。'],
+      ['formatValue', '(value: number) => string', '格式化读数。'],
+      disabled,
+    ],
+  },
+  DataTable: {
+    tip: '点击列头排序，或用 Tab 和回车操作。使用稳定的行标识保持行移动效。',
+    rows: [
+      ['label', 'string', '提供可访问名称。'],
+      [
+        'rows / rowKey',
+        'readonly Row[] / (row: Row) => string',
+        '传入数据和唯一标识函数，排序不会修改原数组。',
+      ],
+      ['columns', 'readonly DataColumn<Row>[]', '每列提供 key、label 和返回字符串或数值的 value 函数。'],
+      [
+        'columns[].render / sortable / align',
+        'function / boolean / string',
+        '自定义内容、是否排序和对齐方式。排序始终基于 value。',
+      ],
+      ['sort / defaultSort', 'DataSort', '通过 key 和 direction（asc 或 desc）设置排序。'],
+      ['onSortChange', '(sort: DataSort) => void', '在切换排序列或方向时触发。'],
+      ['empty', 'ReactNode', '没有数据时横跨所有列的占位内容。'],
+    ],
+  },
+  Combobox: {
+    tip: '输入过滤选项，用上下键和回车选择。Escape 撤销尚未提交的搜索，输入法选字时不会提前确认。',
+    rows: [
+      ['label', 'string', '提供可访问名称。'],
+      [
+        'items',
+        'readonly ComboOption[]',
+        '每项包含 value、label 和可选的 keywords 字符串数组及 disabled。',
+      ],
+      ['value / defaultValue', 'string', '选中项的标识，默认无选中项。'],
+      ['onValueChange', '(value: string) => void', '确认选项后触发，不会提交搜索文本。'],
+      ['placeholder / emptyLabel', 'string', '设置输入提示和空结果文案。'],
+      disabled,
+    ],
+  },
   Planet: {
     tip: '拖动或按左右键旋转。Page Up 和 Page Down 每次转动 15°。球面与环带在本地绘制。',
     rows: [

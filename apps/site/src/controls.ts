@@ -43,6 +43,69 @@ export type Values = Record<string, Setting['initial']>
 const signal = choice('光色', { '#57e8b4': '薄荷', '#ffbd5c': '琥珀', '#a89cff': '浅紫' }, '#57e8b4')
 const ink = choice('主色', { '#7355f5': '紫罗兰', '#0871d5': '海蓝', '#df5020': '珊瑚' }, '#7355f5')
 export const controls = {
+  Sky: {
+    hour: range('时刻', 17, 0, 23),
+    scene: choice('景观', { coast: '海岸', alpine: '雪峰', sky: '纯天空' }, 'coast'),
+    weather: choice('天气', { clear: '晴朗', cloudy: '多云', rain: '雨天', snow: '下雪' }, 'clear'),
+    paused: toggle('暂停动画', false),
+  },
+  AnalogClock: {
+    dial: choice('表盘', { '#173d43': '松石绿', '#432b25': '红棕', '#162039': '午夜蓝' }, '#173d43'),
+    numerals: toggle('显示数字', false),
+    live: toggle('实时时钟', true),
+    hour: range('固定小时', 10, 0, 23),
+  },
+  MaterialPicker: {
+    showLabels: toggle('显示名称', true),
+    disableLast: toggle('禁用末项', false),
+    disabled,
+  },
+  ExplodedView: {
+    defaultValue: range('初始分离度', 72, 0, 100),
+    tilt: range('倾斜角度', 54, 0, 78),
+    disabled,
+  },
+  MorphPanel: { expand: toggle('初始展开', false), disabled },
+  Envelope: {
+    expand: toggle('初始展开', false),
+    color: choice('信封颜色', { '#7e95b9': '雾蓝', '#b65d53': '陶红', '#447d73': '孔雀绿' }, '#7e95b9'),
+    disabled,
+  },
+  CardFan: { angle: range('扇形夹角', 16, 0, 28), disabled },
+  SignaturePad: { ink, weight: range('笔画粗细', 3, 1, 8), disabled },
+  InkStamp: {
+    angle: range('印章角度', -10, -45, 45),
+    defaultPressed: toggle('初始盖章', true),
+    disabled,
+  },
+  SunPath: {
+    defaultValue: range('时刻', 15, 0, 24),
+    sunrise: range('日出', 6, 3, 9),
+    sunset: range('日落', 18, 16, 22),
+    disabled,
+  },
+  WindRose: { defaultValue: range('初始方向', 1, 0, 7), accent: ink, disabled },
+  RangeBrush: { start: range('选区起点', 5, 0, 12), accent: ink, disabled },
+  PixelCanvas: { color: ink, grid: toggle('显示网格', true), disabled },
+  SpritePlayer: {
+    fps: range('每秒帧数', 6, 1, 22),
+    mode: choice('播放顺序', { loop: '循环', pingpong: '往返', once: '单次' }, 'pingpong'),
+    paused: toggle('暂停动画', false),
+  },
+  DPad: { repeat: toggle('长按连发', true), disabled },
+  Marquee: {
+    speed: range('滚动速度', 42, 8, 140),
+    reverse: toggle('反向滚动', false),
+    fade: toggle('边缘渐隐', true),
+  },
+  Sankey: { paused: toggle('暂停动画', false), disabled },
+  DonutChart: { thickness: range('环宽', 18, 5, 28), gap: range('弧段间距', 1, 0, 6), disabled },
+  DataTable: { descending: toggle('默认降序', true), sortable: toggle('允许排序', true) },
+  Combobox: {
+    placeholder: text('占位文字', '输入城市名称'),
+    disableLast: toggle('禁用末项', false),
+    disabled,
+  },
   Planet: {
     surface: choice('星球表面', { gas: '气态', ice: '冰原', volcanic: '火山' }, 'gas'),
     rings: toggle('显示星环', true),

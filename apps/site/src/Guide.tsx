@@ -27,6 +27,8 @@ import {
   SKILL_UPDATE,
   GITHUB,
 } from './shared'
+import DaylightPanel from '../../../skills/luma-ui/references/DaylightPanel'
+import daylightPanel from '../../../skills/luma-ui/references/DaylightPanel?raw'
 import PlanetPanel from '../../../skills/luma-ui/references/PlanetPanel'
 import planetPanel from '../../../skills/luma-ui/references/PlanetPanel?raw'
 import LightPanel from '../../../skills/luma-ui/references/LightPanel'
@@ -160,6 +162,7 @@ const chapters = [
   { id: 'language', name: '语言与日期' },
   { id: 'planet', name: '同步行星与标尺' },
   { id: 'light', name: '多组件联动' },
+  { id: 'daylight', name: '日光与时间' },
   { id: 'dev', name: '本地开发' },
 ]
 function LocaleExample() {
@@ -330,6 +333,34 @@ export function Docs() {
         </Part>
         <Part section={chapters[6]}>
           <p>
+            {t(
+              '拖动 SunPath 让太阳升起或落下。Sky 与下方的读数共用同一个小时值，切换阵雨会保留所选时间。',
+            )}
+          </p>
+          <DaylightPanel labels={{ time: t('日照时刻'), rain: t('阵雨') }} />
+          <p>
+            {t(
+              '时刻用十进制小时表示。默认步长为 0.25 小时。用方向键移动 15 分钟，按 Home 或 End 到达两端。',
+            )}
+          </p>
+          <a className="text-link" href="#/examples/cirrus">
+            {t('在 Cirrus 中选择出行时段')}
+            <ChevronRight size={16} />
+          </a>
+          <Code
+            title="DaylightPanel.tsx"
+            code={
+              t.en
+                ? daylightPanel.trim()
+                : daylightPanel
+                    .trim()
+                    .replace("'Hour of day'", "'日照时刻'")
+                    .replace("'Showers'", "'阵雨'")
+            }
+          />
+        </Part>
+        <Part section={chapters[7]}>
+          <p>
             {t('使用 Node.js 20.19+ 或 22.12+。克隆')}{' '}
             <a className="text-link" href={GITHUB} target="_blank" rel="noopener noreferrer">
               {t('GitHub 仓库')}
@@ -447,9 +478,9 @@ npm run dev`
           </span>
           <h1>Luma UI Skill</h1>
           <p>
-            {t('让 Codex 用 80 个组件搭建交互界面，')}
+            {t('让 Codex 用 100 个组件搭建交互界面，')}
             <br />
-            {t('或从十三个完整的页面案例开始。')}
+            {t('或从 20 个完整应用开始。')}
           </p>
           <div className="skill-actions">
             <CopyButton label={t('复制安装命令')} code={install} primary />
@@ -512,11 +543,11 @@ npm run dev`
           {mirror
             ? mode === 'install'
               ? t(
-                  '从 vipdev.top 直接安装到 Codex，包含组件包与十三个模板。已用 skills 命令安装过的用户请选择 GitHub Pages 更新。',
+                  '从 vipdev.top 直接安装到 Codex，包含组件包与 20 个模板。已用 skills 命令安装过的用户请选择 GitHub Pages 更新。',
                 )
               : t('升级直装版前，安装器会将原目录移到 skill-backups。请先保存需要合并的本地修改。')
             : mode === 'install'
-              ? t('运行一条命令，装好 Skill、组件包和十三个页面模板。如果已安装过，请选择「更新版本」。')
+              ? t('运行一条命令，装好 Skill、组件包和 20 个页面模板。如果已安装过，请选择「更新版本」。')
               : t(
                   '适用于通过 skills 命令安装的版本。若修改过本地文件，请先备份，再按终端提示更新 Luma UI。',
                 )}

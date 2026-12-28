@@ -14,7 +14,7 @@ import {
   Minimize2,
   Heart,
 } from 'lucide-react'
-import { Calendar, Card, Dialog, Slider, Switch, Planet, Starfield } from 'luma-kit-react'
+import { Calendar, Card, Dialog, Slider, Switch, Planet, Starfield, Sky, SunPath } from 'luma-kit-react'
 import { Theme, VERSION, useNotice } from './shared'
 import { catalog, additions } from './catalog'
 import { sceneImage, trackSource } from './asset'
@@ -210,6 +210,8 @@ export function Hero() {
   const { dark, toggle } = useContext(Theme)
   const [scene, setScene] = useState(dark ? 2 : 0)
   const [motion, setMotion] = useState(() => !matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const [hour, setHour] = useState(17)
+  const [shower, setShower] = useState(false)
   const [bright, setBright] = useState(76)
   const [volume, setVolume] = useState(45)
   const [expanded, expand] = useState(false)
@@ -230,10 +232,12 @@ export function Hero() {
     }
   }, [dark])
   function choose(index: number) {
-    if (index < 2) lightScene.current = index
-    else nightScene.current = index
-    if (dark !== index >= 2) toggle()
+    const night = index === 2 || index === 3
+    if (night) nightScene.current = index
+    else lightScene.current = index
+    if (dark !== night) toggle()
     setScene(index)
+    if (index === 4) showSlide(2)
   }
   useEffect(() => {
     if (!expanded) return
@@ -317,6 +321,14 @@ export function Hero() {
               src={sceneImage(item.image)}
             />
           ))}
+          {scene === 4 && (
+            <Sky
+              className="hero-daylight"
+              hour={hour}
+              paused={!motion}
+              weather={shower ? 'rain' : 'clear'}
+            />
+          )}
           {scene === 3 && (
             <div className="hero-orbit">
               <Starfield count={1300} speed={0.44} paused={!motion} interactive={false} />
@@ -341,7 +353,7 @@ export function Hero() {
             {t('让交互，自然发生')}
             <span>{t.en ? '.' : '。'}</span>
           </h1>
-          <p>{t('轻盈、细腻、可定制的开源 React 组件库')}</p>
+          <p>{t('100 个开源 React 组件，20 个交互应用。')}</p>
           <div className="hero-actions">
             <a className="action solid" href="#/docs">
               {t('快速开始')}
@@ -428,12 +440,24 @@ export function Hero() {
             </div>
           </Card>
           <Player volume={volume} />
-          <Card variant="glass" className="widget date">
-            <Calendar locale={t.locale} />
-          </Card>
+          {scene === 4 ? (
+            <Card variant="glass" className="widget daylight-card">
+              <div>
+                <strong>
+                  {String(Math.floor(hour)).padStart(2, '0')}:{String((hour % 1) * 60).padStart(2, '0')}
+                </strong>
+                <Switch label={t('阵雨')} checked={shower} onCheckedChange={setShower} size="sm" />
+              </div>
+              <SunPath label={t('日照时刻')} value={hour} onValueChange={setHour} />
+            </Card>
+          ) : (
+            <Card variant="glass" className="widget date">
+              <Calendar locale={t.locale} />
+            </Card>
+          )}
         </div>
         <div className="slide-dots" role="group" aria-label={t('展示卡片')}>
-          {[t('控制面板'), t('播放器'), t('日历')].map((name, i) => (
+          {[t('控制面板'), t('播放器'), scene === 4 ? t('日照时刻') : t('日历')].map((name, i) => (
             <button
               type="button"
               key={name}
@@ -466,6 +490,16 @@ export function Hero() {
           >
             <i />
           </button>
+          <button
+            type="button"
+            className="hero-sky-toggle"
+            aria-pressed={scene === 4}
+            aria-label={t('海湾日照')}
+            title={t('海湾日照')}
+            onClick={() => choose(4)}
+          >
+            <i />
+          </button>
           <span className="dock-divider" />
           <button
             ref={expandButton}
@@ -493,13 +527,13 @@ export function Hero() {
             <a className="text-link" href="#/components?group=new">
               {t.en ? additions.size + ' new components' : `新增 ${additions.size} 个组件`}
             </a>
-            {t('，包括行星仪、揭角贴纸、翻页书、节点画布和海拔剖面图。')}
+            {t('，包括光影天幕、分层透视、签名板、像素画布和桑基图。')}
           </li>
           <li>
             <a className="text-link" href="#/examples">
-              {t('13 个完整页面案例')}
+              {t('20 个完整页面案例')}
             </a>
-            {t('，新增深空观测、气泡调饮、蝴蝶图鉴、文本工作流和山径计划。')}
+            {t('，新增腕表、天气、明信片、像素动画、影展、能源和烘焙七个案例。')}
           </li>
           <li>{t('配套 Luma UI Skill 可随源码一起下载。')}</li>
         </ul>

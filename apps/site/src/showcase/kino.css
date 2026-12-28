@@ -1,0 +1,403 @@
+.ki-app,
+.ki-dialog {
+  --lu-solid: #171614;
+  --lu-ink: #171614;
+  --lu-accent: #c12f16;
+  --lu-accent-ink: #b12412;
+  --lu-soft: #e7e5da;
+  --lu-panel: #faf8ef;
+  --lu-line: #282620;
+}
+.ki-app {
+  min-height: calc(100svh - var(--case-header));
+  background: #f6f4e9;
+  color: #171614;
+  --ki-red: #f24827;
+  --ki-rule: 1.5px solid #171614;
+  --ki-bold: 'Helvetica Neue', Helvetica, Arial, var(--lu-font);
+}
+.ki-app > header,
+.ki-wrap {
+  width: min(90%, 1480px);
+  margin: auto;
+}
+.ki-app > header,
+.ki-app header button,
+.ki-title,
+.ki-dates,
+.ki-info,
+.ki-list > div,
+.ki-list > div > button,
+.ki-saved > div {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.ki-app > header {
+  padding: 20px 0;
+  gap: 32px;
+}
+.ki-app h1 {
+  text-transform: uppercase;
+  font: 950 clamp(66px, 6.6vw, 116px)/0.86 var(--ki-bold);
+  letter-spacing: -0.096em;
+  margin-left: -0.06em;
+}
+.ki-app h1 span {
+  font-size: 0.63em;
+  color: #ef3f1f;
+  vertical-align: top;
+  display: inline-block;
+  line-height: 1.2;
+  margin-left: 0.13em;
+}
+.ki-app header p {
+  font: bold clamp(16px, 1.58vw, 25px)/1.16 var(--ki-bold);
+  letter-spacing: -0.035em;
+}
+.ki-app header small {
+  display: block;
+  margin-top: 7px;
+  font:
+    bold 13px ui-monospace,
+    monospace;
+  letter-spacing: 0.035em;
+}
+.ki-app header button {
+  margin-left: auto;
+  background: #151411;
+  color: #fcfaed;
+  font-weight: 550;
+  font-size: 14px;
+  padding: 13px 19px;
+  gap: 11px;
+}
+.ki-app header button b {
+  color: #ff9079;
+}
+.ki-app > .lu-marquee {
+  font: 700 14px/2.7 var(--ki-bold);
+  color: #120e09;
+  background: var(--ki-red);
+  border-block: var(--ki-rule);
+}
+.ki-app > .lu-marquee:focus-visible {
+  outline-offset: -4px;
+}
+.ki-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.35fr);
+  gap: 5.1vw;
+  padding: clamp(30px, 4.5vh, 58px) 0 74px;
+}
+.ki-playbill {
+  height: clamp(424px, 52svh, 690px);
+  overflow: hidden;
+  animation: ki-show 0.43s cubic-bezier(0.22, 0.91, 0.25, 1) both;
+  background: #171614;
+  box-shadow: 0 1px 0 #141414;
+}
+.ki-playbill svg {
+  display: block;
+}
+@keyframes ki-show {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(2%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+.ki-info,
+.ki-title,
+.ki-saved > div {
+  justify-content: space-between;
+}
+.ki-info {
+  padding: 21px 0;
+  gap: 7px;
+}
+.ki-info h2 {
+  font: bold clamp(22px, 2vw, 42px)/1.05 var(--ki-bold);
+  letter-spacing: -0.05em;
+}
+.ki-info p,
+.ki-zone,
+.ki-saved small {
+  font-size: 13px;
+  margin-top: 7px;
+  letter-spacing: 0.008em;
+}
+.ki-info .lu-imprint {
+  font-size: 14px;
+  white-space: nowrap;
+  min-height: 56px;
+}
+.ki-info .lu-imprint:focus-visible {
+  outline-offset: -2px;
+}
+.ki-synopsis,
+.ki-synopsis[data-open='true'] {
+  width: 100%;
+  max-width: 100%;
+  border-block: var(--ki-rule);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.ki-synopsis > button,
+.ki-synopsis .lu-morph-body > div > div {
+  padding-inline: 0;
+}
+.ki-title {
+  margin: 0 0 25px;
+  flex-wrap: wrap;
+}
+.ki-title h2 {
+  font: 800 clamp(31px, 3.4vw, 60px)/1.2 var(--ki-bold);
+  letter-spacing: -0.058em;
+}
+.ki-title sup {
+  vertical-align: top;
+  display: inline-block;
+  margin-top: 6px;
+  font:
+    600 15px ui-monospace,
+    monospace;
+  letter-spacing: 0;
+}
+.ki-title .lu-combo {
+  width: min(44%, 226px);
+}
+.ki-app .lu-combo input {
+  border: var(--ki-rule);
+  border-radius: 0;
+  background: none;
+}
+.ki-dates {
+  justify-content: space-between;
+  gap: 0;
+  border: var(--ki-rule);
+}
+.ki-dates button {
+  flex: 1;
+  text-align: start;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 15px 17px;
+  font: 700 19px var(--ki-bold);
+  letter-spacing: -0.04em;
+}
+.ki-dates button + button {
+  border-inline-start: var(--ki-rule);
+}
+.ki-dates button:hover {
+  background: #1716140d;
+}
+.ki-dates button[aria-pressed='true'] {
+  background: #171614;
+  color: #f6f4e9;
+}
+.ki-dates small {
+  font: 12px var(--lu-font);
+  letter-spacing: 0;
+}
+.ki-list > div {
+  border-bottom: var(--ki-rule);
+  gap: 0;
+  padding-right: 18px;
+}
+.ki-list > div:hover,
+.ki-list > div[data-current='true'] {
+  background: #ece9de;
+}
+.ki-list > div[data-current='true'] {
+  box-shadow: inset 4px 0 var(--ki-red);
+}
+.ki-list > div > button:first-child {
+  flex: 1;
+  line-height: 1.1;
+  text-align: start;
+  min-width: 0;
+  padding: 14px 18px;
+  gap: clamp(13px, 2vw, 34px);
+  font: bold clamp(16px, 1.5vw, 24px) var(--ki-bold);
+  letter-spacing: -0.025em;
+}
+.ki-list > div > button:first-child > span:first-child {
+  font-variant-numeric: tabular-nums;
+}
+.ki-list > div > button:first-child > div {
+  height: clamp(48px, 5.9vh, 65px);
+  aspect-ratio: 0.8;
+  flex: none;
+}
+.ki-list small,
+.ki-saved small {
+  display: block;
+  font: 13px/1.18 var(--lu-font);
+  color: #514f49;
+  margin-top: 5px;
+  letter-spacing: 0;
+}
+.ki-list .lucide-arrow-up-right {
+  margin-left: auto;
+}
+.ki-list > div > button + button {
+  border: 1px solid;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  justify-content: center;
+  flex: none;
+  transition:
+    transform 0.25s,
+    background 0.24s;
+}
+.ki-list > div > button + button:hover {
+  transform: rotate(90deg);
+}
+.ki-list > div > button + button[aria-pressed='true'] {
+  background: var(--ki-red);
+  border-color: var(--ki-red);
+  transform: none;
+}
+.ki-zone {
+  text-align: end;
+  margin-top: 16px;
+  color: #645f55;
+}
+.ki-saved {
+  display: grid;
+  gap: 14px;
+}
+.ki-saved > div {
+  border-top: 1px solid #cbc9be;
+  padding-top: 14px;
+}
+@media (min-width: 1500px) {
+  .ki-playbill {
+    height: auto;
+    aspect-ratio: 400/480;
+  }
+}
+@media (max-width: 973px) {
+  .ki-wrap {
+    gap: 3vw;
+    grid-template-columns: 1fr 1.3fr;
+  }
+  .ki-dates button {
+    font-size: 16px;
+    padding: 13px 9px;
+  }
+  .ki-list .lucide-arrow-up-right {
+    display: none;
+  }
+  .ki-list > div {
+    padding-right: 9px;
+  }
+  .ki-list small {
+    font-size: 11px;
+  }
+  .ki-title {
+    gap: 10px;
+  }
+  .ki-title .lu-combo {
+    width: 42%;
+  }
+}
+@media (max-width: 790px) {
+  .ki-app > header {
+    gap: 16px;
+  }
+  .ki-app header p {
+    display: none;
+  }
+  .ki-app header button {
+    font-size: 13px;
+    padding: 11px 12px;
+    gap: 7px;
+  }
+  .ki-app h1 {
+    font-size: 55px;
+  }
+  .ki-app > .lu-marquee {
+    font-size: 12px;
+  }
+  .ki-wrap {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-top: 22px;
+    width: min(91%, 550px);
+  }
+  .ki-spot {
+    display: grid;
+    grid-template-columns: 35% 1fr;
+    gap: 14px;
+  }
+  .ki-playbill {
+    height: auto;
+    aspect-ratio: 400/480;
+    align-self: center;
+  }
+  .ki-info {
+    display: block;
+    align-self: center;
+    padding: 0;
+  }
+  .ki-info h2 {
+    font-size: 22px;
+  }
+  .ki-info p {
+    font-size: 12px;
+  }
+  .ki-info .lu-imprint {
+    margin: 8px 0 0 -7px;
+  }
+  .ki-synopsis {
+    grid-column: 1/-1;
+  }
+  .ki-title {
+    margin-bottom: 16px;
+  }
+  .ki-title h2 {
+    font-size: 27px;
+  }
+  .ki-title sup {
+    font-size: 12px;
+  }
+  .ki-title .lu-combo {
+    width: 42%;
+    font-size: 13px;
+  }
+  .ki-list > div > button:first-child {
+    padding: 12px 10px 12px 13px;
+    gap: 10px;
+    font-size: 15px;
+  }
+  .ki-list > div > button:first-child > div {
+    height: 44px;
+  }
+  .ki-list > div > button + button {
+    width: 31px;
+    height: 31px;
+  }
+}
+@media (max-width: 376px) {
+  .ki-app h1 {
+    font-size: 46px;
+  }
+  .ki-title sup,
+  .ki-dates small {
+    display: none;
+  }
+  .ki-dates button {
+    justify-content: center;
+  }
+  .ki-list > div > button:first-child > div {
+    display: none;
+  }
+}

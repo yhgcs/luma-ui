@@ -18,12 +18,13 @@ test.beforeEach(({ page }) => {
     throw Error(e.message)
   })
 })
-test('case gallery, real source files and deep links work across all 13 apps', async ({ page }) => {
+test('case gallery, real source files and deep links work across all 20 apps', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('link', { name: '页面案例', exact: true }).click()
-  test.setTimeout(150000)
-  await expect(page.locator('.cs-tile')).toHaveCount(13)
-  await page.getByRole('link', { name: /深空观测站.*Astra/ }).click()
+  test.setTimeout(210000)
+  await expect(page.locator('.cs-tile')).toHaveCount(cases.length)
+  await expect(page.locator('.cs-tile .cs-visual:not(:empty)')).toHaveCount(cases.length)
+  await page.getByRole('link', { name: /腕表定制.*Atelier/ }).click()
   for (const [i, item] of cases.entries()) {
     if (i) {
       await page.getByRole('button', { name: /切换案例/ }).click()
@@ -266,7 +267,30 @@ test('mobile apps support touch and reduced motion', async ({ page }) => {
   for (const { name, id } of cases) {
     await page.getByRole('link', { name: new RegExp(name + '.*进入体验') }).click()
     await expect(page.locator('.cs-view-' + id + ' h1')).toBeVisible()
-    if (id === 'astra') {
+    if (id === 'atelier') {
+      await control(page, '拆解').click()
+      await expect(page.locator('.at-layer')).toHaveAttribute('aria-valuenow', '100')
+    } else if (id === 'cirrus') {
+      await control(page, '雾港').click()
+      await expect(page.locator('.ci-copy h2')).toHaveText('雾港')
+    } else if (id === 'posta') {
+      await control(page, '预览信封').click()
+      await page.locator('.lu-mail').click()
+      await expect(page.locator('.lu-mail')).toHaveAttribute('aria-expanded', 'true')
+      await page.keyboard.press('Escape')
+    } else if (id === 'pico') {
+      await control(page, '新增空白帧').click()
+      await expect(page.locator('.pi-strip button')).toHaveCount(7)
+    } else if (id === 'kino') {
+      await page.locator('.ki-dates button').last().click()
+      await expect(page.locator('.ki-info h2')).toContainText('橙色公路')
+    } else if (id === 'grid') {
+      await page.locator('.gr-key button').nth(1).click()
+      await expect(page.locator('.lu-donut-center')).toContainText('照明')
+    } else if (id === 'crumb') {
+      await control(page, '下一步').click()
+      await expect(page.locator('.cr-timer')).toContainText('基础发酵')
+    } else if (id === 'astra') {
       await control(page, '下一颗行星').click()
       await expect(page.locator('.as-story h2')).toHaveText('Lyra')
     } else if (id === 'fizz') {

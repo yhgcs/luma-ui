@@ -1,0 +1,423 @@
+.pi-app,
+.pi-modal {
+  --lu-ink: #2a203b;
+  --lu-solid: #302641;
+  --lu-soft: #f0ebf5;
+  --lu-accent: #5e43be;
+  --lu-accent-ink: #493198;
+}
+.pi-app {
+  min-height: calc(100svh - var(--case-header));
+  color: #2a203b;
+  padding: 0 5vw 55px;
+  background:
+    radial-gradient(circle, #845bcc29 1.2px, transparent 1.5px) 0 0/18px 18px,
+    linear-gradient(119deg, #e4dbff, #cfc6f4);
+  font-size: 14px;
+}
+.pi-app > header,
+.pi-top,
+.pi-top > div,
+.pi-app h1,
+.pi-palette,
+.pi-controls,
+.pi-hints,
+.pi-rate,
+.pi-action,
+.pi-led {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pi-app > header,
+.pi-layout {
+  max-width: 1140px;
+  margin: auto;
+}
+.pi-app > header {
+  justify-content: space-between;
+  padding: 24px 0;
+  gap: 6vw;
+}
+.pi-app h1 {
+  font: 900 38px/1 var(--display);
+  letter-spacing: -0.07em;
+}
+.pi-app h1 span {
+  font-size: 19px;
+  color: #644c9a;
+  align-self: flex-start;
+}
+.pi-app .lu-marquee {
+  font:
+    bold 12px/2.2 ui-monospace,
+    monospace;
+  letter-spacing: 0.13em;
+  color: #624d89;
+  max-width: 440px;
+}
+.pi-layout {
+  display: grid;
+  grid-template-columns: 1.19fr 1fr;
+  gap: 2vw;
+  align-items: center;
+}
+.pi-editor {
+  background: #fffdf3;
+  border: 2px solid #352944;
+  border-radius: 34px;
+  padding: 15px clamp(20px, 2.5vw, 44px) 24px;
+  box-shadow:
+    0 5px #342842,
+    0 12px 29px #60419b26;
+  min-width: 0;
+}
+.pi-top {
+  justify-content: space-between;
+  gap: 6px;
+}
+.pi-top h2 {
+  font-size: 18px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  letter-spacing: -0.025em;
+}
+.pi-top h2 span,
+.pi-rate b {
+  font:
+    bold 12px ui-monospace,
+    monospace;
+  letter-spacing: 0.02em;
+}
+.pi-top h2 span {
+  background: #eee8df;
+  color: #55475d;
+  padding: 5px 9px;
+  border-radius: 7px;
+}
+.pi-top > div {
+  gap: 3px;
+}
+.pi-top button,
+.pi-rate button,
+.pi-palette button {
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  width: 37px;
+  height: 37px;
+}
+.pi-top button:enabled:hover,
+.pi-top button[aria-pressed='true'] {
+  background: #e7def7;
+}
+.pi-app button:disabled {
+  opacity: 0.47;
+  cursor: default;
+}
+.pi-panel {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 22px;
+  align-items: center;
+  padding: 15px 0 22px;
+}
+.pi-palette {
+  flex-direction: column;
+  gap: clamp(7px, 1.1vh, 12px);
+}
+.pi-palette button {
+  width: clamp(25px, 3.15vh, 34px);
+  height: auto;
+  aspect-ratio: 1;
+  border: 1.5px solid #312743;
+  border-radius: 50%;
+  box-shadow: 0 2px #30234055;
+  transition: transform 0.24s cubic-bezier(0.2, 1.55, 0.35, 1);
+}
+.pi-palette button:enabled:hover {
+  transform: scale(1.13);
+}
+.pi-palette button[aria-pressed='true'] {
+  outline: 2px solid #302541;
+  outline-offset: 3px;
+}
+.pi-palette button:focus-visible {
+  box-shadow: 0 0 0 6px #ab96ed;
+}
+.pi-paper {
+  background: #fff;
+  width: min(100%, 50svh);
+  aspect-ratio: 1;
+  border: 2px solid #352842;
+  border-radius: 14px;
+  overflow: hidden;
+  justify-self: center;
+}
+.pi-app .lu-pixels {
+  width: 100%;
+  --lu-line: #b4a4c8;
+  background: conic-gradient(#fbf9fc 25%, #f4f0fa 0 50%, #fbf9fc 0 75%, #f4f0fa 0) 0 0/12.5% 12.5%;
+}
+.pi-strip {
+  display: flex;
+  gap: 10px;
+  overflow: auto;
+  margin: 10px -5px -6px;
+  padding: 6px 5px;
+  scrollbar-width: thin;
+}
+.pi-strip button {
+  padding: 4px;
+  flex: 0 0 clamp(49px, 4.7vw, 70px);
+  border-radius: 11px;
+  border: 1px solid #e0d8e5;
+  background: #f5f0f8;
+}
+.pi-strip button[aria-pressed='true'] {
+  outline: 2px solid #613fba;
+  outline-offset: 2px;
+  background: #e7dffb;
+}
+.pi-console {
+  display: grid;
+  place-items: center;
+}
+.pi-device {
+  width: min(91%, 51svh, 465px);
+  min-width: 324px;
+  container-type: inline-size;
+  position: relative;
+  border-radius: 38px 38px 97px 38px;
+  padding: 7%;
+  background: linear-gradient(140deg, #c7a6f8, #ad8cee 48%, #9476d4);
+  box-shadow:
+    inset 2px 3px 2px #fff9,
+    inset -5px -5px 4px #5122974d,
+    0 11px #8060ba,
+    0 13px #362449,
+    0 22px 34px #4f3c824a;
+  border: 2.5px solid #3b2b4d;
+}
+.pi-glass {
+  border-radius: 6cqw 6cqw 15cqw 6cqw;
+  padding: 4cqw 8cqw 7cqw;
+  background: linear-gradient(155deg, #45384c, #272438);
+  box-shadow:
+    inset 0 3px 3px #180d2888,
+    0 2px 0 #fff5;
+}
+.pi-led {
+  justify-content: space-between;
+  gap: 3cqw;
+  font:
+    800 3.2cqw ui-monospace,
+    monospace;
+  color: #d0cadd;
+  letter-spacing: 0.13em;
+  margin-bottom: 3cqw;
+}
+.pi-led b {
+  margin-left: auto;
+  color: #f78ab0;
+}
+.pi-led i {
+  width: 2.6cqw;
+  height: 2.6cqw;
+  border-radius: 50%;
+  background: #a4a0a9;
+}
+.pi-led i[data-play='true'] {
+  background: #94ffba;
+  box-shadow: 0 0 7px #3afa68;
+}
+.pi-display {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(120deg, #f5ffd7, #cfe6ac);
+  box-shadow:
+    inset 1cqw 1cqw 1cqw #38274b4d,
+    0 0 0 0.65cqw #241b37;
+  border-radius: 2cqw;
+  padding: 4cqw;
+  display: grid;
+  place-items: center;
+}
+.pi-display:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(transparent 0 3px, #291b420e 3px 4px);
+  pointer-events: none;
+}
+.pi-display .lu-sprite {
+  width: 74%;
+  filter: drop-shadow(0 1.3cqw 0 #37276227);
+}
+.pi-rate {
+  gap: 4cqw;
+  margin: 4cqw 0 6cqw;
+  justify-content: center;
+}
+.pi-rate .lu-slider {
+  width: 50%;
+  --lu-accent: #352449;
+}
+.pi-rate button {
+  border-radius: 50%;
+  background: #372749;
+  color: white;
+  width: 9cqw;
+  height: 9cqw;
+}
+.pi-rate b {
+  font-size: 3.6cqw;
+  min-width: 14cqw;
+}
+.pi-controls,
+.pi-hints {
+  justify-content: space-between;
+}
+.pi-controls .lu-pad {
+  width: 38%;
+  margin-left: 2%;
+}
+.pi-action {
+  gap: 4cqw;
+  transform: rotate(-19deg);
+  padding: 3cqw;
+  border-radius: 100px;
+  background: #35204924;
+  box-shadow:
+    inset 1px 1px 2px #321f4738,
+    1px 2px 2px #fff5;
+}
+.pi-action button {
+  width: 18cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow:
+    inset 2px 3px 3px #fff9,
+    0 1.5cqw 0 #8c344f,
+    0 2.3cqw 4cqw #2914427a;
+  background: linear-gradient(150deg, #ffb3c9, #ef638e 65%);
+  font: bold 7cqw var(--display);
+  color: #5c203b;
+  border: 1.5px solid #5b3648;
+  transition: transform 0.15s;
+}
+.pi-action button + button {
+  background: linear-gradient(135deg, #ffe489, #ffbd32);
+  color: #6a3906;
+  box-shadow:
+    inset 2px 3px 3px #fff9,
+    0 1.5cqw 0 #a7602a,
+    0 2.3cqw 4cqw #2914427a;
+}
+.pi-action button:enabled:active {
+  transform: translateY(1.2cqw);
+  box-shadow: none;
+}
+.pi-hints {
+  font-size: 3.4cqw;
+  gap: 1.4cqw;
+  justify-content: start;
+  margin-top: 9cqw;
+}
+.pi-hints i {
+  margin-left: auto;
+  width: 25%;
+  height: 8cqw;
+  transform: rotate(-18deg) translateY(-2cqw);
+  background: repeating-linear-gradient(
+    90deg,
+    #604791 0 1.5cqw,
+    #d0b7ff 1.5cqw 1.9cqw,
+    transparent 1.9cqw 4.4cqw
+  );
+}
+.pi-modal > div > div,
+.pi-modal p {
+  margin-bottom: 15px;
+}
+.pi-modal .lu-button + .lu-button {
+  margin: 6px 0 0 10px;
+}
+@media (max-width: 940px) {
+  .pi-panel {
+    gap: 13px;
+  }
+  .pi-palette {
+    gap: 7px;
+  }
+  .pi-palette button {
+    width: 24px;
+  }
+  .pi-app {
+    padding-inline: 3vw;
+  }
+  .pi-device {
+    width: 93%;
+  }
+}
+@media (max-width: 760px) {
+  .pi-layout {
+    grid-template-columns: 1fr;
+    max-width: 530px;
+    gap: 32px;
+  }
+  .pi-app {
+    padding: 0 4vw 64px;
+  }
+  .pi-app > header {
+    gap: 13px;
+    padding: 17px 3px;
+  }
+  .pi-app h1 {
+    font-size: 29px;
+    gap: 5px;
+  }
+  .pi-app h1 span {
+    display: none;
+  }
+  .pi-top h2 {
+    font-size: 16px;
+    gap: 6px;
+  }
+  .pi-top > div {
+    gap: 1px;
+  }
+  .pi-top h2 span {
+    font-size: 10px;
+    padding: 4px;
+  }
+  .pi-top button {
+    width: 31px;
+    height: 34px;
+  }
+  .pi-editor {
+    padding: 12px 15px 18px;
+    border-radius: 23px;
+  }
+  .pi-panel {
+    display: flex;
+    flex-direction: column-reverse;
+    padding: 10px 0 13px;
+    gap: 16px;
+  }
+  .pi-palette {
+    flex-direction: row;
+    justify-content: space-evenly;
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 8px;
+  }
+  .pi-palette button {
+    width: clamp(18px, 5.4vw, 30px);
+  }
+  .pi-device {
+    min-width: 0;
+    width: min(100%, 411px);
+  }
+}

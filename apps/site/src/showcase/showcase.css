@@ -1058,3 +1058,258 @@
     transition: none;
   }
 }
+
+.cs-atelier {
+  background: radial-gradient(ellipse at 72% 32%, #786452, #3f3224 40%, #211913 80%);
+  color: #fff4de;
+}
+.cs-atelier .cs-label h2 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.065em;
+}
+.cs-atelier .cs-cta {
+  background: #f2dfbf;
+}
+.cs-caliber {
+  position: absolute;
+  width: 55%;
+  right: 1.5%;
+  top: 50%;
+  transform: translateY(-50%) rotate(-22deg);
+  filter: drop-shadow(2cqw 3cqw 3cqw #110c0899);
+  transition: transform 1s var(--lu-ease);
+}
+.cs-atelier:hover .cs-caliber {
+  transform: translateY(-51%) rotate(-12deg) scale(1.1);
+}
+.cs-strip .cs-caliber {
+  width: 70%;
+  right: -7%;
+  top: 65%;
+}
+@media (min-width: 651px) {
+  .cs-page .cs-atelier {
+    grid-column: 1/-1;
+    aspect-ratio: 3.12;
+  }
+  .cs-page .cs-atelier .cs-label {
+    margin: 4.3cqw 0 0 5cqw;
+    gap: 0.9cqw;
+  }
+  .cs-page .cs-atelier .cs-label h2 {
+    font-size: 8.1cqw;
+  }
+  .cs-page .cs-atelier p {
+    display: block;
+    width: 39cqw;
+    font-size: clamp(14px, 1.44cqw, 20px);
+    line-height: 1.52;
+    letter-spacing: -0.012em;
+    color: #ebdfcc;
+  }
+  .cs-page .cs-atelier .cs-caliber {
+    width: 37cqw;
+    right: 10%;
+  }
+  .cs-page .cs-atelier .cs-cta {
+    margin: 0 0 4cqw 5cqw;
+  }
+}
+@media (min-width: 651px) and (max-width: 850px) {
+  .cs-page .cs-atelier {
+    aspect-ratio: 2.48;
+  }
+  .cs-page .cs-atelier p {
+    font-size: 13px;
+  }
+}
+.cs-strip .cs-atelier p {
+  display: none;
+}
+@media (max-width: 650px) {
+  .cs-page .cs-atelier p {
+    display: none;
+  }
+}
+
+.cs-cirrus {
+  background: #434663;
+}
+.cs-cirrus .lu-sky {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  transition: transform 1s var(--lu-ease);
+}
+.cs-cirrus .cs-visual:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, #172548aa, transparent 72%);
+}
+.cs-strip .cs-cirrus .cs-visual {
+  inset: 0;
+}
+.cs-cirrus:hover .lu-sky {
+  transform: scale(1.09);
+}
+
+.cs-posta {
+  background: linear-gradient(132deg, #e1f2e9, #81b7a6);
+  color: #173e47;
+}
+.cs-posta h2 {
+  font-family: Georgia, serif;
+  font-style: italic;
+}
+.cs-postcards {
+  position: absolute;
+  width: 43%;
+  height: 66%;
+  top: 16%;
+  right: 5%;
+}
+.cs-postcards > div {
+  position: absolute;
+  inset: 0;
+  background: #fcf7e8;
+  box-shadow:
+    0 2px 6px #25453333,
+    0 2cqw 4cqw #17303c26;
+  padding: 1.6cqw 1.6cqw 6cqw;
+  transition: transform 0.75s var(--lu-ease);
+  transform: rotate(18deg);
+}
+.cs-postcards > div + div {
+  transform: rotate(3deg);
+}
+.cs-postcards > div:last-child {
+  transform: rotate(-9deg) translate(-10%, 1%);
+}
+.cs-posta:hover .cs-postcards > div:last-child {
+  transform: rotate(-16deg) translate(-15%, -6%);
+}
+.cs-strip .cs-postcards {
+  height: 73%;
+  width: 57%;
+  top: 12%;
+  right: 7%;
+}
+
+.cs-pico {
+  background:
+    radial-gradient(circle, #6c5aab30 0.35cqw, transparent 0.4cqw) 0 0/3.6cqw 3.6cqw,
+    #d3c2ff;
+  color: #322446;
+}
+.cs-pixel {
+  position: absolute;
+  right: 4%;
+  top: 12%;
+  width: 44%;
+  padding: 1cqw;
+  background: #f3ffda;
+  transform: rotate(9deg);
+  border-radius: 6cqw;
+  border: 2.8cqw solid #393245;
+  box-shadow:
+    0 2cqw 0 #241e30,
+    0 4cqw 6cqw #45265859;
+  transition: transform 0.55s var(--lu-ease);
+}
+.cs-pixel .lu-sprite {
+  width: 100%;
+}
+.cs-pico:hover .cs-pixel {
+  transform: rotate(-3deg) translateY(-3%);
+}
+.cs-strip .cs-pixel {
+  width: 57%;
+}
+
+.cs-kino {
+  background: #ee4329;
+  color: #181511;
+}
+.cs-kino h2 {
+  font-weight: 900;
+  letter-spacing: -0.1em;
+  text-transform: uppercase;
+}
+.cs-bill {
+  width: 61%;
+  position: absolute;
+  right: -7%;
+  top: -10%;
+  height: 123%;
+  transform: rotate(-10deg);
+  transition: transform 0.58s var(--lu-ease);
+}
+.cs-kino:hover .cs-bill {
+  transform: rotate(6deg) scale(1.1);
+}
+.cs-strip .cs-bill {
+  width: 76%;
+  top: -15%;
+  right: -14%;
+}
+
+.cs-tile.cs-gridline {
+  background: radial-gradient(circle at 76% 70%, #196857, #0c352d);
+  color: #c1ffde;
+}
+.cs-gridline .cs-label h2 {
+  font-size: 9cqw;
+}
+.cs-power {
+  position: absolute;
+  width: 56%;
+  right: -9%;
+  top: 15%;
+  transform: rotate(20deg);
+  transition: transform 0.62s var(--lu-ease);
+}
+.cs-power .lu-donut {
+  width: 100%;
+  color: white;
+  font-weight: 650;
+}
+.cs-power .lu-donut-center {
+  font-size: 14cqw;
+  letter-spacing: -0.06em;
+}
+.cs-gridline:hover .cs-power {
+  transform: rotate(-3deg);
+}
+.cs-strip .cs-power {
+  width: 67%;
+  right: -4%;
+  top: 3%;
+}
+
+.cs-crumb {
+  color: #642c16;
+  background:
+    linear-gradient(90deg, #ef815322 50%, transparent 50%) 0 0/8cqw 8cqw,
+    linear-gradient(0deg, #ef815321 50%, transparent 50%) 0 0/8cqw 8cqw,
+    #ffebc7;
+}
+.cs-crumb h2 {
+  font-family: Georgia, serif;
+  font-style: italic;
+}
+.cs-bread {
+  position: absolute;
+  width: 60%;
+  right: -6%;
+  top: 17%;
+  transform: rotate(-22deg);
+  filter: drop-shadow(1cqw 2.5cqw 1cqw #8e431f44);
+  transition: transform 0.67s var(--lu-ease);
+}
+.cs-crumb:hover .cs-bread {
+  transform: rotate(-10deg) translateY(-4%);
+}

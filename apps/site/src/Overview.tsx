@@ -7,12 +7,13 @@ import { catalog, type ComponentName } from './catalog'
 const Playground = lazy(() => import('./Playground').then((m) => ({ default: m.Playground })))
 
 const highlights: ComponentName[] = [
+  'Sky',
+  'ExplodedView',
+  'SignaturePad',
+  'Sankey',
+  'PixelCanvas',
   'Planet',
-  'PeelSticker',
   'PageTurn',
-  'FlowCanvas',
-  'TimePicker',
-  'PathProgress',
   'CoverFlow',
   'Button',
   'Switch',

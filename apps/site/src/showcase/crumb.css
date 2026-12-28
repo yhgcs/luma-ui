@@ -1,0 +1,436 @@
+.cr-app {
+  --lu-ink: #542e1d;
+  --lu-solid: #642c16;
+  --lu-on-solid: #fff8e8;
+  --lu-accent: #b54e20;
+  --lu-accent-ink: #953615;
+  --lu-soft: #f3e4cc;
+  --lu-panel: #fffaf0;
+  --lu-line: #dfcbb2;
+  --cr-serif: Georgia, 'Songti SC', serif;
+  min-height: calc(100svh - var(--case-header));
+  overflow: hidden;
+  background: #faf5e9;
+  color: var(--lu-ink);
+  font-size: 14px;
+}
+.cr-app > header,
+.cr-stage {
+  width: min(90%, 1370px);
+  margin: auto;
+}
+.cr-app > header,
+.cr-app h1,
+.cr-app > header > button,
+.cr-recipes,
+.cr-count,
+.cr-section,
+.cr-lead,
+.cr-items > div,
+.cr-section label,
+.cr-steps button,
+.cr-timer,
+.cr-timer > div,
+.cr-next {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.cr-app > header,
+.cr-count,
+.cr-section,
+.cr-lead,
+.cr-items > div,
+.cr-timer {
+  justify-content: space-between;
+}
+.cr-app > header {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--lu-line);
+}
+.cr-app h1 {
+  font: italic 700 39px/1 var(--cr-serif);
+  letter-spacing: -0.07em;
+  color: #803b1c;
+}
+.cr-app > header > button {
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px;
+}
+.cr-recipes {
+  padding: 4px;
+  border-radius: 40px;
+  background: #f1e7d6;
+  gap: 3px;
+}
+.cr-recipes button {
+  padding: 9px 21px;
+  border-radius: 40px;
+  transition: background 0.28s;
+}
+.cr-recipes button:hover {
+  background: #fff9ed77;
+}
+.cr-recipes button[aria-pressed='true'] {
+  background: #fffaf1;
+  box-shadow: 0 3px 7px #60361515;
+  color: #813917;
+  font-weight: 600;
+}
+.cr-stage {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  align-items: start;
+  gap: 5vw;
+  padding: 5.4vh 0 64px;
+}
+.cr-story,
+.cr-plan {
+  min-width: 0;
+}
+.cr-card {
+  position: relative;
+  isolation: isolate;
+  border-radius: 180px 180px 29px 29px;
+  padding: clamp(48px, 7vh, 85px) 8% 6%;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, #ef815322 50%, transparent 50%) 0 0/48px 48px,
+    linear-gradient(0deg, #ef815321 50%, transparent 50%) 0 0/48px 48px,
+    #ffebc7;
+  text-align: center;
+  box-shadow: inset 0 0 0 1px #9e4e1c1c;
+}
+.cr-card:before {
+  position: absolute;
+  inset: 6% 5% 8%;
+  background: radial-gradient(circle closest-side, #fff4d8, transparent);
+  z-index: -1;
+  content: '';
+}
+.cr-lead {
+  justify-content: center;
+  margin-bottom: 18px;
+  font:
+    600 11px ui-monospace,
+    monospace;
+  letter-spacing: 0.1em;
+  color: #88411d;
+  gap: 32px;
+}
+.cr-card h2 {
+  font: 500 clamp(39px, 3.8vw, 70px)/1.12 var(--cr-serif);
+  letter-spacing: -0.063em;
+  text-wrap: balance;
+}
+.cr-bread {
+  margin: 22px auto;
+  width: min(100%, 56vh);
+  transform: rotate(-9deg);
+  filter: drop-shadow(3px 11px 5px #913d102b);
+  animation: cr-bake 0.58s cubic-bezier(0.16, 1.1, 0.49, 1);
+}
+.cr-bread svg {
+  transition: transform 0.52s cubic-bezier(0.24, 1.26, 0.32, 1);
+}
+.cr-bread:hover svg {
+  transform: translateY(-3%) rotate(10deg);
+}
+@keyframes cr-bake {
+  from {
+    transform: rotate(14deg) scale(0.71);
+    opacity: 0;
+  }
+}
+.cr-count {
+  padding: 14px 21px;
+  background: #fff9eaed;
+  border-radius: 21px;
+  gap: 4px;
+}
+.cr-count > div:first-child {
+  display: grid;
+  gap: 4px;
+  text-align: start;
+  font-size: 13px;
+}
+.cr-count .lu-imprint {
+  font: 700 16px var(--cr-serif);
+  color: #814126;
+}
+.cr-note,
+.cr-note[data-open='true'] {
+  width: 100%;
+  max-width: 100%;
+  margin-top: 14px;
+  background: none;
+  box-shadow: none;
+  color: #74472f;
+}
+.cr-note > button {
+  padding-block: 10px;
+}
+.cr-section h2 {
+  font: 600 clamp(25px, 2.2vw, 38px)/1.2 var(--cr-serif);
+  letter-spacing: -0.04em;
+}
+.cr-section > span {
+  border: 1px solid #ae8c6b;
+  padding: 4px 12px;
+  font-size: 13px;
+  border-radius: 50px;
+}
+.cr-items {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 8%;
+  margin: 20px 0 32px;
+}
+.cr-items > div {
+  border-bottom: 1px dashed #c9b59a;
+  min-height: 51px;
+  gap: 5px;
+  padding-block: 7px;
+}
+.cr-items label {
+  font-size: 15px;
+}
+.cr-items [data-checked='true'] {
+  color: #7d6549;
+}
+.cr-items [data-checked='true'] label {
+  text-decoration: line-through;
+}
+.cr-items b,
+.cr-steps b {
+  font-size: 13px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  color: #855438;
+}
+.cr-section label {
+  font-size: 13px;
+}
+.cr-section input {
+  background: #fffaf0;
+  border: 1px solid #d2b79e;
+  border-radius: 11px;
+  height: 39px;
+  padding: 0 8px;
+  min-width: 0;
+  color: inherit;
+  font-size: 15px;
+}
+.cr-timeline {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: clamp(16px, 3vw, 52px);
+  margin: 20px 0 27px;
+}
+.cr-steps {
+  display: grid;
+  gap: 2px;
+}
+.cr-steps button {
+  position: relative;
+  gap: 13px;
+  font-size: 14px;
+  height: 42px;
+  padding-inline: 13px;
+  white-space: nowrap;
+  border-radius: 10px;
+}
+.cr-steps button[aria-pressed='true'] {
+  background: #f4e1c3;
+  font-weight: 600;
+  color: #753818;
+}
+.cr-steps button:enabled:hover {
+  background: #efdbb9;
+}
+.cr-steps button:disabled {
+  cursor: default;
+  opacity: 0.7;
+}
+.cr-steps time {
+  display: grid;
+  font:
+    14px/1.2 ui-monospace,
+    monospace;
+}
+.cr-steps time small {
+  font: 10px/1.25 var(--lu-font);
+}
+.cr-steps i {
+  background: #cf9867;
+  border-radius: 50%;
+  position: relative;
+  width: 8px;
+  height: 8px;
+  flex: none;
+}
+.cr-steps [aria-pressed='true'] i {
+  background: #ad491f;
+  box-shadow: 0 0 0 4px #b94a1522;
+}
+.cr-steps b {
+  margin-left: auto;
+}
+.cr-when {
+  display: grid;
+  place-items: center;
+  gap: 13px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.cr-when .lu-analog {
+  border: 6px solid #b96a42;
+  box-shadow:
+    inset 0 4px 6px #331c0666,
+    0 6px 0 #804325,
+    0 10px 12px #34210e22;
+  width: 128px;
+}
+.cr-timer {
+  padding: 19px 22px;
+  border-radius: 20px;
+  background: #ebe3c9;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+.cr-timer b {
+  font:
+    500 28px Georgia,
+    serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+.cr-timer > div {
+  gap: 13px;
+  flex-wrap: wrap;
+}
+.cr-next {
+  gap: 5px;
+  font-weight: 500;
+}
+.cr-timer button:disabled {
+  cursor: default;
+  opacity: 0.56;
+}
+@media (max-width: 1090px) {
+  .cr-stage {
+    gap: 3vw;
+    grid-template-columns: 1fr 1.25fr;
+  }
+  .cr-timer > div:last-child {
+    margin-left: auto;
+  }
+  .cr-timeline {
+    gap: 15px;
+  }
+  .cr-count {
+    padding-inline: 11px;
+  }
+  .cr-count .lu-imprint {
+    font-size: 13px;
+    padding-inline: 2px;
+  }
+  .cr-items {
+    column-gap: 20px;
+  }
+  .cr-items label {
+    font-size: 14px;
+  }
+}
+@media (max-width: 900px) {
+  .cr-stage {
+    grid-template-columns: 1fr;
+    width: min(90%, 610px);
+    padding-top: 29px;
+    gap: 24px;
+  }
+  .cr-card {
+    padding: 46px 7% 6%;
+    border-radius: 120px 120px 24px 24px;
+  }
+  .cr-recipes button {
+    padding-inline: 13px;
+  }
+}
+@media (max-width: 665px) {
+  .cr-app > header {
+    flex-wrap: wrap;
+    padding: 18px 0;
+  }
+  .cr-recipes {
+    order: 3;
+    width: 100%;
+    gap: 0;
+  }
+  .cr-recipes button {
+    padding: 9px 8px;
+    flex: 1;
+    font-size: 13px;
+  }
+  .cr-lead {
+    gap: 20px;
+    font-size: 10px;
+    margin-bottom: 14px;
+  }
+  .cr-app h1 {
+    font-size: 33px;
+  }
+  .cr-card h2 {
+    font-size: 33px;
+  }
+  .cr-card {
+    padding-inline: 6%;
+    border-radius: 86px 86px 23px 23px;
+  }
+  .cr-bread {
+    width: 87%;
+    margin: 18px auto;
+  }
+  .cr-items {
+    grid-template-columns: 1fr;
+    margin: 13px 0 26px;
+  }
+  .cr-items > div {
+    min-height: 44px;
+  }
+  .cr-section {
+    flex-wrap: wrap;
+  }
+  .cr-timeline {
+    grid-template-columns: 1fr;
+  }
+  .cr-when {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    font-size: 14px;
+  }
+  .cr-when .lu-analog {
+    width: 70px;
+    border-width: 3px;
+  }
+  .cr-timer {
+    justify-content: center;
+    gap: 16px;
+  }
+  .cr-timer > div:last-child {
+    margin: auto;
+  }
+  .cr-count .lu-imprint {
+    font-size: 12px;
+  }
+  .cr-section label {
+    gap: 6px;
+  }
+  .cr-section input {
+    max-width: 130px;
+  }
+}

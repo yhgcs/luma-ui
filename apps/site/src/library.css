@@ -293,6 +293,7 @@
   z-index: 1;
 }
 .component .sample-area > :is([role='slider'], [role='listbox']),
+.component .sample-area > :has([role='button'], [role='application']),
 .component .sample-area > :has([role='listbox']) {
   z-index: 1;
 }
