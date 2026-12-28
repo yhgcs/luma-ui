@@ -5,18 +5,15 @@
 <p align="center"><strong>40 React components, four working apps and a Codex Skill.</strong><br>Tune the props, copy the running TSX or start with a complete app.</p>
 
 <p align="center">
-  <a href="https://yhgcs.github.io/luma-ui/?lang=en#/">Website</a>　·　
-  <a href="https://yhgcs.github.io/luma-ui/?lang=en#/components">Components</a>　·　
-  <a href="https://yhgcs.github.io/luma-ui/?lang=en#/examples">Examples</a>　·　
-  <a href="https://yhgcs.github.io/luma-ui/?lang=en#/docs">Docs</a>　·　
-  <a href="https://yhgcs.github.io/luma-ui/?lang=en#/skill">AI Skill</a>　·　
-  <a href="https://www.npmjs.com/package/luma-kit-react">npm</a>
+  <a href="https://yhgcs.github.io/luma-ui/?lang=en#/">Website</a>&nbsp;·&nbsp;<a href="https://yhgcs.github.io/luma-ui/?lang=en#/components">Components</a>&nbsp;·&nbsp;<a href="https://yhgcs.github.io/luma-ui/?lang=en#/examples">Examples</a> &emsp;
+  <a href="https://yhgcs.github.io/luma-ui/?lang=en#/docs">Docs</a>&nbsp;·&nbsp;<a href="https://yhgcs.github.io/luma-ui/?lang=en#/skill">AI&nbsp;Skill</a>&nbsp;·&nbsp;<a href="https://www.npmjs.com/package/luma-kit-react">npm</a>
 </p>
 
 <a href="https://yhgcs.github.io/luma-ui/?lang=en#/components"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/demos/components-en.webp"><img src="docs/demos/components-en.gif" width="100%" alt="Six live Luma UI interactions. Tilt the pass, fill the rings, flip a boarding pass, compare images, turn a dial and swipe the stack."></picture></a>
 
 <p align="center">
-  <a href="https://yhgcs.github.io/luma-ui/?lang=en#/components/tiltcard">TiltCard</a> · <a href="https://yhgcs.github.io/luma-ui/?lang=en#/components/activityrings">ActivityRings</a> · <a href="https://yhgcs.github.io/luma-ui/?lang=en#/components/flipcard">FlipCard</a> · <a href="https://yhgcs.github.io/luma-ui/?lang=en#/components/imagecompare">ImageCompare</a> · <a href="https://yhgcs.github.io/luma-ui/?lang=en#/components/dial">Dial</a> · <a href="https://yhgcs.github.io/luma-ui/?lang=en#/components/cardstack">CardStack</a>
+  <a href="https://yhgcs.github.io/luma-ui/?lang=en#/components/tiltcard">TiltCard</a> · <a href="https://yhgcs.github.io/luma-ui/?lang=en#/components/activityrings">ActivityRings</a> · <a href="https://yhgcs.github.io/luma-ui/?lang=en#/components/flipcard">FlipCard</a><br>
+  <a href="https://yhgcs.github.io/luma-ui/?lang=en#/components/imagecompare">ImageCompare</a> · <a href="https://yhgcs.github.io/luma-ui/?lang=en#/components/dial">Dial</a> · <a href="https://yhgcs.github.io/luma-ui/?lang=en#/components/cardstack">CardStack</a>
 </p>
 
 ## Quick start

@@ -5,18 +5,14 @@
 <p align="center"><strong>40 个 React 组件，4 个完整应用，配套一个 Codex Skill。</strong><br>在线调整参数，复制正在运行的 TSX，或从一个完整页面开始。</p>
 
 <p align="center">
-  <a href="https://yhgcs.github.io/luma-ui/?lang=zh#/">官网</a>　·　
-  <a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components">组件</a>　·　
-  <a href="https://yhgcs.github.io/luma-ui/?lang=zh#/examples">案例</a>　·　
-  <a href="https://yhgcs.github.io/luma-ui/?lang=zh#/docs">文档</a>　·　
-  <a href="https://yhgcs.github.io/luma-ui/?lang=zh#/skill">AI Skill</a>　·　
-  <a href="https://www.npmjs.com/package/luma-kit-react">npm</a>
+  <a href="https://yhgcs.github.io/luma-ui/?lang=zh#/">官网</a> · <a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components">组件</a> · <a href="https://yhgcs.github.io/luma-ui/?lang=zh#/examples">案例</a> · <a href="https://yhgcs.github.io/luma-ui/?lang=zh#/docs">文档</a> · <a href="https://yhgcs.github.io/luma-ui/?lang=zh#/skill">Skill</a> · <a href="https://www.npmjs.com/package/luma-kit-react">npm</a>
 </p>
 
 <a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/demos/components-zh.webp"><img src="docs/demos/components-zh.gif" width="100%" alt="Luma UI 交互实录。移动光感卡片、更新活动圆环、翻转登机牌、拖动图像分界线、旋转调节亮度和滑动卡组。"></picture></a>
 
 <p align="center">
-  <a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components/tiltcard">光感卡片</a> · <a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components/activityrings">活动圆环</a> · <a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components/flipcard">翻转卡片</a> · <a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components/imagecompare">图像对比</a> · <a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components/dial">旋钮</a> · <a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components/cardstack">层叠卡组</a>
+  <a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components/tiltcard">光感卡片</a> · <a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components/activityrings">活动圆环</a> · <a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components/flipcard">翻转卡片</a><br>
+  <a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components/imagecompare">图像对比</a> · <a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components/dial">亮度旋钮</a> · <a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components/cardstack">层叠卡组</a>
 </p>
 
 ## 快速开始
