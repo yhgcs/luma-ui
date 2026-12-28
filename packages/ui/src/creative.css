@@ -1,0 +1,298 @@
+@layer luma {
+  .lu-curve {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1.45;
+    cursor: crosshair;
+    border-radius: var(--lu-radius);
+    background:
+      radial-gradient(
+          circle at center,
+          color-mix(in srgb, var(--lu-ink) 20%, transparent) 0.8px,
+          transparent 1px
+        )
+        center / 10% 12.5%,
+      var(--lu-soft);
+    user-select: none;
+    touch-action: none;
+  }
+  .lu-curve > svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+    fill: none;
+    stroke-linecap: round;
+  }
+  .lu-curve path {
+    vector-effect: non-scaling-stroke;
+  }
+  .lu-point,
+  .lu-curve > i {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    border-radius: 100%;
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    cursor: grab;
+  }
+  .lu-point::after {
+    content: '';
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: var(--lu-solid);
+    border: 2px solid var(--lu-panel);
+    box-shadow: 0 1px 5px #0004;
+    transition: transform 0.28s var(--lu-ease);
+  }
+  .lu-point:has(:focus-visible)::after,
+  .lu-point:hover::after {
+    transform: scale(1.25);
+    box-shadow: 0 0 0 2px var(--lu-accent-ink);
+  }
+  .lu-curve > i {
+    pointer-events: none;
+    width: 12px;
+    height: 12px;
+    background: var(--lu-accent);
+    border: 2px solid var(--lu-panel);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--lu-accent) 18%, transparent);
+  }
+  .lu-curve[aria-disabled='true'] .lu-point {
+    cursor: not-allowed;
+  }
+  .lu-ruler {
+    width: 100%;
+    text-align: center;
+    touch-action: pan-y;
+    cursor: ew-resize;
+    user-select: none;
+    position: relative;
+    border-radius: var(--lu-radius);
+    font-variant-numeric: tabular-nums;
+  }
+  .lu-ruler > b {
+    font-size: 24px;
+    letter-spacing: -0.04em;
+    font-weight: 650;
+  }
+  .lu-ruler > div {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    height: 55px;
+    mask: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+    margin-top: 7px;
+  }
+  .lu-ruler i {
+    position: absolute;
+    top: 10px;
+    width: 1.5px;
+    height: 12px;
+    background: var(--lu-line);
+    transform: translateX(-50%);
+    border-radius: 8px;
+    transition: left 0.32s var(--lu-ease);
+  }
+  .lu-ruler[data-dragging] i {
+    transition: none;
+  }
+  .lu-ruler i[data-major='true'] {
+    top: 4px;
+    height: 24px;
+    background: var(--lu-muted);
+  }
+  .lu-ruler small {
+    position: absolute;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    font:
+      500 11px/1.3 ui-monospace,
+      monospace;
+    letter-spacing: -0.04em;
+    color: var(--lu-muted);
+    white-space: nowrap;
+  }
+  .lu-ruler > div::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 3px;
+    height: 32px;
+    border-radius: 10px;
+    background: var(--lu-accent);
+    box-shadow: 0 0 0 3px var(--lu-panel);
+  }
+  .lu-stops {
+    width: 100%;
+    user-select: none;
+    padding: 4px 2px;
+  }
+  .lu-stop-track {
+    height: 66px;
+    position: relative;
+    border-radius: var(--lu-radius);
+    touch-action: none;
+    cursor: crosshair;
+    margin-inline: 10px;
+    box-shadow: inset 0 0 0 1px #0002;
+  }
+  .lu-stop-track > [role='slider'] {
+    position: absolute;
+    width: 21px;
+    height: 31px;
+    border: 3px solid #fff;
+    box-shadow:
+      0 0 0 1px #0003,
+      0 2px 5px #0003;
+    bottom: -9px;
+    border-radius: 8px;
+    transform: translateX(-50%);
+    cursor: ew-resize;
+    transition:
+      transform 0.25s var(--lu-ease),
+      left 0.28s var(--lu-ease);
+  }
+  .lu-stop-track[data-dragging] > [role='slider'] {
+    transition: none;
+  }
+  .lu-stop-track > [data-current='true'] {
+    transform: translateX(-50%) translateY(4px);
+    z-index: 1;
+    box-shadow:
+      0 0 0 2px #262836,
+      0 3px 10px #0004;
+  }
+  .lu-stop-track > [role='slider']:focus-visible,
+  .lu-stop-tools label:focus-within {
+    outline: 3px solid var(--lu-accent-ink);
+    outline-offset: 4px;
+  }
+  .lu-stop-tools {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 26px;
+    min-width: 0;
+  }
+  .lu-stop-tools label,
+  .lu-stop-tools button {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    cursor: pointer;
+    position: relative;
+    background: var(--lu-soft);
+    display: grid;
+    place-items: center;
+    box-shadow: inset 0 0 0 1px #0001;
+    min-width: 24px;
+    font: 500 19px/1 var(--lu-font);
+  }
+  .lu-stop-tools label {
+    overflow: hidden;
+  }
+  .lu-stop-tools input {
+    cursor: pointer;
+    opacity: 0;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .lu-stop-tools span,
+  .lu-stop-tools small {
+    font:
+      550 12px/1.2 ui-monospace,
+      monospace;
+  }
+  .lu-stop-tools small {
+    color: var(--lu-muted);
+    margin-right: auto;
+  }
+  .lu-transform {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    user-select: none;
+    isolation: isolate;
+  }
+  .lu-transform-object {
+    position: absolute;
+    touch-action: none;
+    cursor: move;
+    width: max-content;
+    max-width: 100%;
+    transform-origin: center;
+    transition:
+      left 0.18s var(--lu-ease),
+      top 0.18s var(--lu-ease),
+      transform 0.18s var(--lu-ease);
+  }
+  .lu-transform[data-dragging] .lu-transform-object {
+    transition: none;
+  }
+  .lu-transform[data-handles='true'] .lu-transform-object,
+  .lu-transform-object:focus-within {
+    outline: calc(1.5px * var(--lu-counter)) solid var(--lu-accent);
+    box-shadow: 0 0 0 calc(2.5px * var(--lu-counter)) #ffffff9c;
+  }
+  .lu-transform-content {
+    display: block;
+    pointer-events: none;
+    min-width: 12px;
+    min-height: 12px;
+  }
+  .lu-transform-grip {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    right: 0;
+    bottom: 0;
+    transform: translate(50%, 50%) scale(var(--lu-counter));
+    color: #131824;
+    background: #fff;
+    border-radius: 50%;
+    border: 1.5px solid var(--lu-accent);
+    box-shadow: 0 2px 5px #171a263d;
+    cursor: nwse-resize;
+  }
+  .lu-transform-grip[data-transform='rotate'] {
+    right: auto;
+    left: 0;
+    bottom: auto;
+    top: 0;
+    transform: translate(-50%, -50%) scale(var(--lu-counter));
+    cursor: grab;
+  }
+  .lu-transform-grip:focus-visible {
+    outline: 3px solid var(--lu-accent-ink);
+    outline-offset: 2px;
+  }
+  .lu-transform[data-handles='false']:not(:focus-within) .lu-transform-grip {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .lu-type {
+    display: inline-flex;
+    align-items: center;
+    white-space: pre;
+    line-height: 1;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+  }
+  .lu-type > span {
+    display: inline-block;
+    transform-origin: center center;
+  }
+}

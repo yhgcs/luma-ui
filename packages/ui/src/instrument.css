@@ -1,0 +1,435 @@
+@layer luma {
+  :where(
+    .lu-surface,
+    .lu-fader,
+    .lu-coverflow,
+    .lu-picker,
+    .lu-seats,
+    .lu-route,
+    .lu-slide,
+    .lu-flap,
+    .lu-curve,
+    .lu-ruler,
+    .lu-stops,
+    .lu-transform,
+    .lu-type,
+    .lu-days,
+    .lu-bars,
+    .lu-swipe,
+    .lu-reorder,
+    .lu-commands
+  ) {
+    color: var(--lu-ink);
+    font: 400 14px/1.4 var(--lu-font);
+    letter-spacing: normal;
+    -webkit-font-smoothing: antialiased;
+    min-width: 0;
+    max-width: 100%;
+  }
+  :where(
+    .lu-power,
+    .lu-coverflow > button,
+    .lu-picker button,
+    .lu-seats button,
+    .lu-route button,
+    .lu-slide button,
+    .lu-curve button,
+    .lu-stops button,
+    .lu-days button,
+    .lu-bars button,
+    .lu-swipe > button,
+    .lu-reorder-handle,
+    .lu-commands button
+  ) {
+    font: inherit;
+    line-height: inherit;
+    cursor: pointer;
+    padding: 0;
+    background: none;
+    color: inherit;
+    border: 0;
+    user-select: none;
+    touch-action: manipulation;
+    margin: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+  :where(
+    .lu-power,
+    .lu-fader-rail,
+    .lu-coverflow > button,
+    .lu-picker button,
+    .lu-seats button,
+    .lu-route button,
+    .lu-slide button,
+    .lu-curve button,
+    .lu-ruler,
+    .lu-stops button,
+    .lu-days button,
+    .lu-bars button,
+    .lu-swipe button,
+    .lu-reorder-handle,
+    .lu-commands button
+  ):focus-visible,
+  :where(.lu-surface, .lu-curve, .lu-transform):has(.lu-axis:focus-visible) {
+    outline: 3px solid var(--lu-accent-ink);
+    outline-offset: 3px;
+  }
+  :where(
+    .lu-power,
+    .lu-coverflow > button,
+    .lu-picker button,
+    .lu-slide button,
+    .lu-curve button,
+    .lu-stops button,
+    .lu-days button,
+    .lu-bars button,
+    .lu-reorder-handle,
+    .lu-commands button
+  ):disabled,
+  :where(.lu-surface, .lu-fader-rail, .lu-ruler, .lu-curve, .lu-transform)[aria-disabled='true'] {
+    cursor: not-allowed;
+    opacity: 0.48;
+  }
+  .lu-axis,
+  .lu-screen-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .lu-power {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: var(--power-size);
+    max-width: 100%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    isolation: isolate;
+    background: linear-gradient(165deg, #15181c, #484d54 52%, #676b70);
+    box-shadow:
+      inset 0 1px 5px #08090c66,
+      0 2px 1px #ffffff36,
+      0 7px 21px -4px #11151a47;
+  }
+  .lu-power::before,
+  .lu-power::after {
+    content: '';
+    position: absolute;
+    inset: 5%;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .lu-power::before {
+    background: linear-gradient(150deg, #a1a9b1, #1f2126 64%);
+    box-shadow:
+      0 1px 1px #ffffff42,
+      inset 0 3px 4px #0008;
+  }
+  .lu-power::after {
+    background: var(--power-glow);
+    opacity: 0;
+    box-shadow: 0 0 14px color-mix(in srgb, var(--power-glow) 64%, transparent);
+    transition: opacity 0.36s;
+    z-index: 0;
+  }
+  .lu-power[aria-pressed='true']::after {
+    opacity: 1;
+    animation: lu-ignite 0.62s var(--lu-ease);
+  }
+  @keyframes lu-ignite {
+    0% {
+      transform: scale(0.66);
+    }
+    42% {
+      transform: scale(1.03);
+    }
+  }
+  .lu-power > span {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 85%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: linear-gradient(155deg, #535862, #292c32 60%, #393b41);
+    box-shadow:
+      inset 0 1.3px 1px #fff6,
+      inset 0 -1px 2px #111d,
+      0 3px 6px #03040688;
+    transition:
+      transform 0.32s var(--lu-ease),
+      box-shadow 0.2s;
+    color: #f4f5f8;
+  }
+  .lu-power:not(:disabled):active > span {
+    transform: scale(0.92);
+    box-shadow: inset 0 3px 8px #0006;
+  }
+  .lu-power svg {
+    width: 50%;
+    transition:
+      color 0.36s,
+      filter 0.32s;
+  }
+  .lu-power[aria-pressed='true'] svg {
+    color: var(--power-glow);
+    filter: drop-shadow(0 0 4px currentColor);
+  }
+  .lu-surface {
+    position: relative;
+    touch-action: none;
+    user-select: none;
+    cursor: crosshair;
+    isolation: isolate;
+  }
+  .lu-surface b,
+  .lu-surface i {
+    position: absolute;
+    top: var(--lu-y);
+    left: var(--lu-x);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    transition:
+      left 0.24s var(--lu-ease),
+      top 0.24s var(--lu-ease);
+  }
+  .lu-surface[data-dragging] :is(b, i),
+  .lu-surface[data-dragging]::before,
+  .lu-surface[data-dragging]::after {
+    transition: none;
+  }
+  .lu-surface b {
+    width: 22px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--lu-paint, var(--lu-zone));
+    border: 3px solid white;
+    box-shadow:
+      0 0 0 1px #0003,
+      0 2px 6px #0005;
+    z-index: 2;
+  }
+  .lu-surface[data-dragging] b {
+    scale: 1.18;
+    transform-origin: 0 0;
+  }
+  .lu-xy {
+    width: 100%;
+    border-radius: calc(var(--lu-radius) + 4px);
+    overflow: hidden;
+    background:
+      radial-gradient(circle, #fff5 1px, transparent 1.3px) center / var(--lu-grid) var(--lu-grid),
+      linear-gradient(150deg, #181d31, #101323);
+    box-shadow: inset 0 2px 8px #0003;
+  }
+  .lu-xy i {
+    width: 115%;
+    height: 170%;
+    background: radial-gradient(
+      ellipse closest-side,
+      color-mix(in srgb, var(--lu-zone) 54%, transparent),
+      transparent 82%
+    );
+    z-index: -1;
+  }
+  .lu-xy::before,
+  .lu-xy::after {
+    content: '';
+    position: absolute;
+    inset: 0 auto auto 0;
+    background: var(--lu-zone);
+    opacity: 0.74;
+    transition:
+      left 0.24s var(--lu-ease),
+      top 0.24s var(--lu-ease);
+  }
+  .lu-xy::before {
+    width: 100%;
+    height: 1px;
+    top: var(--lu-y);
+  }
+  .lu-xy::after {
+    width: 1px;
+    height: 100%;
+    left: var(--lu-x);
+  }
+  .lu-xy span:last-child {
+    position: absolute;
+    bottom: 8px;
+    right: 9px;
+    background: #080d1bc9;
+    border-radius: 6px;
+    padding: 3px 7px;
+    color: white;
+    font:
+      500 11px/1.4 ui-monospace,
+      monospace;
+    pointer-events: none;
+  }
+  .lu-wheel {
+    max-width: 100%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle closest-side, hsl(0 0% var(--lu-l)), transparent),
+      conic-gradient(
+        hsl(0 100% var(--lu-l)),
+        hsl(60 100% var(--lu-l)),
+        hsl(120 100% var(--lu-l)),
+        hsl(180 100% var(--lu-l)),
+        hsl(240 100% var(--lu-l)),
+        hsl(300 100% var(--lu-l)),
+        hsl(360 100% var(--lu-l))
+      );
+    box-shadow:
+      inset 0 0 0 1px #0001,
+      0 7px 23px -10px #14083147;
+  }
+  .lu-wheel::before {
+    content: '';
+    position: absolute;
+    inset: 2.4%;
+    border-radius: 50%;
+    background: repeating-conic-gradient(#fffd 0 1deg, transparent 1deg 10deg);
+    mask: radial-gradient(closest-side, transparent 92%, black 94%);
+  }
+  .lu-wheel i {
+    width: 20%;
+    aspect-ratio: 1;
+    background: var(--lu-paint);
+    border-radius: 50%;
+    filter: blur(7px);
+    opacity: 0.62;
+  }
+  .lu-fader {
+    display: inline-grid;
+    justify-items: center;
+    gap: 9px;
+    font:
+      600 12px/1.25 ui-monospace,
+      monospace;
+    color: var(--lu-ink);
+  }
+  .lu-fader-rail {
+    box-sizing: content-box;
+    position: relative;
+    width: 42px;
+    border-block: 12px solid transparent;
+    background: linear-gradient(110deg, #151619, #24252c 50%, #17181c);
+    box-shadow:
+      inset 0 1px 3px #0008,
+      0 2px 5px #080e2424;
+    border-radius: 11px;
+    cursor: ns-resize;
+    touch-action: none;
+  }
+  .lu-fader-rail > div {
+    display: flex;
+    flex-direction: column-reverse;
+    position: absolute;
+    inset: 0 10px;
+    gap: 2px;
+  }
+  .lu-fader-rail i {
+    flex: 1;
+    border-radius: 2px;
+    background: #44464c;
+    transition:
+      background-color 0.12s,
+      box-shadow 0.2s;
+  }
+  .lu-fader-rail i[data-lit='true'] {
+    background: var(--lu-signal);
+    box-shadow: 0 0 7px color-mix(in srgb, var(--lu-signal) 45%, transparent);
+  }
+  .lu-fader-rail b {
+    position: absolute;
+    left: -5%;
+    width: 110%;
+    height: 16px;
+    transform: translateY(50%);
+    border-radius: 4px;
+    box-shadow:
+      0 2px 6px #0007,
+      inset 0 1px white;
+    transition: bottom 0.23s var(--lu-ease);
+    background: linear-gradient(#e9ebed, #a2a5a9 48%, #44484f 49%, #525760 54%, #fff 56%, #b4b6bc);
+  }
+  .lu-fader-rail[data-dragging] b {
+    transition: none;
+  }
+  .lu-coverflow {
+    position: relative;
+    display: grid;
+    place-items: center;
+    overflow: clip;
+    width: 100%;
+    perspective: 680px;
+    touch-action: pan-y;
+    user-select: none;
+    padding-block: 12px 16px;
+    isolation: isolate;
+  }
+  .lu-coverflow > button {
+    position: relative;
+    width: min(58%, var(--lu-cover));
+    aspect-ratio: 1;
+    grid-area: 1/1;
+    touch-action: pan-y;
+    transform-style: preserve-3d;
+    border-radius: var(--lu-radius);
+    box-shadow: 0 10px 18px -11px #11162e85;
+    transition:
+      transform 0.58s cubic-bezier(0.21, 0.97, 0.23, 1.07),
+      opacity 0.28s,
+      visibility 0.48s;
+    cursor: grab;
+    min-width: 0;
+  }
+  .lu-coverflow > button > span {
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    overflow: hidden;
+    background: var(--lu-soft);
+  }
+  .lu-coverflow > button > span::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px #fff2;
+    background: linear-gradient(120deg, #fff2, transparent 44%, #080a161f);
+  }
+  .lu-coverflow > button > span > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .lu-coverflow[data-moving='true'] > button {
+    cursor: grabbing;
+    transition: none;
+  }
+  @media (forced-colors: active) {
+    .lu-power,
+    .lu-power span,
+    .lu-surface,
+    .lu-surface b,
+    .lu-fader-rail,
+    .lu-fader-rail b,
+    .lu-coverflow > button {
+      border: 1px solid ButtonText;
+    }
+    .lu-power[aria-pressed='true'],
+    .lu-coverflow > button[aria-pressed='true'] {
+      outline: 3px solid Highlight;
+    }
+  }
+}

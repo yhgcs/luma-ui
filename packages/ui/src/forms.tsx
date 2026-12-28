@@ -215,6 +215,7 @@ export const Slider = forwardRef<HTMLInputElement, SliderProps>(function Slider(
 
 export interface StepperProps {
   label: string
+  labels?: { decrease: string; increase: string }
   value?: number
   defaultValue?: number
   min?: number
@@ -226,6 +227,7 @@ export interface StepperProps {
 }
 export function Stepper({
   label,
+  labels,
   value,
   defaultValue = 0,
   min = 0,
@@ -248,7 +250,7 @@ export function Stepper({
     <div className={cx('lu-stepper', className)}>
       <button
         type="button"
-        aria-label={'减少' + label}
+        aria-label={labels?.decrease ?? '减少' + label}
         disabled={disabled || n <= min}
         onClick={() => commit(n - amount)}
       >
@@ -281,7 +283,7 @@ export function Stepper({
       />
       <button
         type="button"
-        aria-label={'增加' + label}
+        aria-label={labels?.increase ?? '增加' + label}
         disabled={disabled || n >= high}
         onClick={() => commit(n + amount)}
       >

@@ -1,3 +1,7 @@
+@import './instrument.css';
+@import './journey.css';
+@import './creative.css';
+@import './organize.css';
 @import './panels.css';
 @import './charts.css';
 @import './inputs.css';
@@ -407,9 +411,11 @@
   .lu-select {
     padding: 0;
     position: relative;
+    overflow: hidden;
   }
   .lu-select select {
     cursor: pointer;
+    text-overflow: ellipsis;
     padding: 0 12px;
     padding-inline-end: 36px;
   }
