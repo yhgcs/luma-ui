@@ -172,6 +172,27 @@ svg {
   justify-self: end;
   gap: 6px;
 }
+
+.language-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 5px;
+  height: 36px;
+  min-width: 56px;
+  padding: 0 7px;
+  border-radius: 10px;
+  font: 600 12px/1 var(--lu-font);
+  letter-spacing: 0.01em;
+  transition:
+    background-color 0.18s,
+    color 0.18s;
+}
+.language-button:hover {
+  background: color-mix(in srgb, var(--lu-ink) 7%, transparent);
+  color: var(--lu-ink);
+}
 .global-search {
   display: flex;
   align-items: center;
@@ -424,7 +445,7 @@ svg {
 .site-footer a:hover {
   color: var(--lu-ink);
 }
-@media (max-width: 1080px) {
+@media (max-width: 1260px) {
   .nav {
     gap: 26px;
   }
@@ -446,7 +467,19 @@ svg {
     display: none;
   }
 }
-@media (max-width: 760px) {
+@media (min-width: 851px) and (max-width: 1050px) {
+  .nav {
+    gap: 18px;
+    font-size: 13px;
+  }
+  .tools {
+    gap: 2px;
+  }
+  .head-inner {
+    column-gap: 14px;
+  }
+}
+@media (max-width: 850px) {
   :root {
     --header: 58px;
     --margin: 22px;
@@ -503,7 +536,23 @@ svg {
     font-size: 12px;
   }
 }
+@media (max-width: 450px) {
+  .language-button svg {
+    display: none;
+  }
+  .language-button {
+    min-width: 36px;
+    padding: 0 4px;
+  }
+}
 @media (max-width: 370px) {
+  .head-inner .tools > button {
+    width: 33px;
+    min-width: 33px;
+  }
+  .head-inner .brand {
+    font-size: 18px;
+  }
   :root {
     --margin: 16px;
   }

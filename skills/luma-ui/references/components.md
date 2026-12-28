@@ -1,5 +1,7 @@
 # Luma UI 0.2.0 组件与主题参考
 
+[English](components.en.md) · [中文在线参考](https://yhgcs.github.io/luma-ui/?lang=zh#/components)
+
 ```tsx
 import { Button, Switch } from 'luma-kit-react'
 import 'luma-kit-react/style.css'
@@ -63,5 +65,7 @@ import 'luma-kit-react/style.css'
   --lu-accent-ink: #67dfbf;
 }
 ```
+
+接入多语言应用时，使用项目中的翻译机制传入可见文案和辅助标签。日期与滚动数字可传 `locale`，关闭按钮用 `closeLabel`，双端控件用 `labels`，评分与单位分别用 `formatLabel` 和 `formatValue`。
 
 交互细节可在本项目官网 `#/components/switch` 等路径直接体验。其他组件的路径为组件名全小写。访问 `#/components?group=new` 体验本版新增的 20 个组件，`#/components?group=motion` 只看动效分类。

@@ -1,3 +1,4 @@
+import { useT } from './i18n'
 import { useState } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
 import {
@@ -11,6 +12,7 @@ import {
   Bell,
 } from 'lucide-react'
 import { Button, Card, Checkbox, Segmented, Slider, Switch } from 'luma-kit-react'
+import { Example, exampleCode } from './Example'
 import { cases, caseURL } from './showcase/cases'
 import {
   Code,
@@ -30,9 +32,10 @@ import starter from './Starter?raw'
 type Section = { id: string; name: string }
 
 function Contents({ sections }: { sections: Section[] }) {
+  const t = useT()
   return (
-    <nav className="contents" aria-label="页内目录">
-      <strong>本页内容</strong>
+    <nav className="contents" aria-label={t('页内目录')}>
+      <strong>{t('本页内容')}</strong>
       {sections.map((s) => (
         <button
           key={s.id}
@@ -46,16 +49,17 @@ function Contents({ sections }: { sections: Section[] }) {
             })
           }}
         >
-          {s.name}
+          {t(s.name)}
         </button>
       ))}
     </nav>
   )
 }
 function Part({ section, children }: { section: Section; children: ReactNode }) {
+  const t = useT()
   return (
     <section className="part" id={section.id} tabIndex={-1}>
-      <h2>{section.name}</h2>
+      <h2>{t(section.name)}</h2>
       {children}
     </section>
   )
@@ -69,6 +73,7 @@ const palette = [
   ['琥珀', '#a55500', '#ffbb6f'],
 ]
 function ThemeBuilder() {
+  const t = useT()
   const [color, choose] = useState(0)
   const [radius, setRadius] = useState(12)
   const [bookmarked, change] = useState(false)
@@ -93,16 +98,16 @@ function ThemeBuilder() {
           style={{ '--lu-accent': accent, '--lu-radius': radius + 'px' } as CSSProperties}
         >
           <Card variant="elevated">
-            <Switch defaultChecked label="接收更新" />
-            <Checkbox defaultChecked label="保存偏好" />
+            <Switch defaultChecked label={t('接收更新')} />
+            <Checkbox defaultChecked label={t('保存偏好')} />
             <Button aria-pressed={bookmarked} onClick={() => change(!bookmarked)}>
-              {bookmarked ? '已加入收藏' : '加入收藏'}
+              {bookmarked ? t('已加入收藏') : t('加入收藏')}
             </Button>
           </Card>
         </div>
         <div className="builder-panel">
           <div className="builder-row">
-            强调色
+            {t('强调色')}
             <button
               type="button"
               onClick={() => {
@@ -113,16 +118,16 @@ function ThemeBuilder() {
               }}
             >
               <RotateCcw size={14} />
-              重置
+              {t('重置')}
             </button>
           </div>
-          <div className="swatches" role="group" aria-label="强调色">
+          <div className="swatches" role="group" aria-label={t('强调色')}>
             {palette.map(([title, code], i) => (
               <button
                 type="button"
                 key={code}
-                aria-label={title}
-                title={title}
+                aria-label={t(title)}
+                title={t(title)}
                 aria-pressed={color === i}
                 onClick={() => choose(i)}
                 style={{ background: code }}
@@ -132,9 +137,10 @@ function ThemeBuilder() {
             ))}
           </div>
           <div className="builder-row">
-            圆角<output>{radius}px</output>
+            {t('圆角')}
+            <output>{radius}px</output>
           </div>
-          <Slider min={0} max={24} aria-label="圆角" value={radius} onValueChange={setRadius} />
+          <Slider min={0} max={24} aria-label={t('圆角')} value={radius} onValueChange={setRadius} />
         </div>
       </div>
       <Code code={css} title="theme.css" />
@@ -145,85 +151,141 @@ const chapters = [
   { id: 'install', name: '安装组件包' },
   { id: 'example', name: '第一个组件' },
   { id: 'theming', name: '定制主题' },
+  { id: 'language', name: '语言与日期' },
   { id: 'dev', name: '本地开发' },
 ]
+function LocaleExample() {
+  const t = useT()
+  const [override, setOverride] = useState<string>()
+  const locale = override ?? t.locale
+  const settings = { locale, sunday: false }
+  return (
+    <>
+      <p>{t('先选一个日期，再切换日历语言。日期保持不变，月份、星期与读屏标签会一起更新。')}</p>
+      <div className="locale-demo">
+        <Segmented
+          label={t('日历语言')}
+          size="sm"
+          value={locale}
+          onValueChange={setOverride}
+          options={[
+            { label: t('中文'), value: 'zh-CN' },
+            { label: 'English', value: 'en-US' },
+          ]}
+        />
+        <div lang={locale}>
+          <Example name="Calendar" settings={settings} />
+        </div>
+      </div>
+      <Code title="CalendarExample.tsx" code={exampleCode('Calendar', settings, t.en)} />
+      <p>
+        {t('用项目自己的翻译工具提供按钮和表单文案。设置日历与数字格式用')} <code>locale</code>
+        {t('，自定义关闭按钮用')} <code>closeLabel</code>
+        {t('，为滑块读数补充单位用')} <code>formatValue</code>
+        {t.en ? '.' : '。'}
+      </p>
+      <a className="text-link" href="#/components/calendar">
+        {t('查看日历属性')} <ChevronRight size={16} />
+      </a>
+    </>
+  )
+}
 const installers = { npm: 'npm install', pnpm: 'pnpm add', yarn: 'yarn add', bun: 'bun add' }
 export function Docs() {
+  const t = useT()
   const [pm, setPm] = useState('npm')
   return (
     <div className="shell guide-layout">
       <Contents sections={chapters} />
       <article className="guide">
         <div className="page-intro">
-          <h1>快速开始</h1>
-          <p>在已有的 React 项目里，用一个开关体验 Luma UI。</p>
+          <h1>{t('快速开始')}</h1>
+          <p>{t('在已有的 React 项目里，用一个开关体验 Luma UI。')}</p>
         </div>
         <Part section={chapters[0]}>
           <p>
-            在 React 项目根目录安装{' '}
+            {t('在 React 项目根目录安装')}{' '}
             <a href={NPM} className="text-link" target="_blank" rel="noopener noreferrer">
               {UI_INSTALL}
             </a>
-            。支持 React 与 React DOM 18.2+（18 系列）或 19.x，内置 TypeScript 类型。
+            {t('。支持 React 与 React DOM 18.2+（18 系列）或 19.x，内置 TypeScript 类型。')}
           </p>
           <Segmented
             size="sm"
             options={Object.keys(installers).map((key) => ({ label: key, value: key }))}
-            label="包管理器"
+            label={t('包管理器')}
             value={pm}
             onValueChange={setPm}
           />
           <Code mini title="Shell" code={installers[pm as keyof typeof installers] + ' ' + UI_INSTALL} />
           <p>
-            离线接入时，下载组件包到项目根目录，执行{' '}
-            <code>npm install ./luma-kit-react-{VERSION}.tgz</code> 并保留文件。
+            {t('离线接入时，下载组件包到项目根目录，执行')}{' '}
+            <code>npm install ./luma-kit-react-{VERSION}.tgz</code> {t('并保留文件。')}
           </p>
           <a className="text-link" {...download('ui')}>
             <Download size={16} />
-            下载组件包 v{VERSION}
+            {t('下载组件包 v')}
+            {VERSION}
           </a>
         </Part>
         <Part section={chapters[1]}>
-          <p>在应用入口引入一次样式。将下方示例放入页面，点击开关或聚焦后按空格即可切换状态。</p>
+          <p>{t('在应用入口引入一次样式。将下方示例放入页面，点击开关或聚焦后按空格即可切换状态。')}</p>
           <div className="starter-preview">
-            <Starter />
+            <Starter label={t('接收通知')} />
           </div>
-          <Code code={starter.trim()} title="Starter.tsx" />
+          <Code
+            code={starter.trim().replace("label = '接收通知'", "label = '" + t('接收通知') + "'")}
+            title="Starter.tsx"
+          />
           <p>
-            服务端渲染框架中，使用状态或浏览器事件的示例应放在客户端组件中。全局样式按框架约定在根布局加载。
+            {t(
+              '服务端渲染框架中，使用状态或浏览器事件的示例应放在客户端组件中。全局样式按框架约定在根布局加载。',
+            )}
           </p>
           <a className="text-link" href="#/components">
-            浏览全部组件
+            {t('浏览全部组件')}
             <ChevronRight size={16} />
           </a>
         </Part>
         <Part section={chapters[2]}>
           <p>
-            在页面或局部容器设置 <code>data-luma-theme="dark"</code>{' '}
-            可切换深色外观。试着改变强调色和圆角，再把生成的 CSS 放在组件库样式之后。
+            {t('在页面或局部容器设置')} <code>data-luma-theme="dark"</code>{' '}
+            {t('可切换深色外观。试着改变强调色和圆角，再把生成的 CSS 放在组件库样式之后。')}
           </p>
           <ThemeBuilder />
         </Part>
         <Part section={chapters[3]}>
+          <LocaleExample />
+        </Part>
+        <Part section={chapters[4]}>
           <p>
-            使用 Node.js 20.19+ 或 22.12+。克隆{' '}
+            {t('使用 Node.js 20.19+ 或 22.12+。克隆')}{' '}
             <a className="text-link" href={GITHUB} target="_blank" rel="noopener noreferrer">
-              GitHub 仓库
+              {t('GitHub 仓库')}
             </a>{' '}
-            或解压完整源码。在根目录运行以下命令，开发服务器会给出预览地址。
+            {t('或解压完整源码。在根目录运行以下命令，开发服务器会给出预览地址。')}
           </p>
           <a {...download('source')} className="text-link">
             <Download size={15} />
-            下载完整源码
+            {t('下载完整源码')}
           </a>
           <Code title="Shell" code={'npm ci\nnpm run dev'} />
           <p>
-            <code>npm run build</code> 构建组件和静态站点。运行 <code>npm test</code>{' '}
-            检查组件行为，完整测试步骤见源码中的 README。
+            <code>npm run build</code> {t('构建组件和静态站点。运行')} <code>npm test</code>{' '}
+            {t('检查组件行为。完整测试步骤见')}{' '}
+            <a
+              className="text-link"
+              href={GITHUB + '/blob/main/docs/DEVELOPMENT' + (t.en ? '.en' : '') + '.md'}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {t('开发指南')}
+            </a>
+            {t.en ? '.' : '。'}
           </p>
         </Part>
         <a className="guide-next" href="#/skill">
-          配合 AI Skill 使用
+          {t('配合 AI Skill 使用')}
           <ArrowRight size={18} />
         </a>
       </article>
@@ -258,6 +320,7 @@ const tasks = [
   },
 ]
 function Notifications() {
+  const t = useT()
   const [enabled, setEnabled] = useState(true)
   const [level, setLevel] = useState(65)
   return (
@@ -266,34 +329,37 @@ function Notifications() {
         <i>
           <Bell size={19} fill="currentColor" />
         </i>
-        通知设置
+        {t('通知设置')}
       </div>
-      <Switch label="允许提醒" tone="success" checked={enabled} onCheckedChange={setEnabled} />
+      <Switch label={t('允许提醒')} tone="success" checked={enabled} onCheckedChange={setEnabled} />
       <div className="builder-row">
-        提醒音量<output>{enabled ? level + '%' : '静音'}</output>
+        {t('提醒音量')}
+        <output>{enabled ? level + '%' : t('静音')}</output>
       </div>
-      <Slider aria-label="提醒音量" disabled={!enabled} value={level} onValueChange={setLevel} />
+      <Slider aria-label={t('提醒音量')} disabled={!enabled} value={level} onValueChange={setLevel} />
     </Card>
   )
 }
 export function SkillPage() {
+  const t = useT()
   const [task, setTask] = useState('motion')
   const [mode, setMode] = useState('install')
   const [template, pick] = useState('pulse')
   const current = cases.find((c) => c.id === template)!
-  const projectPrompt =
-    '用 $luma-ui 从 ' +
-    current.brand +
-    ' 案例创建一个' +
-    current.name +
-    '，保留可操作的流程，验证手机布局和键盘操作后启动预览。'
+  const projectPrompt = t.en
+    ? `Use $luma-ui to build a ${t(current.name).toLowerCase()} from the ${current.brand} example. Keep the full flow interactive. Check the mobile layout and keyboard controls, then start a preview.`
+    : '用 $luma-ui 从 ' +
+      current.brand +
+      ' 案例创建一个' +
+      current.name +
+      '，保留可操作的流程，验证手机布局和键盘操作后启动预览。'
   const command = `skill="$HOME/.agents/skills/luma-ui"
 [ -f "$skill/SKILL.md" ] || skill="\${CODEX_HOME:-$HOME/.codex}/skills/luma-ui"
 node "$skill/scripts/create-example.mjs" ${template} ./${template}-demo
 cd ./${template}-demo
 npm install
 npm run dev`
-  const prompt = tasks.find((t) => t.value === task)!.prompt
+  const prompt = t(tasks.find((item) => item.value === task)!.prompt)
   return (
     <div className="shell skill-page">
       <div className="skill-intro">
@@ -304,25 +370,25 @@ npm run dev`
           </span>
           <h1>Luma UI Skill</h1>
           <p>
-            让 Codex 用 40 个组件搭建交互界面，
+            {t('让 Codex 用 40 个组件搭建交互界面，')}
             <br />
-            或从四个完整的页面案例开始。
+            {t('或从四个完整的页面案例开始。')}
           </p>
           <div className="skill-actions">
-            <CopyButton label="复制安装命令" code={SKILL_INSTALL} primary />
+            <CopyButton label={t('复制安装命令')} code={SKILL_INSTALL} primary />
             <a className="text-link" {...download('skill')}>
-              <Download size={16} /> 下载 ZIP
+              <Download size={16} /> {t('下载 ZIP')}
             </a>
           </div>
-          <small>复制后在终端运行 · 需要 Node.js 22.20+</small>
+          <small>{t('复制后在终端运行 · 需要 Node.js 22.20+')}</small>
         </div>
         <div className="skill-example">
           <div className="skill-live">
             <Segmented
-              label="Skill 交互示例"
+              label={t('Skill 交互示例')}
               options={[
-                { label: '阅读目标', value: 'motion' },
-                { label: '提醒开关', value: 'notify' },
+                { label: t('阅读目标'), value: 'motion' },
+                { label: t('提醒开关'), value: 'notify' },
               ]}
               size="sm"
               value={task === 'motion' ? 'motion' : 'notify'}
@@ -330,7 +396,7 @@ npm run dev`
             />
             {task === 'motion' ? (
               <Card className="skill-reading" variant="glass">
-                <MotionPanel />
+                <MotionPanel en={t.en} />
               </Card>
             ) : (
               <Notifications />
@@ -340,12 +406,12 @@ npm run dev`
       </div>
       <section className="install-skill">
         <div className="installer-heading">
-          <h2>安装到 Codex</h2>
+          <h2>{t('安装到 Codex')}</h2>
           <Segmented
-            label="安装方式"
+            label={t('安装方式')}
             options={[
-              { label: '首次安装', value: 'install' },
-              { label: '更新版本', value: 'update' },
+              { label: t('首次安装'), value: 'install' },
+              { label: t('更新版本'), value: 'update' },
             ]}
             value={mode}
             onValueChange={setMode}
@@ -354,31 +420,37 @@ npm run dev`
         </div>
         <p aria-live="polite">
           {mode === 'install'
-            ? '运行一条命令，装好 Skill、组件包和四个页面模板。如果已安装过，请选择「更新版本」。'
-            : '适用于通过 skills 命令安装的版本。若修改过本地文件，请先备份，再按终端提示更新 Luma UI。'}
+            ? t('运行一条命令，装好 Skill、组件包和四个页面模板。如果已安装过，请选择「更新版本」。')
+            : t(
+                '适用于通过 skills 命令安装的版本。若修改过本地文件，请先备份，再按终端提示更新 Luma UI。',
+              )}
         </p>
         <Code mini title="Shell" code={mode === 'update' ? SKILL_UPDATE : SKILL_INSTALL} />
         <p>
-          安装完成后，在 Codex 新会话输入 <code>$luma-ui</code> 和你的需求。
+          {t('安装完成后，在 Codex 新会话输入')} <code>$luma-ui</code> {t('和你的需求。')}
         </p>
         <details>
-          <summary>安装路径和离线安装</summary>
+          <summary>{t('安装路径和离线安装')}</summary>
           <p>
-            标准安装会把文件写入 <code>~/.agents/skills/luma-ui</code>
-            。安装器从官网读取索引并验证压缩包摘要。请只选择一种安装方式，避免重复加载。
+            {t('标准安装会把文件写入')} <code>~/.agents/skills/luma-ui</code>
+            {t('。安装器从官网读取索引并验证压缩包摘要。请只选择一种安装方式，避免重复加载。')}
           </p>
           <p>
-            离线安装可将{' '}
+            {t('离线安装可将')}{' '}
             <a className="text-link" {...download('skill')}>
               Skill ZIP
             </a>{' '}
-            中的 <code>luma-ui</code> 文件夹解压到 <code>~/.codex/skills/</code> 或自定义的{' '}
-            <code>$CODEX_HOME/skills/</code>。请先备份同名目录。
+            {t('中的')} <code>luma-ui</code> {t('文件夹解压到')} <code>~/.codex/skills/</code>{' '}
+            {t('或自定义的')} <code>$CODEX_HOME/skills/</code>
+            {t('。请先备份同名目录。')}
           </p>
           <p>
-            已克隆仓库的用户可执行 <code>npm ci</code> 和 <code>npm run skill:install</code>
-            。使用这种方式升级时，<code>npm run skill:update</code> 会先把旧版移入 Codex 目录下的{' '}
-            <code>skill-backups/</code>。
+            {t('已克隆仓库的用户可执行')} <code>npm ci</code> {t('和')} <code>npm run skill:install</code>
+            {t('。使用这种方式升级时，')}
+            {t.en && ' '}
+            <code>npm run skill:update</code> {t('会先把旧版移入 Codex 目录下的')}{' '}
+            <code>skill-backups/</code>
+            {t.en ? '.' : '。'}
           </p>
           <a
             href={GITHUB + '/tree/main/scripts'}
@@ -386,39 +458,47 @@ npm run dev`
             target="_blank"
             rel="noopener noreferrer"
           >
-            <CodeXml size={17} /> 查看安装器源码
+            <CodeXml size={17} /> {t('查看安装器源码')}
           </a>
         </details>
       </section>
       <section className="prompt-section">
-        <h2>从一句话开始。</h2>
-        <p>选择一个任务，把提示词复制到已安装 Skill 的 Codex 对话里。</p>
-        <Segmented label="示例任务" value={task} options={tasks} onValueChange={setTask} />
+        <h2>{t('从一句话开始。')}</h2>
+        <p>{t('选择一个任务，把提示词复制到已安装 Skill 的 Codex 对话里。')}</p>
+        <Segmented
+          label={t('示例任务')}
+          value={task}
+          options={tasks.map((item) => ({ value: item.value, label: t(item.label) }))}
+          onValueChange={setTask}
+        />
         <div className="prompt-example">
           <p key={task}>{prompt}</p>
-          <CopyButton code={prompt} label="复制提示词" />
+          <CopyButton code={prompt} label={t('复制提示词')} />
         </div>
       </section>
       <section className="prompt-section skill-projects">
-        <h2>从可运行的页面开始。</h2>
-        <p>安装 Skill 后，选择案例并在新目录中生成独立的 React 项目。以下命令适用于 macOS 与 Linux。</p>
+        <h2>{t('从可运行的页面开始。')}</h2>
+        <p>
+          {t('安装 Skill 后，选择案例并在新目录中生成独立的 React 项目。以下命令适用于 macOS 与 Linux。')}
+        </p>
         <Segmented
-          label="选择页面模板"
+          label={t('选择页面模板')}
           value={template}
           options={cases.map((c) => ({ label: c.brand, value: c.id }))}
           onValueChange={pick}
         />
         <div className="skill-project-info">
-          <span>{current.description}</span>
+          <span>{t(current.description)}</span>
           <a className="text-link" href={caseURL(current)}>
-            体验{current.name}
+            {t('体验')}
+            {t.en ? current.brand : current.name}
             <ChevronRight size={16} />
           </a>
         </div>
         <Code title="Shell" code={command} />
         <div className="prompt-example">
           <p key={template}>{projectPrompt}</p>
-          <CopyButton label="复制提示词" code={projectPrompt} />
+          <CopyButton label={t('复制提示词')} code={projectPrompt} />
         </div>
       </section>
     </div>

@@ -1,3 +1,4 @@
+import { useT } from './i18n'
 import { useLayoutEffect, useRef, useState } from 'react'
 import {
   ArrowRight,
@@ -17,6 +18,7 @@ import { Example } from './Example'
 import { Playground } from './Playground'
 
 function GalleryExample({ item }: { item: Entry }) {
+  const t = useT()
   if (item.name === 'Avatar')
     return (
       <div className="avatar-set">
@@ -31,10 +33,10 @@ function GalleryExample({ item }: { item: Entry }) {
       <div className="badge-set">
         <Example name="Badge" />
         <Badge tone="accent" dot>
-          进行中
+          {t('进行中')}
         </Badge>
         <Badge tone="warning" dot>
-          待审核
+          {t('待审核')}
         </Badge>
       </div>
     )
@@ -48,6 +50,7 @@ export function Library({
   query: string
   onGroupChange: (path: string) => void
 }) {
+  const t = useT()
   const filter = new URLSearchParams(query).get('group')
   const sections = ['全部', '新增', ...groups] as const
   const category = sections.find((section) => filters[section] === filter) ?? '全部'
@@ -70,11 +73,11 @@ export function Library({
   return (
     <div className="shell library">
       <div className="page-intro">
-        <h1>组件</h1>
-        <p>直接操作预览，点开组件查看参数和代码。</p>
+        <h1>{t('组件')}</h1>
+        <p>{t('直接操作预览，点开组件查看参数和代码。')}</p>
       </div>
       <div className="filters">
-        <div className="categories" role="group" aria-label="组件分类">
+        <div className="categories" role="group" aria-label={t('组件分类')}>
           {sections.map((group) => (
             <button
               type="button"
@@ -83,21 +86,21 @@ export function Library({
               className={group === '新增' ? 'new-filter' : undefined}
               onClick={() => select(group)}
             >
-              {group}
+              {t(group)}
             </button>
           ))}
         </div>
         <Input
-          aria-label="筛选组件"
+          aria-label={t('筛选组件')}
           type="search"
           className="library-search"
-          placeholder="输入名称筛选"
+          placeholder={t('输入名称筛选')}
           leading={<Search size={17} />}
           value={text}
           onChange={(e) => search(e.target.value)}
           trailing={
             text && (
-              <button type="button" onClick={() => search('')} aria-label="清空">
+              <button type="button" onClick={() => search('')} aria-label={t('清空')}>
                 <X size={16} />
               </button>
             )
@@ -105,7 +108,7 @@ export function Library({
         />
       </div>
       <p className="count" aria-live="polite">
-        {filtered.length} 个组件
+        {filtered.length} {t.en && filtered.length === 1 ? 'component' : t('个组件')}
       </p>
       <div className="component-grid">
         {filtered.map((item) => (
@@ -115,7 +118,7 @@ export function Library({
             </div>
             <a href={item.url} onClick={(e) => remember(e.currentTarget)}>
               <h2>
-                {item.name} <span>{item.cn}</span>
+                {item.name} {!t.en && <span>{item.cn}</span>}
               </h2>
               <ArrowUpRight size={18} />
             </a>
@@ -125,8 +128,8 @@ export function Library({
       {!filtered.length && (
         <div className="no-result">
           <Search size={32} />
-          <h2>没找到匹配的组件</h2>
-          <p>可以试试英文组件名，或清除当前筛选。</p>
+          <h2>{t('没找到匹配的组件')}</h2>
+          <p>{t('可以试试英文组件名，或清除当前筛选。')}</p>
           <Button
             pill
             variant="solid"
@@ -135,7 +138,7 @@ export function Library({
               select('全部')
             }}
           >
-            显示全部组件
+            {t('显示全部组件')}
           </Button>
         </div>
       )}
@@ -144,6 +147,7 @@ export function Library({
 }
 
 export function Detail({ item, query }: { item: Entry; query: string }) {
+  const t = useT()
   const { name, cn, url, group, description } = item
   const { rows, tip } = api[name]
   const related = cases.filter((c) => c.components.some((part) => part === name))
@@ -164,18 +168,18 @@ export function Detail({ item, query }: { item: Entry; query: string }) {
       <aside className="component-nav" ref={side}>
         <a className="back" href="#/components">
           <ArrowLeft size={16} />
-          全部组件
+          {t('全部组件')}
         </a>
-        <nav aria-label="组件索引">
+        <nav aria-label={t('组件索引')}>
           {groups.map((category) => (
             <div key={category}>
-              <h2>{category}</h2>
+              <h2>{t(category)}</h2>
               {catalog
                 .filter((c) => c.group === category)
                 .map((c) => (
                   <a href={c.url} key={c.id} aria-current={url === c.url ? 'page' : undefined}>
                     {c.name}
-                    <span>{c.cn}</span>
+                    {!t.en && <span>{c.cn}</span>}
                   </a>
                 ))}
             </div>
@@ -184,48 +188,48 @@ export function Detail({ item, query }: { item: Entry; query: string }) {
       </aside>
       <div className="detail">
         <div className="crumb">
-          <a href="#/components">组件</a>
+          <a href="#/components">{t('组件')}</a>
           <ChevronRight size={14} />
-          {group}
+          {t(group)}
           <Select
             className="jump"
             size="sm"
-            aria-label="切换组件"
+            aria-label={t('切换组件')}
             value={url}
             onChange={(e) => (location.hash = e.target.value)}
-            options={catalog.map((c) => ({ value: c.url, label: c.name + ' ' + c.cn }))}
+            options={catalog.map((c) => ({ value: c.url, label: t.en ? c.name : c.name + ' ' + c.cn }))}
           />
         </div>
         <h1>
-          {name} <span>{cn}</span>
+          {name} {!t.en && <span>{cn}</span>}
         </h1>
-        <p className="detail-description">{description}</p>
+        <p className="detail-description">{t(description)}</p>
         <Playground name={name} query={query} key={name + '?' + query} />
         <div className="tip">
           <SlidersHorizontal size={17} />
-          <p>{tip}</p>
+          <p>{t(tip)}</p>
         </div>
         {related.length > 0 && (
-          <nav className="app-refs" aria-label="页面中的用法">
-            <span>在页面中体验</span>
+          <nav className="app-refs" aria-label={t('页面中的用法')}>
+            <span>{t('在页面中体验')}</span>
             {related.map((c) => (
               <a href={caseURL(c)} key={c.id}>
                 <c.icon size={16} />
-                {c.name}
+                {t(c.name)}
                 <ArrowUpRight size={14} />
               </a>
             ))}
           </nav>
         )}
         <section className="api">
-          <h2>属性说明</h2>
+          <h2>{t('属性说明')}</h2>
           <div className="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th>属性</th>
-                  <th>类型</th>
-                  <th>说明</th>
+                  <th>{t('属性')}</th>
+                  <th>{t('类型')}</th>
+                  <th>{t('说明')}</th>
                 </tr>
               </thead>
               <tbody>
@@ -237,7 +241,7 @@ export function Detail({ item, query }: { item: Entry; query: string }) {
                     <td>
                       <code>{type}</code>
                     </td>
-                    <td>{desc}</td>
+                    <td>{t(desc)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -252,7 +256,7 @@ export function Detail({ item, query }: { item: Entry; query: string }) {
             </a>
           )}
           <a href={next?.url ?? '#/docs'}>
-            {next?.name ?? '快速开始'}
+            {next?.name ?? t('快速开始')}
             <ArrowRight size={17} />
           </a>
         </div>

@@ -7,21 +7,22 @@ import 'luma-kit-react/style.css'
 export type Preferences = { enabled: boolean; volume: number }
 
 interface Props {
+  en?: boolean
   initial: Preferences
   onSave: (next: Preferences) => Promise<void>
 }
 
-export function NotificationSettings({ initial, onSave }: Props) {
+export function NotificationSettings({ initial, onSave, en = false }: Props) {
   const [draft, setDraft] = useState(initial)
   const [confirming, confirm] = useState(false)
   const [pending, setPending] = useState(false)
   const [saved, setSaved] = useState(false)
-  const [error, setError] = useState('')
+  const [failed, setFailed] = useState(false)
   const saving = useRef(false)
 
   function changeDialog(open: boolean) {
     if (saving.current) return
-    setError('')
+    setFailed(false)
     confirm(open)
   }
 
@@ -29,13 +30,13 @@ export function NotificationSettings({ initial, onSave }: Props) {
     if (saving.current) return
     saving.current = true
     setPending(true)
-    setError('')
+    setFailed(false)
     try {
       await onSave(draft)
       confirm(false)
       setSaved(true)
     } catch {
-      setError('保存失败，请重试。')
+      setFailed(true)
     } finally {
       saving.current = false
       setPending(false)
@@ -43,40 +44,47 @@ export function NotificationSettings({ initial, onSave }: Props) {
   }
 
   return (
-    <Card aria-label="通知设置" role="group" style={{ display: 'grid', gap: 16, maxWidth: 400 }}>
+    <Card
+      aria-label={en ? 'Notifications' : '通知设置'}
+      role="group"
+      style={{ display: 'grid', gap: 16, maxWidth: 400 }}
+    >
       <Switch
-        label="允许提醒"
+        label={en ? 'Allow alerts' : '允许提醒'}
         checked={draft.enabled}
         onCheckedChange={(enabled) => setDraft({ ...draft, enabled })}
       />
-      <span>提醒音量 {draft.enabled ? draft.volume + '%' : '静音'}</span>
+      <span>
+        {en ? 'Volume' : '提醒音量'} {draft.enabled ? draft.volume + '%' : en ? 'Muted' : '静音'}
+      </span>
       <Slider
-        aria-label="提醒音量"
+        aria-label={en ? 'Volume' : '提醒音量'}
         value={draft.volume}
         disabled={!draft.enabled}
         onValueChange={(volume) => setDraft({ ...draft, volume })}
       />
-      <Button onClick={() => changeDialog(true)}>保存设置</Button>
+      <Button onClick={() => changeDialog(true)}>{en ? 'Save settings' : '保存设置'}</Button>
       <Dialog
         open={confirming}
         onOpenChange={changeDialog}
-        title="确认保存设置？"
+        title={en ? 'Save these settings?' : '确认保存设置？'}
+        closeLabel={en ? 'Close' : '关闭'}
         footer={
           <>
             <Button variant="secondary" disabled={pending} onClick={() => changeDialog(false)}>
-              取消
+              {en ? 'Cancel' : '取消'}
             </Button>
             <Button loading={pending} onClick={save}>
-              确认保存
+              {en ? 'Save' : '确认保存'}
             </Button>
           </>
         }
       >
-        {error && <p role="alert">{error}</p>}
-        {pending && <p role="status">正在保存</p>}
+        {failed && <p role="alert">{en ? 'Could not save. Try again.' : '保存失败，请重试。'}</p>}
+        {pending && <p role="status">{en ? 'Saving' : '正在保存'}</p>}
       </Dialog>
-      <Toast open={saved} onOpenChange={setSaved} tone="success">
-        设置已保存
+      <Toast closeLabel={en ? 'Dismiss' : '关闭提示'} open={saved} onOpenChange={setSaved} tone="success">
+        {en ? 'Settings saved' : '设置已保存'}
       </Toast>
     </Card>
   )

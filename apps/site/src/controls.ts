@@ -1,3 +1,4 @@
+import { english } from './locales/messages'
 import type { ComponentName } from './catalog'
 
 function choice<T extends string>(label: string, values: Record<T, string>, initial: NoInfer<T>) {
@@ -206,6 +207,12 @@ export type Settings<N extends ComponentName> = {
   [K in keyof (typeof controls)[N]]: (typeof controls)[N][K] extends { initial: infer V } ? V : never
 }
 
-export function defaults(name: ComponentName): Values {
-  return Object.fromEntries(Object.entries(controls[name]).map(([k, v]) => [k, v.initial]))
+export function defaults(name: ComponentName, en = false): Values {
+  return Object.fromEntries(
+    Object.entries(controls[name]).map(([key, setting]) => {
+      const value = setting.initial
+      if (!en || typeof value !== 'string') return [key, value]
+      return [key, key === 'locale' ? 'en-US' : english(value)]
+    }),
+  )
 }

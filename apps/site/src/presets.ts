@@ -1,9 +1,9 @@
 import type { ComponentName } from './catalog'
 import { controls, defaults, type Setting, type Values } from './controls'
 
-export function preset(name: ComponentName, query: string) {
+export function overrides(name: ComponentName, query: string) {
   const search = new URLSearchParams(query)
-  const settings = defaults(name)
+  const settings: Values = {}
   for (const [key, item] of Object.entries<Setting>(controls[name])) {
     const raw = search.get(key)
     if (!raw) continue
@@ -21,15 +21,26 @@ export function preset(name: ComponentName, query: string) {
   return { settings, dark: appearance === 'dark' ? true : appearance === 'light' ? false : undefined }
 }
 
-export function previewLink(href: string, name: ComponentName, settings: Values, dark: boolean) {
+export function preset(name: ComponentName, query: string, en = false) {
+  const { settings, dark } = overrides(name, query)
+  return { settings: { ...defaults(name, en), ...settings }, dark }
+}
+
+export function previewLink(
+  href: string,
+  name: ComponentName,
+  settings: Values,
+  dark: boolean,
+  en?: boolean,
+) {
   const params = new URLSearchParams()
-  const initial = defaults(name)
+  const initial = defaults(name, en)
   for (const key of Object.keys(initial)) {
     if (initial[key] !== settings[key]) params.set(key, String(settings[key]))
   }
   params.set('theme', dark ? 'dark' : 'light')
   const destination = new URL(href)
-  destination.search = ''
+  destination.search = en === undefined ? '' : '?lang=' + (en ? 'en' : 'zh')
   destination.hash = '/components/' + name.toLowerCase() + '?' + params.toString()
   return destination.href
 }

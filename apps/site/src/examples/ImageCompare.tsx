@@ -1,7 +1,9 @@
+import { useT } from '../i18n'
 import { ImageCompare } from 'luma-kit-react'
 import type { Settings } from '../controls'
 
 export default function ImageCompareExample(settings: Settings<'ImageCompare'>) {
+  const t = useT()
   function landscape(night: boolean) {
     return (
       <svg
@@ -33,8 +35,8 @@ export default function ImageCompareExample(settings: Settings<'ImageCompare'>) 
   return (
     <div style={{ width: 316, maxWidth: '100%' }}>
       <ImageCompare
-        label="昼夜对比"
-        labels={['黄昏', '深夜']}
+        label={t('昼夜对比')}
+        labels={[t('黄昏'), t('深夜')]}
         before={landscape(false)}
         after={landscape(true)}
         defaultValue={settings.start}

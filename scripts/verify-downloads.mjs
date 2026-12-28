@@ -98,13 +98,23 @@ try {
     )
   }
   const source = archive('luma-ui-' + version)
-  equal(source, 'docs/preview.webp', readFileSync(join(downloads, '../preview.webp')))
+  for (const suffix of ['', '.en']) {
+    const file = 'preview' + suffix + '.webp'
+    equal(source, 'docs/' + file, readFileSync(join(downloads, '..', file)))
+    assert.ok(source.has('docs/examples' + suffix + '.webp'))
+  }
   for (const [file, data] of source) {
     assert.equal(resolve(root, file), join(root, file))
     assert.ok(data.equals(readFileSync(join(root, file))), file)
   }
   for (const file of [
     'package-lock.json',
+    'docs/demos/luma.svg',
+    'apps/site/src/locales/en.json',
+    'apps/site/src/i18n.tsx',
+    'scripts/record-demos.mjs',
+    'packages/ui/USAGE.en.md',
+    'skills/luma-ui/references/guide.en.md',
     'packages/ui/build-css.mjs',
     'scripts/verify-downloads.mjs',
     'scripts/skill-cli.mjs',
@@ -115,6 +125,37 @@ try {
     'tests/gallery.test.tsx',
   ])
     assert.ok(source.has(file), file)
+  for (const lang of ['zh', 'en']) {
+    const suffix = lang === 'en' ? '.en.md' : '.md'
+    for (const name of [
+      'README',
+      'CHANGELOG',
+      'CONTRIBUTING',
+      'docs/DEVELOPMENT',
+      'docs/ASSETS',
+      'skills/luma-ui/references/pages',
+      'skills/luma-ui/references/components',
+      'skills/luma-ui/references/motion',
+    ])
+      assert.ok(source.has(name + suffix), name + suffix)
+    const readme = source.get('README' + suffix).toString()
+    for (const id of ['components', ...Object.keys(projects)]) {
+      const prefix = 'docs/demos/' + id + '-' + lang
+      for (const extension of ['.gif', '.webp']) {
+        const file = prefix + extension
+        assert.ok(readme.includes(file) && source.has(file), file)
+      }
+      const data = source.get(prefix + '.gif')
+      assert.equal(data.subarray(0, 6).toString(), 'GIF89a')
+      assert.ok(data.includes('NETSCAPE2.0'), prefix + ' must loop')
+      assert.ok(
+        data.includes(Buffer.from([0x21, 0xf9, 0x04]), data.length / 3),
+        prefix + ' must contain multiple frames',
+      )
+      const route = id === 'components' ? id : 'examples/' + id
+      assert.ok(readme.includes('?lang=' + lang + '#/' + route), route)
+    }
+  }
   const skillFiles = archive('luma-ui', 'luma-ui-skill')
   const discoveryDir = join(downloads, '../.well-known/agent-skills')
   const index = JSON.parse(readFileSync(join(discoveryDir, 'index.json'), 'utf8'))

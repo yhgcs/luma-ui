@@ -1,8 +1,10 @@
+import { useT } from '../i18n'
 import { useState } from 'react'
 import { Button, TextReveal } from 'luma-kit-react'
 import type { Settings } from '../controls'
 
 export default function TextRevealExample(settings: Settings<'TextReveal'>) {
+  const t = useT()
   const [play, setPlay] = useState(0)
   return (
     <div
@@ -12,7 +14,7 @@ export default function TextRevealExample(settings: Settings<'TextReveal'>) {
         <TextReveal key={play} {...settings} />
       </b>
       <Button variant="secondary" pill size="sm" onClick={() => setPlay(play + 1)}>
-        重新播放
+        {t('重新播放')}
       </Button>
     </div>
   )

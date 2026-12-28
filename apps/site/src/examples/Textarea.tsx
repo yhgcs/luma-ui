@@ -1,13 +1,15 @@
+import { useT } from '../i18n'
 import { useState } from 'react'
 import { Textarea } from 'luma-kit-react'
 import type { Settings } from '../controls'
 
 export default function TextareaExample(settings: Settings<'Textarea'>) {
+  const t = useT()
   const [note, setNote] = useState('')
   return (
     <Textarea
-      label="随手记"
-      placeholder="写下今天的灵感…"
+      label={t('随手记')}
+      placeholder={t('写下今天的灵感…')}
       value={note}
       onChange={(event) => setNote(event.target.value)}
       rows={settings.rows}

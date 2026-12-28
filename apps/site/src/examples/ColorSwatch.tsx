@@ -1,20 +1,22 @@
+import { useT } from '../i18n'
 import { useState } from 'react'
 import { ColorSwatch } from 'luma-kit-react'
 import type { Settings } from '../controls'
 
 export default function ColorSwatchExample(settings: Settings<'ColorSwatch'>) {
+  const t = useT()
   const colors = [
-    { label: '珊瑚', value: 'coral', color: '#e98d7c' },
-    { label: '杏仁', value: 'almond', color: '#ebd9c1' },
-    { label: '松石', value: 'jade', color: '#639188' },
-    { label: '星云', value: 'cloud', color: '#8083b9' },
-    { label: '曜石', value: 'stone', color: '#333439' },
+    { label: t('珊瑚'), value: 'coral', color: '#e98d7c' },
+    { label: t('杏仁'), value: 'almond', color: '#ebd9c1' },
+    { label: t('松石'), value: 'jade', color: '#639188' },
+    { label: t('星云'), value: 'cloud', color: '#8083b9' },
+    { label: t('曜石'), value: 'stone', color: '#333439' },
   ]
   const [color, choose] = useState<string>(settings.defaultValue)
   return (
     <div style={{ display: 'grid', justifyItems: 'center', gap: 16, maxWidth: '100%' }}>
       <ColorSwatch
-        label="产品颜色"
+        label={t('产品颜色')}
         value={color}
         onValueChange={choose}
         options={colors}

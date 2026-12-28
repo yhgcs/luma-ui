@@ -1,5 +1,11 @@
 # 官网媒体来源
 
+[English](ASSETS.en.md) · [项目首页](../README.md)
+
+## README 动图
+
+[demos](demos) 目录中的动图录自运行中的 Luma UI React 示例。[录制脚本](../scripts/record-demos.mjs) 将组件目录中的六个预览排入同一画面，模拟指针操作，并分别录制四个应用的中英文版本。Playwright 采集画面，FFmpeg 输出无声循环 GIF 和静态 WebP 封面。专注计时按输出帧的时间轴校准。README 图标沿用官网标志。
+
 ## 图像
 
 这些视觉由内置 image_gen 工具为 Luma UI 生成，未使用外部图片或临摹已有官网素材。网站引用经过 WebP 编码的本地文件。导航图形以 SVG 手绘，见 [mark.svg](../apps/site/public/mark.svg)。

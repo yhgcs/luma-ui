@@ -85,7 +85,9 @@ function notices() {
 try {
   mkdirSync(out, { recursive: true })
   save('NOTICES.txt', notices())
-  writeFileSync(join(out, '../preview.webp'), bytes('docs/preview.webp'))
+  for (const image of ['preview.webp', 'preview.en.webp']) {
+    writeFileSync(join(out, '..', image), bytes('docs/' + image))
+  }
   const npmCli = process.env.npm_execpath
   const command = npmCli ? process.execPath : 'npm'
   const pack = [
@@ -195,6 +197,7 @@ try {
     'packages/ui/build-css.mjs',
     'packages/ui/package.json',
     'packages/ui/README.md',
+    'packages/ui/USAGE.en.md',
     'packages/ui/tsconfig.json',
     'apps/site/index.html',
     'apps/site/vite.config.ts',
@@ -205,18 +208,24 @@ try {
   ]
   for (const item of [
     'README.md',
+    'README.en.md',
+    'CONTRIBUTING.en.md',
+    'CHANGELOG.en.md',
     'CONTRIBUTING.md',
     'CHANGELOG.md',
     'playwright.config.ts',
     'vitest.config.ts',
     'docs/preview.webp',
     'docs/examples.webp',
+    'docs/examples.en.webp',
+    'docs/preview.en.webp',
   ]) {
     if (existsSync(join(root, item))) files.push(item)
   }
   for (const where of ['apps/site/src', 'packages/ui/src', 'scripts', 'tests', 'docs']) {
     if (existsSync(join(root, where))) tree(where, files, /\.(ts|tsx|css|mjs|md|json)$/)
   }
+  tree('docs/demos', files, /\.(gif|webp|svg)$/)
   tree('apps/site/public/scenes', files, /\.webp$/)
   tree('apps/site/public/audio', files, /\.mp3$/)
   save(

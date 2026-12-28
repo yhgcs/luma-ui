@@ -1,3 +1,4 @@
+import { useT } from './i18n'
 import {
   useEffect,
   useRef,
@@ -38,11 +39,13 @@ export const SKILL_INSTALL = skillsCLI + ' add ' + homepage + ' -g -a codex -y'
 export const SKILL_UPDATE = skillsCLI + ' update luma-ui -g'
 export const Theme = createContext({ dark: false, toggle: () => {} })
 export const Notice = createContext<(text: string) => void>(() => {})
+export { useEnglish } from './i18n'
 export const useNotice = () => useContext(Notice)
 
 export function Brand() {
+  const t = useT()
   return (
-    <a className="brand" href="#/" aria-label="Luma UI 首页">
+    <a className="brand" href="#/" aria-label={t('Luma UI 首页')}>
       <span className="logomark" aria-hidden="true" />
       Luma UI
     </a>
@@ -51,7 +54,7 @@ export function Brand() {
 
 export function CopyButton({
   code,
-  label = '复制代码',
+  label,
   compact = false,
   link = false,
   primary = false,
@@ -62,6 +65,7 @@ export function CopyButton({
   link?: boolean
   primary?: boolean
 }) {
+  const t = useT()
   const [copied, setCopied] = useState(false)
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
   const notify = useNotice()
@@ -91,10 +95,10 @@ export function CopyButton({
       clearTimeout(timer.current)
       timer.current = setTimeout(() => setCopied(false), 1800)
     } catch {
-      notify('复制失败，请选中文本后手动复制')
+      notify(t('复制失败，请选中文本后手动复制'))
     }
   }
-  const text = copied ? '已复制' : label
+  const text = copied ? t('已复制') : (label ?? t('复制代码'))
   return (
     <Button
       variant={primary ? 'solid' : 'ghost'}
@@ -119,6 +123,7 @@ export function Code({
   title?: string
   mini?: boolean
 }) {
+  const t = useT()
   return (
     <div className={'codebox' + (mini ? ' code-mini' : '')}>
       {!mini && (
@@ -127,14 +132,14 @@ export function Code({
           <CopyButton code={code} />
         </div>
       )}
-      <pre tabIndex={0} aria-label={title + ' 代码'}>
+      <pre tabIndex={0} aria-label={title + t(' 代码')}>
         <code>
           <Suspense fallback={code}>
             <Highlighted code={code} title={title} />
           </Suspense>
         </code>
       </pre>
-      {mini && <CopyButton compact code={code} label="复制命令" />}
+      {mini && <CopyButton compact code={code} label={t('复制命令')} />}
     </div>
   )
 }

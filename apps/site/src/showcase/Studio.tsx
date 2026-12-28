@@ -1,3 +1,4 @@
+import { useCopy } from './copy'
 import { useState, useRef, useEffect, useLayoutEffect, type CSSProperties } from 'react'
 import {
   ActionMenu,
@@ -53,26 +54,29 @@ const scenery = [
 ].map(({ id, title }) => ({ id, title, src: sceneImage(id) }))
 type Scene = (typeof scenery)[number]
 const colors = ['#ff8474', '#88f6b5', '#75aaff']
-const modes = [
-  {
-    value: 'compare',
-    label: (
-      <>
-        <Columns2 size={15} aria-hidden="true" />
-        对比
-      </>
-    ),
-  },
-  {
-    value: 'after',
-    label: (
-      <>
-        <PhotoIcon size={15} aria-hidden="true" />
-        效果
-      </>
-    ),
-  },
-]
+function useModes() {
+  const copy = useCopy()
+  return [
+    {
+      value: 'compare',
+      label: (
+        <>
+          <Columns2 size={15} aria-hidden="true" />
+          {copy('对比')}
+        </>
+      ),
+    },
+    {
+      value: 'after',
+      label: (
+        <>
+          <PhotoIcon size={15} aria-hidden="true" />
+          {copy('效果')}
+        </>
+      ),
+    },
+  ]
+}
 
 function Swatch({ source, grade }: { source: ImageData; grade: Grade }) {
   const ref = useRef<HTMLCanvasElement>(null)
@@ -93,6 +97,7 @@ function Board({
   title: string
   mode: string
 }) {
+  const copy = useCopy()
   const original = useRef<HTMLCanvasElement>(null)
   const edited = useRef<HTMLCanvasElement>(null)
   const { width, height } = photo.original
@@ -103,13 +108,14 @@ function Board({
   useLayoutEffect(() => {
     if (edited.current) paint(edited.current, photo.preview, grade)
   }, [photo, grade, mode])
-  const result = <canvas aria-label={title + '调色效果'} role="img" ref={edited} />
+  const result = <canvas aria-label={title + copy('调色效果')} role="img" ref={edited} />
   return (
     <div className="le-frame" style={{ '--le-ratio': ratio } as CSSProperties}>
       {mode === 'compare' ? (
         <ImageCompare
+          labels={[copy('原图'), copy('效果')]}
           aspectRatio={ratio}
-          label={title + '原图与调色效果对比'}
+          label={title + copy('原图与调色效果对比')}
           defaultValue={43}
           before={<canvas ref={original} />}
           after={result}
@@ -122,13 +128,14 @@ function Board({
 }
 
 function Histogram({ photo, grade }: { photo: Photo; grade: Grade }) {
+  const copy = useCopy()
   const { thumbnail } = photo
   const changed = new Uint8ClampedArray(thumbnail.data.length)
   // A small render keeps the histogram responsive even while scrubbing a large image.
   develop(thumbnail.data, changed, thumbnail.width, grade)
   return (
     <svg
-      aria-label="红绿蓝通道直方图"
+      aria-label={copy('红绿蓝通道直方图')}
       role="img"
       className="le-histogram"
       viewBox="0 0 268 60"
@@ -142,6 +149,9 @@ function Histogram({ photo, grade }: { photo: Photo; grade: Grade }) {
 }
 
 export default function Studio() {
+  const copy = useCopy()
+  const modes = useModes()
+  const title = (item: Scene) => (item.id === 'local' ? item.title : copy(item.title))
   const [local, assign] = useState<Scene>()
   const [scene, select] = useState(scenery[0])
   const [loaded, load] = useState<{ id: string; photo: Photo }>()
@@ -210,7 +220,7 @@ export default function Studio() {
   async function upload(file?: File) {
     if (!file || uploading) return
     if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 16 * 1024 * 1024) {
-      notify('请选择 16 MB 以内的 JPG、PNG 或 WebP 照片')
+      notify(copy('请选择 16 MB 以内的 JPG、PNG 或 WebP 照片'))
       return
     }
     const src = URL.createObjectURL(file)
@@ -223,7 +233,7 @@ export default function Studio() {
       }
       const next = {
         id: 'local',
-        title: file.name.replace(/\.[^./]+$/, '').slice(0, 54) || '我的照片',
+        title: file.name.replace(/\.[^./]+$/, '').slice(0, 54) || copy('我的照片'),
         src,
       }
       assign(next)
@@ -235,8 +245,8 @@ export default function Studio() {
       URL.revokeObjectURL(src)
       notify(
         e instanceof Error && e.message.startsWith('请选择')
-          ? e.message
-          : '照片损坏或格式不支持，请换一张重试',
+          ? copy(e.message)
+          : copy('照片损坏或格式不支持，请换一张重试'),
       )
     } finally {
       wait(false)
@@ -248,10 +258,15 @@ export default function Studio() {
     try {
       await savePhoto(photo, grade, scene.id === 'local' ? 'photo' : scene.id, format)
       notify(
-        '已导出 ' + format.toUpperCase() + ' · ' + photo.original.width + ' × ' + photo.original.height,
+        copy('已导出 ') +
+          format.toUpperCase() +
+          ' · ' +
+          photo.original.width +
+          ' × ' +
+          photo.original.height,
       )
     } catch {
-      notify('导出失败，请重试')
+      notify(copy('导出失败，请重试'))
     } finally {
       busy(false)
     }
@@ -265,14 +280,14 @@ export default function Studio() {
           Lenso
         </h1>
         <div className="le-history">
-          <Tooltip content="撤销 ⌘Z" side="bottom">
-            <button aria-label="撤销" disabled={!current.at} onClick={() => history('undo')}>
+          <Tooltip content={copy('撤销 ⌘Z')} side="bottom">
+            <button aria-label={copy('撤销')} disabled={!current.at} onClick={() => history('undo')}>
               <Undo2 size={19} />
             </button>
           </Tooltip>
-          <Tooltip content="重做 ⇧⌘Z" side="bottom">
+          <Tooltip content={copy('重做 ⇧⌘Z')} side="bottom">
             <button
-              aria-label="重做"
+              aria-label={copy('重做')}
               disabled={current.at === current.list.length - 1}
               onClick={() => history('redo')}
             >
@@ -294,26 +309,26 @@ export default function Studio() {
           <Button
             variant="ghost"
             pill
-            aria-label="导入照片，选择本地文件"
+            aria-label={copy('导入照片，选择本地文件')}
             className="le-import"
             disabled={uploading}
             onClick={() => input.current?.click()}
           >
             <ImagePlus size={17} />
-            导入照片
+            {copy('导入照片')}
           </Button>
           <ActionMenu
-            label={exporting ? '导出中' : '导出照片'}
+            label={exporting ? copy('导出中') : copy('导出照片')}
             trigger={
               <>
                 <Download size={16} />
-                {exporting ? '导出中' : '导出'}
+                {exporting ? copy('导出中') : copy('导出')}
                 <ChevronDown size={14} />
               </>
             }
             items={[
-              { label: 'JPEG · 照片', value: 'jpg', icon: <FileImage size={17} /> },
-              { label: 'PNG · 无损', value: 'png', icon: <FileImage size={17} /> },
+              { label: copy('JPEG · 照片'), value: 'jpg', icon: <FileImage size={17} /> },
+              { label: copy('PNG · 无损'), value: 'png', icon: <FileImage size={17} /> },
             ]}
             disabled={exporting || !photo}
             onSelect={download}
@@ -321,30 +336,36 @@ export default function Studio() {
         </div>
       </header>
       <div className="le-workroom">
-        <section className="le-work" aria-label="照片工作区">
+        <section className="le-work" aria-label={copy('照片工作区')}>
           <div className="le-caption">
             <div>
-              <strong title={scene.title}>{scene.title}</strong>
+              <strong title={title(scene)}>{title(scene)}</strong>
               <small>{photo && photo.original.width + ' × ' + photo.original.height}</small>
             </div>
-            <Segmented size="sm" label="显示模式" options={modes} value={mode} onValueChange={view} />
+            <Segmented
+              size="sm"
+              label={copy('显示模式')}
+              options={modes}
+              value={mode}
+              onValueChange={view}
+            />
           </div>
           <div className="le-stage">
             {photo ? (
-              <Board key={scene.src} title={scene.title} grade={grade} photo={photo} mode={mode} />
+              <Board key={scene.src} title={title(scene)} grade={grade} photo={photo} mode={mode} />
             ) : failure ? (
-              <p role="alert">{failure}</p>
+              <p role="alert">{copy(failure)}</p>
             ) : (
-              <Spinner label="读取照片" />
+              <Spinner label={copy('读取照片')} />
             )}
           </div>
-          <div className="le-tray" role="group" aria-label="选择照片">
+          <div className="le-tray" role="group" aria-label={copy('选择照片')}>
             {scenes.map((item) => (
               <button
                 key={item.id}
-                title={item.title}
+                title={title(item)}
                 aria-pressed={scene.id === item.id}
-                aria-label={item.title}
+                aria-label={title(item)}
                 onClick={() => select(item)}
               >
                 <img src={item.src} alt="" />
@@ -352,8 +373,8 @@ export default function Studio() {
             ))}
             <button
               disabled={uploading}
-              title="本地导入，不上传照片"
-              aria-label="选择本地文件"
+              title={copy('本地导入，不上传照片')}
+              aria-label={copy('选择本地文件')}
               className="le-add"
               onClick={() => input.current?.click()}
             >
@@ -361,19 +382,19 @@ export default function Studio() {
             </button>
           </div>
         </section>
-        <section className="le-inspect" aria-label="调色参数">
+        <section className="le-inspect" aria-label={copy('调色参数')}>
           <div className="le-panel-head">
             <h2>
               <SlidersHorizontal size={17} />
-              调整
+              {copy('调整')}
             </h2>
             <button onClick={reset} disabled={eq(grade, neutral)}>
               <RotateCcw size={14} />
-              重置
+              {copy('重置')}
             </button>
           </div>
           {photo && <Histogram photo={photo} grade={grade} />}
-          <h3>预设</h3>
+          <h3>{copy('预设')}</h3>
           <div className="le-looks">
             {looks.map((look) => (
               <button
@@ -385,7 +406,7 @@ export default function Studio() {
                   {photo && <Swatch grade={look.grade} source={photo.thumbnail} />}
                   <Check size={15} />
                 </span>
-                {look.label}
+                {copy(look.label)}
               </button>
             ))}
           </div>
@@ -401,10 +422,17 @@ export default function Studio() {
             {controls.map(({ label, key, min, max }) => (
               <div key={key}>
                 <div className="le-param">
-                  <span>{label}</span>
+                  <span>{copy(label)}</span>
                   <button
-                    title="恢复默认值"
-                    aria-label={'重置' + label + ' ' + (grade[key] > 0 ? '+' : '') + grade[key]}
+                    title={copy('恢复默认值')}
+                    aria-label={
+                      copy('重置') +
+                      (copy.en ? ' ' : '') +
+                      copy(label) +
+                      ' ' +
+                      (grade[key] > 0 ? '+' : '') +
+                      grade[key]
+                    }
                     onClick={() => history({ patch: { [key]: 0 } })}
                   >
                     {grade[key] > 0 ? '+' : ''}
@@ -412,7 +440,7 @@ export default function Studio() {
                   </button>
                 </div>
                 <Slider
-                  aria-label={label}
+                  aria-label={copy(label)}
                   min={min}
                   max={max}
                   value={grade[key]}
@@ -422,18 +450,18 @@ export default function Studio() {
             ))}
             <div>
               <div className="le-param">
-                <span>色阶</span>
+                <span>{copy('色阶')}</span>
                 <button
-                  title="恢复默认值"
-                  aria-label={'重置色阶 ' + grade.levels.join(' – ')}
+                  title={copy('恢复默认值')}
+                  aria-label={copy('重置色阶 ') + grade.levels.join(' – ')}
                   onClick={() => history({ patch: { levels: neutral.levels } })}
                 >
                   {grade.levels.join(' – ')}
                 </button>
               </div>
               <RangeSlider
-                label="色阶"
-                labels={['黑场', '白场']}
+                label={copy('色阶')}
+                labels={[copy('黑场'), copy('白场')]}
                 value={grade.levels}
                 max={255}
                 onValueChange={(levels) => {
@@ -442,7 +470,7 @@ export default function Studio() {
               />
             </div>
           </div>
-          <p>仅在本机处理 · 导出长边上限 2560 px</p>
+          <p>{copy('仅在本机处理 · 导出长边上限 2560 px')}</p>
         </section>
       </div>
     </div>

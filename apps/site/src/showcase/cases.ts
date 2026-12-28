@@ -23,7 +23,7 @@ export const cases = [
       'Button',
       'Dialog',
     ],
-    files: ['Shop.tsx', 'shop.css', 'cart.ts', 'storage.ts'],
+    files: ['Shop.tsx', 'shop.css', 'cart.ts', 'storage.ts', 'copy.ts'],
   },
   {
     id: 'studio',
@@ -42,7 +42,7 @@ export const cases = [
       'Tooltip',
       'Spinner',
     ],
-    files: ['Studio.tsx', 'studio.css', 'develop.ts'],
+    files: ['Studio.tsx', 'studio.css', 'develop.ts', 'copy.ts'],
   },
   {
     id: 'pulse',
@@ -65,7 +65,7 @@ export const cases = [
       'Dialog',
       'ActionMenu',
     ],
-    files: ['Pulse.tsx', 'pulse.css', 'activity.ts', 'storage.ts'],
+    files: ['Pulse.tsx', 'pulse.css', 'activity.ts', 'storage.ts', 'copy.ts'],
   },
   {
     id: 'focus',
@@ -86,7 +86,7 @@ export const cases = [
       'Segmented',
       'Dialog',
     ],
-    files: ['Focus.tsx', 'focus.css', 'recordings.ts', 'timer.ts', 'storage.ts'],
+    files: ['Focus.tsx', 'focus.css', 'recordings.ts', 'timer.ts', 'storage.ts', 'copy.ts'],
   },
 ] as const satisfies ReadonlyArray<{
   id: string

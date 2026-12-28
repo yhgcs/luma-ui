@@ -2,29 +2,37 @@
 export const projects = {
   shop: {
     title: 'Aural · 耳机商店',
+    english: 'Aural · Headphone store',
+    about: 'Prices, product details, delivery and checkout are simulated.',
     theme: 'light',
-    files: ['Shop.tsx', 'shop.css', 'cart.ts', 'storage.ts'],
+    files: ['Shop.tsx', 'shop.css', 'cart.ts', 'storage.ts', 'copy.ts'],
     images: ['pearl', 'moss', 'slate'],
     note: '仅模拟订单。价格、规格、购物袋与配送过程均为示例。',
   },
   studio: {
     title: 'Lenso · 照片调色台',
+    english: 'Lenso · Photo studio',
+    about: 'Photos stay on the device. The long edge is capped at 2560 pixels.',
     theme: 'dark',
-    files: ['Studio.tsx', 'studio.css', 'develop.ts'],
+    files: ['Studio.tsx', 'studio.css', 'develop.ts', 'copy.ts'],
     images: ['lofoten', 'alpenglow', 'coast', 'aurora'],
     note: '只在本地处理照片，长边上限 2560 像素。',
   },
   pulse: {
     title: 'Pulse · 运动看板',
+    english: 'Pulse · Fitness dashboard',
+    about: 'Workouts and goals are saved in this browser. You can hide sample data.',
     theme: 'light',
-    files: ['Pulse.tsx', 'pulse.css', 'activity.ts', 'storage.ts'],
+    files: ['Pulse.tsx', 'pulse.css', 'activity.ts', 'storage.ts', 'copy.ts'],
     images: [],
     note: '记录和目标存放在浏览器中。可隐藏生成的示例数据。',
   },
   focus: {
     title: 'Still · 专注播放器',
+    english: 'Still · Focus player',
+    about: 'Includes original audio samples. The timer runs while the page is open.',
     theme: 'dark',
-    files: ['Focus.tsx', 'focus.css', 'recordings.ts', 'timer.ts', 'storage.ts'],
+    files: ['Focus.tsx', 'focus.css', 'recordings.ts', 'timer.ts', 'storage.ts', 'copy.ts'],
     images: ['first', 'coast', 'aurora'],
     audio: ['first', 'tide', 'after'],
     note: '播放原创试听片段。倒计时只在页面存续期间运行。',
@@ -102,34 +110,47 @@ export function projectFiles(id, read, archive, tgz, license) {
     'src/shared.ts': `import { createContext, useContext } from 'react'
 export const Notice = createContext<(text: string) => void>(() => {})
 export const useNotice = () => useContext(Notice)
+export const Language = createContext(false)
+export const useEnglish = () => useContext(Language)
 `,
     'src/asset.ts': `export const sceneImage = (key: string) => './scenes/' + key + '.webp'
 export const trackSource = (key: string) => './audio/' + key + '.mp3'
 `,
     'src/main.tsx': `import './base.css'
 import 'luma-kit-react/style.css'
-import { StrictMode, useState } from 'react'
+import { StrictMode, useState, useLayoutEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Toast } from 'luma-kit-react'
-import { Notice } from './shared'
+import { Notice, Language } from './shared'
 import Demo from './showcase/${entry}'
 
 function App() {
+  const [en, setEnglish] = useState(() => {
+    const lang = new URLSearchParams(location.search).get('lang')
+    return lang ? lang === 'en' : navigator.language.startsWith('en')
+  })
+  useLayoutEffect(() => {
+    document.documentElement.lang = en ? 'en-US' : 'zh-CN'
+    document.title = en ? '${def.english}' : '${def.title}'
+  }, [en])
   const [notice, set] = useState({ text: '', id: 0 })
   return (
+    <Language.Provider value={en}>
+    <nav className="locale"><button type="button" onClick={() => setEnglish(!en)}>{en ? '中文' : 'English'}</button></nav>
     <Notice.Provider value={text => set(n => ({text, id: n.id + 1}))}>
       <Demo />
-      <Toast key={notice.id} open={!!notice.text} onOpenChange={() => set(n => ({...n, text: ''}))}>
+      <Toast closeLabel={en ? 'Dismiss' : '关闭提示'} key={notice.id} open={!!notice.text} onOpenChange={() => set(n => ({...n, text: ''}))}>
         {notice.text}
       </Toast>
     </Notice.Provider>
+    </Language.Provider>
   )
 }
 createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>)
 `,
     'src/base.css': `@layer reset, luma;
 :root {
-  --case-header: 0px;
+  --case-header: 36px;
   --display: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', system-ui, sans-serif;
   color: var(--lu-ink);
   background: var(--lu-bg);
@@ -143,6 +164,8 @@ createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictM
   h1, h2, h3 { font-family: var(--display); font-weight: 650; line-height: 1.22; letter-spacing: -.032em; }
   button { font: inherit; color: inherit; border: 0; padding: 0; margin: 0; background: none; cursor: pointer; touch-action: manipulation; }
 }
+.locale { display: flex; align-items: center; justify-content: end; height: var(--case-header); padding-inline: 4vw; font-size: 13px; }
+.locale button { padding: 6px 10px; }
 svg { vertical-align: middle; flex-shrink: 0; }
 .lucide { stroke-width: 1.85; }
 button:focus-visible { outline: 3px solid var(--lu-accent-ink); outline-offset: 3px; }
@@ -159,7 +182,15 @@ button:focus-visible { outline: 3px solid var(--lu-accent-ink); outline-offset: 
 
 页面入口是 \`src/showcase/${def.files[0]}\`，公共通知和样式从 \`src/main.tsx\` 接入。保留 \`vendor/${archive}\` 文件，以便从本地安装组件包。依赖安装仍需 npm 缓存或访问软件源。
 
-示例代码按 MIT 许可提供。页面图标来自 lucide-react。示例中如有图片和音频，均为 Luma UI 使用生成工具制作的本地素材。
+示例代码按 MIT 许可提供。页面图标来自 lucide-react。示例中如有图片和音频，均为 Luma UI 使用生成工具制作的本地素材。用页面右上角的语言按钮可随时切换语言。
+
+## ${def.english}
+
+A standalone React 19, TypeScript and Vite example. ${def.about} Use the language button to switch between English and Chinese.
+
+Use Node.js 20.19+ in the 20.x line or 22.12+. Run \`npm install\` and \`npm run dev\` in this folder. Run \`npm run build\` to check types and build the static site.
+
+Start in \`src/showcase/${def.files[0]}\`. Keep \`vendor/${archive}\` for local component installation. Other dependencies need npm cache or registry access. MIT license. Icons by lucide-react. Any included images and audio are local demo assets generated for Luma UI.
 `,
   }
 }

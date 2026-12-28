@@ -1,3 +1,4 @@
+import { useEnglish } from './i18n'
 import type { ComponentType } from 'react'
 import type { ComponentName } from './catalog'
 import { defaults, type Values } from './controls'
@@ -13,19 +14,21 @@ const raw = import.meta.glob<string>('./examples/*.tsx', {
   import: 'default',
 })
 
-export function exampleCode(name: ComponentName, settings: Values) {
-  return snippet(raw['./examples/' + name + '.tsx'], settings)
+export function exampleCode(name: ComponentName, settings: Values, en = false) {
+  return snippet(raw['./examples/' + name + '.tsx'], settings, en)
 }
 
 export function Example({
   name,
-  settings = defaults(name),
+  settings: custom,
   revision = 0,
 }: {
   name: ComponentName
   settings?: Values
   revision?: number
 }) {
+  const en = useEnglish()
+  const settings = custom ?? defaults(name, en)
   const Sample = examples['./examples/' + name + '.tsx']
   const key = [
     revision,

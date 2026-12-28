@@ -1,5 +1,13 @@
 # 更新记录
 
+[English](CHANGELOG.en.md) · [项目首页](README.md)
+
+## 官网与文档 · 0.2.0 之后
+
+- 官网、40 份组件文档、交互示例、四个完整应用及独立模板支持中英文切换。分享链接会保留语言、外观和已修改的参数。
+- 新增英文 README、开发与贡献指南、Skill 参考，以及中英文组件动图和四个应用的操作演示。
+- 组件库继续使用 npm 上的 `luma-kit-react@0.2.0`，已发布版本的附件保留原样。
+
 ## 0.2.0 · 首个公开版本
 
 - 在 GitHub 开源并提供交互官网。组件包发布为 [luma-kit-react@0.2.0](https://www.npmjs.com/package/luma-kit-react/v/0.2.0)，全局样式入口为 `luma-kit-react/style.css`。使用早期本地预览包的项目，需要同时替换依赖名、组件导入和样式路径。

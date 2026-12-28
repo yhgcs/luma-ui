@@ -1,3 +1,4 @@
+import { useT, LanguageButton } from './i18n'
 import { useContext, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import {
   ArrowDown,
@@ -30,6 +31,7 @@ const nav = [
   ['AI Skill', '#/skill'],
 ]
 export function Header({ route }: { route: string }) {
+  const t = useT()
   const [search, setSearch] = useState(false)
   const [source, setSource] = useState(false)
   const [menu, setMenu] = useState(false)
@@ -72,7 +74,7 @@ export function Header({ route }: { route: string }) {
       <header ref={root} className={'site-header' + (menu ? ' mobile-open' : '')}>
         <div className="shell head-inner">
           <Brand />
-          <nav className="nav" aria-label="主导航" id="nav">
+          <nav className="nav" aria-label={t('主导航')} id="nav">
             {nav.map(([label, href]) => (
               <a
                 key={href}
@@ -80,7 +82,7 @@ export function Header({ route }: { route: string }) {
                 aria-current={route.split('/')[0] === href.slice(2) ? 'page' : undefined}
                 onClick={() => setMenu(false)}
               >
-                {label}
+                {t(label)}
               </a>
             ))}
           </nav>
@@ -88,7 +90,7 @@ export function Header({ route }: { route: string }) {
             <button
               type="button"
               className="global-search"
-              aria-label="搜索组件 ⌘ K"
+              aria-label={t('搜索组件 ⌘ K')}
               aria-keyshortcuts="Meta+K Control+K"
               onClick={() => {
                 setSearch(true)
@@ -96,15 +98,16 @@ export function Header({ route }: { route: string }) {
               }}
             >
               <Search size={16} />
-              <span>搜索组件</span>
+              <span>{t('搜索组件')}</span>
               <kbd>⌘ K</kbd>
             </button>
+            <LanguageButton />
             <button
               type="button"
               onClick={toggle}
               className="icon-btn"
-              aria-label={dark ? '切换到浅色模式' : '切换到深色模式'}
-              title={dark ? '浅色模式' : '深色模式'}
+              aria-label={dark ? t('切换到浅色模式') : t('切换到深色模式')}
+              title={dark ? t('浅色模式') : t('深色模式')}
             >
               {dark ? <Sun size={20} /> : <Moon size={19} />}
             </button>
@@ -116,15 +119,15 @@ export function Header({ route }: { route: string }) {
                 setMenu(false)
               }}
               className="icon-btn"
-              aria-label="获取源码"
-              title="获取源码"
+              aria-label={t('获取源码')}
+              title={t('获取源码')}
             >
               <CodeXml size={21} />
             </button>
             <button
               type="button"
               className="icon-btn menu-btn"
-              aria-label={menu ? '收起导航' : '展开导航'}
+              aria-label={menu ? t('收起导航') : t('展开导航')}
               aria-controls="nav"
               aria-expanded={menu}
               onClick={() => setMenu(!menu)}
@@ -137,23 +140,24 @@ export function Header({ route }: { route: string }) {
       {search && <SearchDialog close={() => setSearch(false)} />}
       <Dialog
         open={source}
+        closeLabel={t('关闭')}
         onOpenChange={setSource}
-        title="获取 Luma UI"
-        description={'v' + VERSION + ' · MIT 许可证'}
+        title={t('获取 Luma UI')}
+        description={'v' + VERSION + t(' · MIT 许可证')}
       >
         <div className="download-list">
           <a href={GITHUB} target="_blank" rel="noopener noreferrer">
             <Github size={20} />
             <div>
-              <strong>在 GitHub 查看</strong>
-              <small>yhgcs/luma-ui · 源码、版本和反馈</small>
+              <strong>{t('在 GitHub 查看')}</strong>
+              <small>{t('yhgcs/luma-ui · 源码、版本和反馈')}</small>
             </div>
             <ArrowUpRight size={17} />
           </a>
           <a href={NPM} target="_blank" rel="noopener noreferrer">
             <Package size={20} />
             <div>
-              <strong>在 npm 查看</strong>
+              <strong>{t('在 npm 查看')}</strong>
               <small>
                 {UI_INSTALL} · v{VERSION}
               </small>
@@ -163,16 +167,16 @@ export function Header({ route }: { route: string }) {
           <a {...download('source')}>
             <CodeXml size={20} />
             <div>
-              <strong>完整源码</strong>
-              <small>组件库、官网、Skill 和测试</small>
+              <strong>{t('完整源码')}</strong>
+              <small>{t('组件库、官网、Skill 和测试')}</small>
             </div>
             <Download size={17} />
           </a>
           <a {...download('ui')}>
             <Box size={20} />
             <div>
-              <strong>React 组件包</strong>
-              <small>包含类型声明和 CSS</small>
+              <strong>{t('React 组件包')}</strong>
+              <small>{t('包含类型声明和 CSS')}</small>
             </div>
             <Download size={17} />
           </a>
@@ -180,7 +184,7 @@ export function Header({ route }: { route: string }) {
             <Sparkles size={20} />
             <div>
               <strong>Luma UI Skill</strong>
-              <small>Codex 使用指南与组件参考</small>
+              <small>{t('Codex 使用指南与组件参考')}</small>
             </div>
             <Download size={17} />
           </a>
@@ -191,6 +195,7 @@ export function Header({ route }: { route: string }) {
 }
 
 function SearchDialog({ close }: { close: () => void }) {
+  const t = useT()
   const [query, setQuery] = useState('')
   const [cursor, setCursor] = useState(0)
   const input = useRef<HTMLInputElement>(null)
@@ -199,21 +204,21 @@ function SearchDialog({ close }: { close: () => void }) {
     ...catalog
       .filter((item) => matches(item, query))
       .map((item) => ({
-        label: item.name + ' ' + item.cn,
+        label: t.en ? item.name : item.name + ' ' + item.cn,
         href: item.url,
         icon: Box,
-        group: item.group,
+        group: t(item.group),
       })),
     ...[
-      { label: '页面案例', href: '#/examples', icon: Box, group: '案例' },
+      { label: t('页面案例'), href: '#/examples', icon: Box, group: t('案例') },
       ...cases.map((c) => ({
-        label: c.brand + ' · ' + c.name,
+        label: c.brand + ' · ' + t(c.name),
         href: caseURL(c),
         icon: c.icon,
-        group: '案例',
+        group: t('案例'),
       })),
-      { label: '文档 · 快速开始', href: '#/docs', icon: FileText, group: '指南' },
-      { label: 'AI Skill', href: '#/skill', icon: Sparkles, group: '指南' },
+      { label: t('文档 · 快速开始'), href: '#/docs', icon: FileText, group: t('指南') },
+      { label: 'AI Skill', href: '#/skill', icon: Sparkles, group: t('指南') },
     ].filter((row) => row.label.toLowerCase().includes(query.trim().toLowerCase())),
   ]
   useEffect(() => {
@@ -229,13 +234,19 @@ function SearchDialog({ close }: { close: () => void }) {
     }
   }
   return (
-    <Dialog open onOpenChange={close} title="搜索组件和指南" className="search-modal">
+    <Dialog
+      open
+      closeLabel={t('关闭')}
+      onOpenChange={close}
+      title={t('搜索组件和指南')}
+      className="search-modal"
+    >
       <div className="search-line">
         <Search size={21} />
         <input
           ref={input}
-          placeholder="搜索组件、案例或文档…"
-          aria-label="搜索关键词"
+          placeholder={t('搜索组件、案例或文档…')}
+          aria-label={t('搜索关键词')}
           autoComplete="off"
           role="combobox"
           aria-controls="results"
@@ -259,11 +270,11 @@ function SearchDialog({ close }: { close: () => void }) {
             }
           }}
         />
-        <button type="button" onClick={close} aria-label="Esc 关闭搜索">
+        <button type="button" onClick={close} aria-label={t('Esc 关闭搜索')}>
           <kbd>Esc</kbd>
         </button>
       </div>
-      <div id="results" aria-label="搜索结果" role="listbox" className="search-results" ref={list}>
+      <div id="results" aria-label={t('搜索结果')} role="listbox" className="search-results" ref={list}>
         {options.map(({ label, href, icon: Icon, group }, i) => (
           <div
             key={href}
@@ -281,28 +292,29 @@ function SearchDialog({ close }: { close: () => void }) {
       </div>
       {!options.length && (
         <p className="empty" role="status">
-          没有匹配结果，试试“按钮”或“Button”。
+          {t('没有匹配结果，试试“按钮”或“Button”。')}
         </p>
       )}
       <div className="search-tips">
         <ArrowUp size={13} />
         <ArrowDown size={13} />
-        选择
+        {t('选择')}
         <CornerDownLeft size={13} />
-        打开
+        {t('打开')}
       </div>
     </Dialog>
   )
 }
 
 export function Footer() {
+  const t = useT()
   return (
     <footer className="site-footer">
       <div className="shell">
         <Brand />
         <span>
           v{VERSION} ·{' '}
-          <a {...download('notices')} title="下载开源许可与第三方声明">
+          <a {...download('notices')} title={t('下载开源许可与第三方声明')}>
             MIT License
           </a>
         </span>

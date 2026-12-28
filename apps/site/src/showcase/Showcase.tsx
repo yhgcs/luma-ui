@@ -1,3 +1,4 @@
+import { useT, LanguageButton } from '../i18n'
 import { useState, lazy, Suspense, useEffect } from 'react'
 import { ActivityRings, ActionMenu, Sheet, Spinner, Select } from 'luma-kit-react'
 import {
@@ -18,6 +19,7 @@ import { cases, caseURL, type CaseStudy } from './cases'
 import './showcase.css'
 
 function Cover({ id }: { id: CaseStudy['id'] }) {
+  const t = useT()
   switch (id) {
     case 'shop':
       return (
@@ -39,13 +41,13 @@ function Cover({ id }: { id: CaseStudy['id'] }) {
       return (
         <div className="cs-watch">
           <ActivityRings
-            label="运动进度"
+            label={t('运动进度')}
             size={384}
             thickness={19}
             rings={[
-              { label: '消耗', color: '#6040ed', endColor: '#a586ff', value: 82 },
-              { label: '训练', color: '#ff5d47', endColor: '#ff989a', value: 67 },
-              { label: '步行', color: '#00a281', endColor: '#40d5ac', value: 91 },
+              { label: t('消耗'), color: '#6040ed', endColor: '#a586ff', value: 82 },
+              { label: t('训练'), color: '#ff5d47', endColor: '#ff989a', value: 67 },
+              { label: t('步行'), color: '#00a281', endColor: '#40d5ac', value: 91 },
             ]}
           >
             <Footprints strokeWidth={1.8} />
@@ -69,6 +71,7 @@ function Cover({ id }: { id: CaseStudy['id'] }) {
 }
 
 function CaseCard({ item }: { item: CaseStudy }) {
+  const t = useT()
   const Icon = item.icon
   return (
     <a className={'cs-tile cs-' + item.id} href={caseURL(item)}>
@@ -78,12 +81,12 @@ function CaseCard({ item }: { item: CaseStudy }) {
       <div className="cs-label">
         <span>
           <Icon size={18} />
-          {item.name}
+          {t(item.name)}
         </span>
         <h2>{item.brand}</h2>
       </div>
       <span className="cs-cta">
-        进入体验
+        {t('进入体验')}
         <ArrowUpRight size={17} />
       </span>
     </a>
@@ -91,11 +94,12 @@ function CaseCard({ item }: { item: CaseStudy }) {
 }
 
 export function Showcase() {
+  const t = useT()
   return (
     <div className="shell cs-page">
       <div className="page-intro">
-        <h1>页面案例</h1>
-        <p>亲手试用这四个应用，打开「查看源码」就能看到它们用到的组件。</p>
+        <h1>{t('页面案例')}</h1>
+        <p>{t('亲手试用这四个应用，打开「查看源码」就能看到它们用到的组件。')}</p>
       </div>
       <div className="cs-grid">
         {cases.map((item) => (
@@ -106,15 +110,16 @@ export function Showcase() {
   )
 }
 export function CaseStrip() {
+  const t = useT()
   return (
     <section className="shell cs-strip">
       <div className="section-title">
         <div>
-          <h2>从组件，到完整体验。</h2>
-          <p>挑一个页面，试试这些组件如何搭配。</p>
+          <h2>{t('从组件，到完整体验。')}</h2>
+          <p>{t('挑一个页面，试试这些组件如何搭配。')}</p>
         </div>
         <a className="text-link" href="#/examples">
-          全部案例
+          {t('全部案例')}
           <ChevronRight size={17} />
         </a>
       </div>
@@ -132,6 +137,7 @@ const files = import.meta.glob<string>(
   { query: '?raw', import: 'default' },
 )
 function Source({ item }: { item: CaseStudy }) {
+  const t = useT()
   const [file, set] = useState<string>(item.files[0])
   const [content, load] = useState('')
   useEffect(() => {
@@ -144,37 +150,38 @@ function Source({ item }: { item: CaseStudy }) {
           if (current) load(code)
         })
         .catch(() => {
-          if (current) load('请下载完整源码查看此文件。')
+          if (current) load(t('请下载完整源码查看此文件。'))
         })
     return () => {
       current = false
     }
-  }, [file])
+  }, [file, t])
   return (
     <div className="cs-source">
-      <p>{item.description}</p>
-      <h3>页面组件</h3>
+      <p>{t(item.description)}</p>
+      <h3>{t('页面组件')}</h3>
       <div className="cs-parts">
         {item.components.map((name) => {
           const entry = catalog.find((entry) => entry.name === name)!
           return (
-            <a key={name} href={entry.url} title={entry.cn}>
+            <a key={name} href={entry.url} title={t(entry.cn)}>
               {name}
               <ArrowUpRight size={14} />
             </a>
           )
         })}
       </div>
-      <h3>源文件</h3>
-      <Select aria-label="选择源文件" value={file} onChange={(e) => set(e.target.value)}>
+      <h3>{t('源文件')}</h3>
+      <Select aria-label={t('选择源文件')} value={file} onChange={(e) => set(e.target.value)}>
         {item.files.map((name) => (
           <option key={name}>{name}</option>
         ))}
       </Select>
       <p>
-        文件位于 <code>apps/site/src/showcase</code>，独立项目中已包含运行所需的入口和素材。
+        {t('文件位于')} <code>apps/site/src/showcase</code>
+        {t('，独立项目中已包含运行所需的入口和素材。')}
       </p>
-      {content ? <Code title={file} code={content} /> : <Spinner label="载入源码" />}
+      {content ? <Code title={file} code={content} /> : <Spinner label={t('载入源码')} />}
     </div>
   )
 }
@@ -185,29 +192,30 @@ const apps = {
   focus: lazy(() => import('./Focus')),
 }
 export function CaseView({ item }: { item: CaseStudy }) {
+  const t = useT()
   const [source, open] = useState(false)
   const View = apps[item.id]
   const filename = 'luma-' + item.id + '-' + VERSION + '.zip'
   return (
     <div data-luma-theme={item.theme} className={'cs-view cs-view-' + item.id}>
-      <nav aria-label="案例导航" className="cs-bar">
-        <a href="#/examples" aria-label="返回页面案例">
+      <nav aria-label={t('案例导航')} className="cs-bar">
+        <a href="#/examples" aria-label={t('返回页面案例')}>
           <ArrowLeft size={16} />
-          <span>页面案例</span>
+          <span>{t('页面案例')}</span>
         </a>
         <ActionMenu
-          label={item.name + ' · 切换案例'}
+          label={t(item.name) + t(' · 切换案例')}
           trigger={
             <>
               <Layers size={15} />
-              {item.name}
+              {t(item.name)}
               <ChevronDown size={14} />
             </>
           }
           align="start"
           items={cases.map((c) => ({
             value: caseURL(c),
-            label: c.brand + ' · ' + c.name,
+            label: c.brand + ' · ' + t(c.name),
             disabled: c.id === item.id,
             icon: <c.icon size={16} />,
           }))}
@@ -215,24 +223,28 @@ export function CaseView({ item }: { item: CaseStudy }) {
             location.hash = url
           }}
         />
-        <button type="button" aria-label="查看源码" onClick={() => open(true)}>
-          <CodeXml size={17} />
-          <span>查看源码</span>
-        </button>
+        <div className="cs-tools">
+          <LanguageButton />
+          <button type="button" aria-label={t('查看源码')} onClick={() => open(true)}>
+            <CodeXml size={17} />
+            <span>{t('查看源码')}</span>
+          </button>
+        </div>
       </nav>
       <Sheet
+        closeLabel={t('关闭面板')}
         width={678}
         open={source}
         onOpenChange={open}
-        title={item.brand + ' · ' + item.name}
+        title={item.brand + ' · ' + t(item.name)}
         footer={
           <div className="cs-downloads">
             <a className="action solid" download={filename} href={asset('downloads/' + filename)}>
               <Download size={17} />
-              下载独立项目
+              {t('下载独立项目')}
             </a>
             <a className="text-link" {...download('source')}>
-              完整站点源码
+              {t('完整站点源码')}
             </a>
           </div>
         }
@@ -242,7 +254,7 @@ export function CaseView({ item }: { item: CaseStudy }) {
       <Suspense
         fallback={
           <div className="cs-loading">
-            <Spinner label="载入案例" />
+            <Spinner label={t('载入案例')} />
           </div>
         }
       >

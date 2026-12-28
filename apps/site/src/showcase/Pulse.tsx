@@ -1,3 +1,4 @@
+import { useCopy, nameStepper } from './copy'
 import { useEffect, useMemo, useState, type CSSProperties, type FormEvent } from 'react'
 import {
   ActionMenu,
@@ -39,7 +40,7 @@ import {
   calendar,
   completion,
   dayKey,
-  dayLabel,
+  dayLabel as chineseDay,
   kinds,
   metrics,
   sampleLog,
@@ -60,6 +61,7 @@ function newEntry(day: string): Workout {
   return { day, id: '', minutes: 30, steps: 3600, energy: 230, note: '', kind: '户外跑步', sample: false }
 }
 export default function Pulse() {
+  const copy = useCopy()
   const [now, setNow] = useState(() => new Date())
   useEffect(() => {
     const timer = window.setInterval(
@@ -97,13 +99,21 @@ export default function Pulse() {
   const axis = metrics.find((m) => m.key === metric)!
   const score = completion(current, book.goals)
   const rings = metrics.map(({ key, color, tint, label }) => ({
-    label,
+    label: copy(label),
     color,
     endColor: tint,
     value: current[key],
     max: book.goals[key],
   }))
-  const dayName = dayLabel(current.date) + ' 周' + '日一二三四五六'[current.date.getDay()]
+  const dayLabel = (date: Date) =>
+    copy.en ? date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : chineseDay(date)
+  const weekday = (date: Date) =>
+    copy.en
+      ? date.toLocaleDateString('en-US', { weekday: 'short' })
+      : '周' + '日一二三四五六'[date.getDay()]
+  const dayName = copy.en
+    ? weekday(current.date) + ', ' + dayLabel(current.date)
+    : dayLabel(current.date) + ' ' + weekday(current.date)
   function changeDay(i: number) {
     if (i >= 0 && i <= last) pick(i === last ? '' : series[i].day)
   }
@@ -130,7 +140,11 @@ export default function Pulse() {
     store(next)
     pick(entry.day === dayKey(now) ? '' : entry.day)
     open(false)
-    notify(draft.id ? '训练记录已更新' : '已记录 ' + entry.kind + ' ' + entry.minutes + ' 分钟')
+    notify(
+      draft.id
+        ? copy('训练记录已更新')
+        : copy('已记录 ') + copy(entry.kind) + ' ' + entry.minutes + copy(' 分钟'),
+    )
   }
   return (
     <div className="pu-app">
@@ -151,42 +165,42 @@ export default function Pulse() {
                 openGoals(true)
               }}
               pill
-              aria-label="设置目标"
+              aria-label={copy('设置目标')}
             >
               <Goal size={18} />
-              <span>设置目标</span>
+              <span>{copy('设置目标')}</span>
             </Button>
             <Button pill onClick={() => log()}>
               <Plus size={18} />
-              记录训练
+              {copy('记录训练')}
             </Button>
           </div>
         </header>
         <div className="pu-overview">
           <div>
-            <h1>活动概览</h1>
+            <h1>{copy('活动概览')}</h1>
             <button
               aria-pressed={book.samples}
               onClick={() => store({ ...book, samples: !book.samples })}
             >
-              {book.samples ? '隐藏示例数据' : '显示示例数据'}
+              {book.samples ? copy('隐藏示例数据') : copy('显示示例数据')}
             </button>
           </div>
           <div className="pu-date">
             {at !== last && (
               <button className="pu-today" onClick={() => changeDay(last)}>
-                回到今天
+                {copy('回到今天')}
               </button>
             )}
-            <button aria-label="前一天" onClick={() => changeDay(at - 1)} disabled={!at}>
+            <button aria-label={copy('前一天')} onClick={() => changeDay(at - 1)} disabled={!at}>
               <ChevronLeft size={18} />
             </button>
             <span>
               <CalendarDays size={16} />
-              {at === last ? '今天 · ' : ''}
+              {at === last ? copy('今天 · ') : ''}
               {dayName}
             </span>
-            <button aria-label="后一天" onClick={() => changeDay(at + 1)} disabled={at === last}>
+            <button aria-label={copy('后一天')} onClick={() => changeDay(at + 1)} disabled={at === last}>
               <ChevronRight size={18} />
             </button>
           </div>
@@ -194,25 +208,25 @@ export default function Pulse() {
         <div className="pu-grid">
           <section className="pu-panel pu-progress">
             <div className="pu-heading">
-              <h2>目标进度</h2>
+              <h2>{copy('目标进度')}</h2>
               <button
                 className="pu-edit"
                 onClick={() => {
                   adjust(book.goals)
                   openGoals(true)
                 }}
-                aria-label="编辑每日目标"
+                aria-label={copy('编辑每日目标')}
               >
                 <Pencil size={15} />
               </button>
             </div>
             <div className="pu-summary">
-              <ActivityRings size={254} thickness={15} label="活动目标" rings={rings}>
+              <ActivityRings size={254} thickness={15} label={copy('活动目标')} rings={rings}>
                 <div className="pu-average">
                   <b>
                     <RollingNumber value={score} />%
                   </b>
-                  <small>完成度</small>
+                  <small>{copy('完成度')}</small>
                 </div>
               </ActivityRings>
               <div className="pu-metrics">
@@ -224,14 +238,14 @@ export default function Pulse() {
                         <Icon size={17} />
                       </span>
                       <div>
-                        <small>{label}</small>
+                        <small>{copy(label)}</small>
                         <div>
                           <b>
                             <RollingNumber value={current[key]} />
                           </b>
                           <small>
                             {' '}
-                            / {book.goals[key].toLocaleString('zh-CN')} {unit}
+                            / {book.goals[key].toLocaleString(copy.locale)} {copy(unit)}
                           </small>
                         </div>
                       </div>
@@ -243,19 +257,19 @@ export default function Pulse() {
           </section>
           <section className="pu-panel pu-trend">
             <div className="pu-heading">
-              <h2>活动趋势</h2>
+              <h2>{copy('活动趋势')}</h2>
               <Segmented
-                label="趋势范围"
+                label={copy('趋势范围')}
                 size="sm"
                 value={range}
                 onValueChange={span}
                 options={[
-                  { value: '7', label: '7 天' },
-                  { value: '30', label: '30 天' },
+                  { value: '7', label: copy('7 天') },
+                  { value: '30', label: copy('30 天') },
                 ]}
               />
             </div>
-            <div className="pu-legend" role="group" aria-label="趋势指标">
+            <div className="pu-legend" role="group" aria-label={copy('趋势指标')}>
               {metrics.map((m) => (
                 <button
                   key={m.key}
@@ -264,57 +278,62 @@ export default function Pulse() {
                   style={{ '--pu-color': m.color } as CSSProperties}
                 >
                   <i />
-                  {m.label}
+                  {copy(m.label)}
                 </button>
               ))}
             </div>
             <TrendChart
-              label={axis.label + '趋势'}
+              label={copy(axis.label) + copy('趋势')}
               height={139}
               color={axis.color}
               index={at - start}
               onIndexChange={(n) => changeDay(n + start)}
               data={trend.map((d) => ({ label: shortDate(d.date), value: d[axis.key] }))}
-              formatValue={(v) => v.toLocaleString('zh-CN') + ' ' + axis.unit}
+              formatValue={(v) => v.toLocaleString(copy.locale) + ' ' + copy(axis.unit)}
             />
           </section>
           <section className="pu-panel pu-calendar">
             <div className="pu-heading">
-              <h2>运动日历</h2>
-              <span>过去 12 周</span>
+              <h2>{copy('运动日历')}</h2>
+              <span>{copy('过去 12 周')}</span>
             </div>
             <div className="pu-heat">
               <div aria-hidden="true">
                 {[0, 3, 6].map((i) => (
-                  <span key={i}>{'周' + '日一二三四五六'[days[i].getDay()]}</span>
+                  <span key={i}>{weekday(days[i])}</span>
                 ))}
               </div>
               <Heatmap
-                label="每日运动时长"
+                label={copy('每日运动时长')}
                 index={at}
                 onIndexChange={changeDay}
                 color="#6b4af6"
                 max={book.goals.minutes}
                 data={series.map((d) => ({ label: dayLabel(d.date), value: d.minutes }))}
-                formatValue={(v) => v + ' 分钟'}
+                formatValue={(v) => v + copy(' 分钟')}
               />
             </div>
             <div className="pu-key">
-              <span>{series.filter((d) => d.minutes > 0).length} 天有运动</span>
+              <span>
+                {series.filter((d) => d.minutes > 0).length} {copy('天有运动')}
+              </span>
               <div>
-                少<i />
+                {copy('少')}
                 <i />
                 <i />
                 <i />
-                <i />多
+                <i />
+                <i />
+                {copy('多')}
               </div>
             </div>
           </section>
           <section className="pu-panel pu-records">
             <div className="pu-heading">
-              <h2>训练记录</h2>
+              <h2>{copy('训练记录')}</h2>
               <span>
-                {dayLabel(current.date)} · {current.records.length} 次
+                {dayLabel(current.date)} · {current.records.length}{' '}
+                {copy.en && current.records.length === 1 ? 'session' : copy('次')}
               </span>
             </div>
             {current.records.length ? (
@@ -326,21 +345,28 @@ export default function Pulse() {
                       <Icon size={21} />
                     </div>
                     <div>
-                      <b>{w.kind}</b>
-                      <small>{w.sample ? '示例记录' : w.note || '手动记录'}</small>
+                      <b>{copy(w.kind)}</b>
+                      <small>{w.sample ? copy('示例记录') : w.note || copy('手动记录')}</small>
                     </div>
                     <div>
-                      <b>{w.minutes} 分钟</b>
+                      <b>
+                        {w.minutes} {copy('分钟')}
+                      </b>
                       <small>
-                        {w.energy} 千卡 · {w.steps.toLocaleString('zh-CN')} 步
+                        {w.energy} {copy('千卡 ·')} {w.steps.toLocaleString(copy.locale)} {copy('步')}
                       </small>
                     </div>
                     <ActionMenu
-                      label={'管理' + w.kind + '记录'}
+                      label={copy('管理') + copy(w.kind) + copy('记录')}
                       trigger={<Ellipsis size={19} />}
                       items={[
-                        { label: '编辑记录', icon: <Pencil size={15} />, value: 'edit' },
-                        { label: '删除记录', icon: <Trash2 size={15} />, value: 'delete', danger: true },
+                        { label: copy('编辑记录'), icon: <Pencil size={15} />, value: 'edit' },
+                        {
+                          label: copy('删除记录'),
+                          icon: <Trash2 size={15} />,
+                          value: 'delete',
+                          danger: true,
+                        },
                       ]}
                       onSelect={(key) => (key === 'edit' ? log(w) : ask(w))}
                     />
@@ -350,43 +376,46 @@ export default function Pulse() {
             ) : (
               <div className="pu-empty">
                 <Activity size={29} />
-                <p>这一天还没有训练记录</p>
+                <p>{copy('这一天还没有训练记录')}</p>
                 <Button variant="secondary" pill onClick={() => log()}>
-                  记录第一次训练
+                  {copy('记录第一次训练')}
                 </Button>
               </div>
             )}
             {!!current.records.length && (
               <button className="pu-more" onClick={() => log()}>
                 <Plus size={16} />
-                添加记录
+                {copy('添加记录')}
               </button>
             )}
           </section>
         </div>
-        <p className="pu-foot">数据仅保存在此浏览器。可隐藏示例数据，单独查看自己的训练。</p>
+        <p className="pu-foot">{copy('数据仅保存在此浏览器。可隐藏示例数据，单独查看自己的训练。')}</p>
       </div>
 
       <Sheet
-        title={draft.id ? '编辑训练' : '记录训练'}
-        description="可补记最近 12 周的训练。请填写这次训练的读数。"
+        closeLabel={copy('关闭面板')}
+        title={draft.id ? copy('编辑训练') : copy('记录训练')}
+        description={copy('可补记最近 12 周的训练。请填写这次训练的读数。')}
         open={formOpen}
         onOpenChange={open}
         width={458}
         footer={
           <Button className="pu-save" type="submit" form="pu-entry-form" pill size="lg">
-            保存记录
+            {copy('保存记录')}
           </Button>
         }
       >
         <form key={draft.id + draft.day} id="pu-entry-form" className="pu-form" onSubmit={submit}>
-          <Select label="运动类型" name="kind" defaultValue={draft.kind}>
+          <Select label={copy('运动类型')} name="kind" defaultValue={draft.kind}>
             {kinds.map((k) => (
-              <option key={k}>{k}</option>
+              <option value={k} key={k}>
+                {copy(k)}
+              </option>
             ))}
           </Select>
           <Input
-            label="训练日期"
+            label={copy('训练日期')}
             name="day"
             type="date"
             required
@@ -396,7 +425,7 @@ export default function Pulse() {
           />
           {metrics.map(({ label, key, max, unit }) => (
             <Input
-              label={label}
+              label={copy(label)}
               type="number"
               required
               inputMode="numeric"
@@ -406,46 +435,47 @@ export default function Pulse() {
               max={max}
               step={1}
               key={key}
-              trailing={unit}
+              trailing={copy(unit)}
             />
           ))}
           <Input
-            label="备注"
+            label={copy('备注')}
             name="note"
             maxLength={46}
             defaultValue={draft.note}
-            placeholder="例如，沿江慢跑"
+            placeholder={copy('例如，沿江慢跑')}
           />
         </form>
       </Sheet>
       <Sheet
-        title="设置每日目标"
+        closeLabel={copy('关闭面板')}
+        title={copy('设置每日目标')}
         open={goalOpen}
         onOpenChange={openGoals}
-        description="保存后，圆环与日历会按新目标重新计算。"
+        description={copy('保存后，圆环与日历会按新目标重新计算。')}
         footer={
           <Button
             className="pu-save"
             onClick={() => {
               store({ ...book, goals: targets })
               openGoals(false)
-              notify('每日目标已更新')
+              notify(copy('每日目标已更新'))
             }}
             pill
             size="lg"
           >
-            保存目标
+            {copy('保存目标')}
           </Button>
         }
       >
         <div className="pu-targets">
           {metrics.map(({ label, key, max, unit, by }) => (
-            <div key={key}>
+            <div key={key} ref={copy.en ? nameStepper : undefined}>
               <span>
-                {label} · {unit}
+                {copy(label)} · {copy(unit)}
               </span>
               <Stepper
-                label={label + '目标'}
+                label={copy(label) + copy('目标')}
                 value={targets[key]}
                 min={1}
                 max={max}
@@ -456,29 +486,30 @@ export default function Pulse() {
           ))}
           <Button variant="ghost" size="sm" onClick={() => adjust(seed.goals)}>
             <RotateCcw size={15} />
-            恢复默认目标
+            {copy('恢复默认目标')}
           </Button>
         </div>
       </Sheet>
       <Dialog
+        closeLabel={copy('关闭')}
         open={!!remove}
         onOpenChange={() => ask(undefined)}
-        title="删除这条记录？"
-        description={dayName + ' · ' + remove?.kind + ' · ' + remove?.minutes + ' 分钟'}
+        title={copy('删除这条记录？')}
+        description={dayName + ' · ' + copy(remove?.kind ?? '') + ' · ' + remove?.minutes + copy(' 分钟')}
         footer={
           <>
             <Button variant="secondary" onClick={() => ask(undefined)}>
-              取消
+              {copy('取消')}
             </Button>
             <Button
               variant="danger"
               onClick={() => {
                 store({ ...book, entries: book.entries.filter((w) => w.id !== remove?.id) })
                 ask(undefined)
-                notify('记录已删除')
+                notify(copy('记录已删除'))
               }}
             >
-              确认删除
+              {copy('确认删除')}
             </Button>
           </>
         }

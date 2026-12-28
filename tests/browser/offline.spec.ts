@@ -96,6 +96,10 @@ test('standalone file runs without a server and preserves all downloads', async 
     await page.keyboard.press('Escape')
     await expect(dialog).toHaveCount(0)
   }
+  await page.locator('.language-button').click()
+  await expect(page.getByText('Focus timer', { exact: true })).toBeVisible()
+  await page.getByRole('link', { name: 'Back to examples' }).click()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Examples')
   expect(errors).toEqual([])
   expect(remote).toEqual([])
 })

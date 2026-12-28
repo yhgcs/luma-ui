@@ -13,53 +13,58 @@ async function scan(page: Page) {
   })
 }
 
-function pageTitle(route: string) {
-  return route === 'examples/pulse' ? '活动概览' : cases.find((c) => route === 'examples/' + c.id)?.brand
+function pageTitle(route: string, en = false) {
+  if (route === 'examples/pulse') return en ? 'Activity overview' : '活动概览'
+  return cases.find((c) => route === 'examples/' + c.id)?.brand
 }
 
-test('key pages pass automated WCAG A/AA checks', async ({ page }) => {
-  test.setTimeout(90000)
-  await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.goto('/')
-  await page.addScriptTag({ path: 'node_modules/axe-core/axe.min.js' })
-  for (const theme of ['light', 'dark']) {
-    if (theme === 'dark') await page.getByLabel('切换到深色模式').click()
-    await expect(page.locator('html')).toHaveAttribute('data-luma-theme', theme)
-    await page.evaluate(
-      () => new Promise<void>((done) => requestAnimationFrame(() => requestAnimationFrame(() => done()))),
-    )
-    for (const route of [
-      '',
-      'components',
-      'docs',
-      'skill',
-      'examples',
-      ...cases.map((c) => 'examples/' + c.id),
-      ...catalog.map((item) => 'components/' + item.id),
-    ]) {
-      await page.evaluate((r) => {
-        location.hash = '#/' + r
-      }, route)
-      const item = catalog.find((entry) => 'components/' + entry.id === route)
-      await expect(page.locator('h1')).toContainText(
-        item?.name ??
-          pageTitle(route) ??
-          (
-            {
-              '': '让交互',
-              examples: '页面案例',
-              components: '组件',
-              docs: '快速开始',
-              skill: 'Luma UI Skill',
-            } as Record<string, string>
-          )[route],
+for (const language of ['zh', 'en']) {
+  test(language + ' pages pass automated WCAG A/AA checks', async ({ page }) => {
+    const en = language === 'en'
+    test.setTimeout(90000)
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto('/?lang=' + language)
+    await page.addScriptTag({ path: 'node_modules/axe-core/axe.min.js' })
+    for (const theme of ['light', 'dark']) {
+      if (theme === 'dark') await page.getByLabel(en ? 'Switch to dark mode' : '切换到深色模式').click()
+      await expect(page.locator('html')).toHaveAttribute('data-luma-theme', theme)
+      await page.evaluate(
+        () =>
+          new Promise<void>((done) => requestAnimationFrame(() => requestAnimationFrame(() => done()))),
       )
-      await page.evaluate(() => document.fonts.ready.then(() => true))
-      const issues = await scan(page)
-      expect.soft(issues, theme + ' / ' + (route || 'Home')).toEqual([])
+      for (const route of [
+        '',
+        'components',
+        'docs',
+        'skill',
+        'examples',
+        ...cases.map((c) => 'examples/' + c.id),
+        ...catalog.map((item) => 'components/' + item.id),
+      ]) {
+        await page.evaluate((r) => {
+          location.hash = '#/' + r
+        }, route)
+        const item = catalog.find((entry) => 'components/' + entry.id === route)
+        await expect(page.locator('h1')).toContainText(
+          item?.name ??
+            pageTitle(route, en) ??
+            (
+              {
+                '': en ? 'Make interaction' : '让交互',
+                examples: en ? 'Examples' : '页面案例',
+                components: en ? 'Components' : '组件',
+                docs: en ? 'Get started' : '快速开始',
+                skill: 'Luma UI Skill',
+              } as Record<string, string>
+            )[route],
+        )
+        await page.evaluate(() => document.fonts.ready.then(() => true))
+        const issues = await scan(page)
+        expect.soft(issues, theme + ' / ' + (route || 'Home')).toEqual([])
+      }
     }
-  }
-})
+  })
+}
 
 test('content fits narrow screens and tablet breakpoints', async ({ page, browserName }) => {
   test.setTimeout(90000)

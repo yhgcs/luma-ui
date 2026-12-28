@@ -1,3 +1,4 @@
+import { useT } from './i18n'
 import { useContext, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { CSSProperties, PointerEvent } from 'react'
 import {
@@ -62,6 +63,7 @@ function TransportIcon({ kind }: { kind: 'prev' | 'next' | 'play' | 'pause' }) {
 }
 
 function Player({ volume }: { volume: number }) {
+  const t = useT()
   const audio = useRef<HTMLAudioElement>(null)
   const [index, setIndex] = useState(0)
   const [playing, setPlaying] = useState(false)
@@ -85,7 +87,7 @@ function Player({ volume }: { volume: number }) {
     } catch {
       /* session only */
     }
-    notify(liked ? '已取消收藏' : '已收藏到此浏览器')
+    notify(liked ? t('已取消收藏') : t('已收藏到此浏览器'))
   }
   useEffect(() => {
     if (audio.current) {
@@ -97,7 +99,7 @@ function Player({ volume }: { volume: number }) {
     const element = audio.current
     if (!element) return
     void element.play().catch((error) => {
-      if (error.name !== 'AbortError') notify('播放失败，请检查浏览器音频权限或资源')
+      if (error.name !== 'AbortError') notify(t('播放失败，请检查浏览器音频权限或资源'))
     })
   }
   function change(direction: number) {
@@ -115,7 +117,7 @@ function Player({ volume }: { volume: number }) {
       variant="glass"
       className={'widget music' + (playing ? ' playing' : '')}
       role="group"
-      aria-label="音乐播放器"
+      aria-label={t('音乐播放器')}
     >
       <audio
         ref={audio}
@@ -158,14 +160,14 @@ function Player({ volume }: { volume: number }) {
           className="icon-btn like"
           onClick={like}
           aria-pressed={liked}
-          aria-label={liked ? '取消收藏' : '收藏歌曲'}
+          aria-label={liked ? t('取消收藏') : t('收藏歌曲')}
         >
           <Heart size={19} strokeWidth={1.9} fill={liked ? 'currentColor' : 'none'} />
         </button>
       </div>
       <div className="scrub">
         <Slider
-          aria-label="播放进度"
+          aria-label={t('播放进度')}
           aria-valuetext={time(elapsed)}
           max={track.length}
           step={0.01}
@@ -181,13 +183,13 @@ function Player({ volume }: { volume: number }) {
         </div>
       </div>
       <div className="transport">
-        <button type="button" aria-label="上一首" onClick={() => change(-1)}>
+        <button type="button" aria-label={t('上一首')} onClick={() => change(-1)}>
           <TransportIcon kind="prev" />
         </button>
         <button
           type="button"
           className="play"
-          aria-label={playing ? '暂停' : '播放'}
+          aria-label={playing ? t('暂停') : t('播放')}
           onClick={() => {
             if (playing) audio.current?.pause()
             else play()
@@ -195,7 +197,7 @@ function Player({ volume }: { volume: number }) {
         >
           <TransportIcon kind={playing ? 'pause' : 'play'} />
         </button>
-        <button type="button" aria-label="下一首" onClick={() => change(1)}>
+        <button type="button" aria-label={t('下一首')} onClick={() => change(1)}>
           <TransportIcon kind="next" />
         </button>
       </div>
@@ -204,6 +206,7 @@ function Player({ volume }: { volume: number }) {
 }
 
 export function Hero() {
+  const t = useT()
   const { dark, toggle } = useContext(Theme)
   const [scene, setScene] = useState(dark ? 2 : 0)
   const [motion, setMotion] = useState(() => !matchMedia('(prefers-reduced-motion: reduce)').matches)
@@ -290,7 +293,7 @@ export function Hero() {
       <section
         ref={hero}
         className={'hero' + (expanded ? ' expanded' : '') + (!motion ? ' still' : '')}
-        aria-label="Luma UI 交互体验"
+        aria-label={t('Luma UI 交互体验')}
         tabIndex={-1}
         onPointerMove={parallax}
         onPointerLeave={(e) => {
@@ -318,30 +321,31 @@ export function Hero() {
             type="button"
             className="release"
             onClick={() => setRelease(true)}
-            aria-label={'Luma UI v' + VERSION + ' 查看版本更新'}
+            aria-label={'Luma UI v' + VERSION + t(' 查看版本更新')}
           >
             <span />
             Luma UI v{VERSION}
             <ChevronRight size={13} strokeWidth={2.1} />
           </button>
           <h1>
-            让交互，自然发生<span>。</span>
+            {t('让交互，自然发生')}
+            <span>{t.en ? '.' : '。'}</span>
           </h1>
-          <p>轻盈、细腻、可定制的开源 React 组件库</p>
+          <p>{t('轻盈、细腻、可定制的开源 React 组件库')}</p>
           <div className="hero-actions">
             <a className="action solid" href="#/docs">
-              快速开始
+              {t('快速开始')}
               <ArrowRight size={18} strokeWidth={2.1} />
             </a>
             <a className="action frost" href="#/components">
               <LayoutGrid size={17} strokeWidth={1.9} />
-              浏览组件
+              {t('浏览组件')}
             </a>
           </div>
         </div>
         <div
           className="stage"
-          aria-label="交互组件"
+          aria-label={t('交互组件')}
           ref={gallery}
           onScroll={(e) => {
             const rail = e.currentTarget
@@ -357,7 +361,7 @@ export function Hero() {
             }
           }}
         >
-          <Card variant="glass" className="widget controls" role="group" aria-label="外观与声音">
+          <Card variant="glass" className="widget controls" role="group" aria-label={t('外观与声音')}>
             <Switch
               checked={motion}
               onCheckedChange={setMotion}
@@ -368,7 +372,7 @@ export function Hero() {
                   <i className="setting-icon blue">
                     <Sparkles size={17} fill="currentColor" />
                   </i>
-                  动态效果
+                  {t('动态效果')}
                 </span>
               }
             />
@@ -382,7 +386,7 @@ export function Hero() {
                   <i className="setting-icon purple">
                     <Moon size={17} fill="currentColor" />
                   </i>
-                  深色模式
+                  {t('深色模式')}
                 </span>
               }
             />
@@ -390,19 +394,19 @@ export function Hero() {
               <button
                 className="icon-btn"
                 type="button"
-                aria-label="重置亮度"
-                title="重置亮度"
+                aria-label={t('重置亮度')}
+                title={t('重置亮度')}
                 onClick={() => setBright(76)}
               >
                 <Sun size={20} />
               </button>
-              <Slider aria-label="背景亮度" value={bright} onValueChange={setBright} />
+              <Slider aria-label={t('背景亮度')} value={bright} onValueChange={setBright} />
             </div>
             <div className="control-line">
               <button
                 className="icon-btn"
                 type="button"
-                aria-label={volume ? '静音' : '取消静音'}
+                aria-label={volume ? t('静音') : t('取消静音')}
                 onClick={() => {
                   if (volume) oldVolume.current = volume
                   setVolume(volume ? 0 : oldVolume.current)
@@ -410,34 +414,34 @@ export function Hero() {
               >
                 {volume ? <Volume2 size={19} fill="currentColor" /> : <VolumeX size={19} />}
               </button>
-              <Slider aria-label="音量" value={volume} onValueChange={setVolume} />
+              <Slider aria-label={t('音量')} value={volume} onValueChange={setVolume} />
             </div>
           </Card>
           <Player volume={volume} />
           <Card variant="glass" className="widget date">
-            <Calendar />
+            <Calendar locale={t.locale} />
           </Card>
         </div>
-        <div className="slide-dots" role="group" aria-label="展示卡片">
-          {['控制面板', '播放器', '日历'].map((name, i) => (
+        <div className="slide-dots" role="group" aria-label={t('展示卡片')}>
+          {[t('控制面板'), t('播放器'), t('日历')].map((name, i) => (
             <button
               type="button"
               key={name}
-              aria-label={'展示' + name}
+              aria-label={t('展示') + name}
               aria-pressed={slide === i}
               onClick={() => showSlide(i)}
             />
           ))}
         </div>
-        <div className="scene-dock" role="group" aria-label="场景切换">
+        <div className="scene-dock" role="group" aria-label={t('场景切换')}>
           {scenes.map((item, i) => (
             <button
               key={item.image}
               type="button"
               onClick={() => choose(i)}
-              title={item.name}
+              title={t(item.name)}
               aria-pressed={scene === i}
-              aria-label={item.name}
+              aria-label={t(item.name)}
             >
               <img src={sceneImage(item.image)} alt="" />
             </button>
@@ -446,8 +450,8 @@ export function Hero() {
           <button
             ref={expandButton}
             type="button"
-            aria-label={expanded ? '退出沉浸模式' : '沉浸体验'}
-            title={expanded ? '退出沉浸模式 · Esc' : '沉浸体验'}
+            aria-label={expanded ? t('退出沉浸模式') : t('沉浸体验')}
+            title={expanded ? t('退出沉浸模式 · Esc') : t('沉浸体验')}
             onClick={() => expand(!expanded)}
           >
             {expanded ? <Minimize2 size={17} /> : <Maximize2 size={17} />}
@@ -456,25 +460,28 @@ export function Hero() {
       </section>
       <Dialog
         open={release}
+        closeLabel={t('关闭')}
         onOpenChange={setRelease}
         title={'Luma UI v' + VERSION}
-        description="动效组件与页面案例"
+        description={t('动效组件与页面案例')}
       >
         <ul className="release-list">
-          <li>{catalog.length} 个 React 组件，带有类型声明和独立样式表。</li>
+          <li>
+            {catalog.length} {t('个 React 组件，带有类型声明和独立样式表。')}
+          </li>
           <li>
             <a className="text-link" href="#/components?group=new">
-              新增 {additions.size} 个组件
+              {t.en ? additions.size + ' new components' : `新增 ${additions.size} 个组件`}
             </a>
-            ，支持拖动、翻转、缩放和数字滚动。
+            {t('，支持拖动、翻转、缩放和数字滚动。')}
           </li>
           <li>
             <a className="text-link" href="#/examples">
-              4 个完整页面案例
+              {t('4 个完整页面案例')}
             </a>
-            ，涵盖购物、修图、运动和专注。
+            {t('，涵盖购物、修图、运动和专注。')}
           </li>
-          <li>配套 Luma UI Skill 可随源码一起下载。</li>
+          <li>{t('配套 Luma UI Skill 可随源码一起下载。')}</li>
         </ul>
       </Dialog>
     </>

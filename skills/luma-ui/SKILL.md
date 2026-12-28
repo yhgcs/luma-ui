@@ -1,9 +1,11 @@
 ---
 name: luma-ui
-description: 用 Luma UI（luma-kit-react）搭建、迁移和检验 React 界面，包括动效控件、数据图表、主题、完整页面和独立案例工程。用于明确提到 Luma UI、$luma-ui、luma-kit-react 或已使用该依赖的项目。支持从 Aural 耳机商店、Lenso 调色台、Pulse 运动看板和 Still 专注播放器开始。避免用于无关的 UI 请求或同名视频工具。
+description: Build, migrate and test React interfaces with Luma UI (luma-kit-react), including motion, charts, themes and four standalone apps. Use when Luma UI or its package is named or already installed. 用 Luma UI（luma-kit-react）搭建、迁移和检验 React 界面，包括动效控件、数据图表、主题、完整页面和独立案例工程。用于明确提到 Luma UI、$luma-ui、luma-kit-react 或已使用该依赖的项目。支持从 Aural 耳机商店、Lenso 调色台、Pulse 运动看板和 Still 专注播放器开始。避免用于无关的 UI 请求或同名视频工具。
 ---
 
 # Luma UI
+
+[English integration guide](references/guide.en.md) · [Components](references/components.en.md) · [Motion](references/motion.en.md) · [App templates](references/pages.en.md)
 
 [npm 包](https://www.npmjs.com/package/luma-kit-react) · [在线组件与参数](https://yhgcs.github.io/luma-ui/#/components) · [完整应用](https://yhgcs.github.io/luma-ui/#/examples) · [安装与更新](https://yhgcs.github.io/luma-ui/#/skill) · [源码](https://github.com/yhgcs/luma-ui)
 
@@ -23,6 +25,8 @@ description: 用 Luma UI（luma-kit-react）搭建、迁移和检验 React 界�
 5. 从 `luma-kit-react` 命名导入，在框架允许的全局样式入口引入一次 `luma-kit-react/style.css`。使用状态与事件的 React Server Components 项目需要客户端边界。保留宿主路由、国际化、表单验证与数据请求。
 
 ## 组合与定制
+
+- 按宿主项目的国际化方式提供文案、日期、数字和读屏标签。切换语言时保留业务标识、表单值和用户输入。官网使用 `?lang=zh` 与 `?lang=en` 选择语言，下载的四个项目内置语言切换。
 
 - 按 [组件与主题参考](references/components.md) 选用真实导出。需要联动开关、滑块、对话框、异步保存与错误处理时看 [通知设置示例](references/NotificationSettings.tsx)。缺少的业务组件可用语义 HTML 和现有原语组合，避免虚构导入。
 - 交互状态保留一个来源。受控组件读当前值并响应回调，非受控组件只传初始值。迁移时保留提交、取消、异常、禁用与恢复焦点行为。将模拟数据和真实保存区分开。

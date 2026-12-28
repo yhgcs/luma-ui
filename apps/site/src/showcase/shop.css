@@ -395,12 +395,12 @@
   font-size: 16px;
   letter-spacing: -0.03em;
 }
-.au-line button[aria-label^='移除'] {
+.au-line .au-remove {
   color: var(--lu-muted);
   width: 32px;
   height: 32px;
 }
-.au-line button[aria-label^='移除']:hover {
+.au-line .au-remove:hover {
   color: var(--lu-danger);
 }
 .au-delivery {

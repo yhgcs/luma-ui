@@ -1,0 +1,59 @@
+# Luma UI
+
+[简体中文](README.md) · [Components](https://yhgcs.github.io/luma-ui/?lang=en#/components) · [Examples](https://yhgcs.github.io/luma-ui/?lang=en#/examples) · [Guide](https://yhgcs.github.io/luma-ui/?lang=en#/docs) · [GitHub](https://github.com/yhgcs/luma-ui)
+
+40 React components with TypeScript declarations, ESM exports, CSS custom properties, dark mode and reduced motion support. The only runtime peers are React and React DOM, versions 18.2–18.x or 19.x.
+
+## Usage
+
+```sh
+npm install luma-kit-react
+```
+
+Load the stylesheet once in your framework's global entry. Put components with state or event handlers inside a client boundary.
+
+```tsx
+'use client'
+
+import { useState } from 'react'
+import { Button, Card, Switch } from 'luma-kit-react'
+import 'luma-kit-react/style.css'
+
+export default function Settings() {
+  const [enabled, setEnabled] = useState(true)
+  return (
+    <Card style={{ display: 'grid', gap: 20 }}>
+      <Switch label="Allow alerts" checked={enabled} onCheckedChange={setEnabled} />
+      <Button variant="solid" onClick={() => setEnabled(true)}>
+        Restore defaults
+      </Button>
+    </Card>
+  )
+}
+```
+
+Set `data-luma-theme="dark"` on the root or a container. The default theme is light. Styles use the `luma` cascade layer. Override `--lu-radius`, `--lu-accent`, `--lu-accent-ink` and `--lu-on-accent` locally.
+
+## Exports
+
+| Group                | Components                                                                       |
+| -------------------- | -------------------------------------------------------------------------------- |
+| Basics               | Button, Badge, Avatar, Card                                                      |
+| Forms                | Input, Textarea, Select, Checkbox, Switch, Slider, Stepper                       |
+| Navigation           | Segmented, Tabs, Dock, Steps, ActionMenu                                         |
+| Motion               | MagneticButton, TiltCard, FlipCard, Reaction, TextReveal, CardStack              |
+| Interactive controls | Dial, RangeSlider, ColorSwatch, Rating, ImageCompare, Waveform                   |
+| Data display         | Calendar, Accordion, Progress, RollingNumber, ActivityRings, TrendChart, Heatmap |
+| Feedback             | Dialog, Toast, Tooltip, Spinner, Sheet                                           |
+
+Each component has a named props type such as `ButtonProps`. Dialog and Sheet use the native `<dialog>` element. Glass surfaces fall back to a solid fill when backdrop blur is unavailable.
+
+## Interaction and accessibility
+
+Motion respects `prefers-reduced-motion`. Give charts, waveforms and dials descriptive labels and units. Keep keyboard focus visible. Interactions use native pointer events, CSS and browser animation APIs. Waveform takes samples and progress while the parent controls playback. ImageCompare takes two layers, including images or canvases.
+
+## Codex Skill
+
+[Install the optional Skill](https://yhgcs.github.io/luma-ui/?lang=en#/skill) separately for reference material and four standalone React templates. Installing the library leaves your skills directory untouched.
+
+[MIT License](https://github.com/yhgcs/luma-ui/blob/main/LICENSE)

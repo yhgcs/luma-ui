@@ -1,3 +1,4 @@
+import { english } from './locales/messages'
 export const groups = ['基础', '动效', '表单', '导航', '数据展示', '图表', '反馈'] as const
 export type Group = (typeof groups)[number]
 const definitions = [
@@ -87,4 +88,6 @@ export const catalog = definitions.map(([name, cn, group, description]) => ({
 }))
 export type Entry = (typeof catalog)[number]
 export const matches = (item: Entry, q: string) =>
-  [item.name, item.cn, item.group].some((s) => s.toLowerCase().includes(q.trim().toLowerCase()))
+  [item.name, item.cn, item.group, english(item.cn), english(item.group)].some((s) =>
+    s.toLowerCase().includes(q.trim().toLowerCase()),
+  )

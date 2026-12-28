@@ -1,24 +1,27 @@
+import { useT } from '../i18n'
 import { useState } from 'react'
 import { Button, Sheet, Slider, Switch } from 'luma-kit-react'
 import type { Settings } from '../controls'
 
 export default function SheetExample(settings: Settings<'Sheet'>) {
+  const t = useT()
   const [open, setOpen] = useState(false)
   const [blur, setBlur] = useState(32)
   const [vivid, setVivid] = useState(true)
   return (
     <>
       <Button variant="solid" pill onClick={() => setOpen(true)}>
-        打开外观设置
+        {t('打开外观设置')}
       </Button>
       <Sheet
-        title="调整壁纸"
+        closeLabel={t('关闭面板')}
+        title={t('调整壁纸')}
         open={open}
         onOpenChange={setOpen}
         {...settings}
         footer={
           <Button pill onClick={() => setOpen(false)}>
-            完成
+            {t('完成')}
           </Button>
         }
       >
@@ -33,10 +36,10 @@ export default function SheetExample(settings: Settings<'Sheet'>) {
               }}
             />
           </div>
-          <Switch label="鲜艳模式" checked={vivid} onCheckedChange={setVivid} />
+          <Switch label={t('鲜艳模式')} checked={vivid} onCheckedChange={setVivid} />
           <div>
-            模糊程度　{blur}px
-            <Slider aria-label="模糊程度" value={blur} onValueChange={setBlur} max={60} />
+            {t('模糊程度')}　{blur}px
+            <Slider aria-label={t('模糊程度')} value={blur} onValueChange={setBlur} max={60} />
           </div>
         </div>
       </Sheet>

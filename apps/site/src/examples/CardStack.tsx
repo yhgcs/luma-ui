@@ -1,16 +1,19 @@
+import { useT } from '../i18n'
 import { CardStack } from 'luma-kit-react'
 import type { Settings } from '../controls'
 
 export default function CardStackExample(settings: Settings<'CardStack'>) {
+  const t = useT()
   const scenes = [
-    ['沙丘', 'DUNES', '#fbcb94', '#d3783e', '#6c3223'],
-    ['深海', 'OCEAN', '#9de6fb', '#24749c', '#123750'],
-    ['松林', 'FOREST', '#e2ebb8', '#749865', '#194b3a'],
+    [t('沙丘'), 'DUNES', '#fbcb94', '#d3783e', '#6c3223'],
+    [t('深海'), 'OCEAN', '#9de6fb', '#24749c', '#123750'],
+    [t('松林'), 'FOREST', '#e2ebb8', '#749865', '#194b3a'],
   ]
   return (
     <div style={{ width: 232, maxWidth: '100%' }}>
       <CardStack
-        label="自然风光"
+        labels={{ previous: t('上一张'), next: t('下一张') }}
+        label={t('自然风光')}
         defaultIndex={settings.defaultIndex}
         items={scenes.map(([name, region, sky, hill, land]) => ({
           id: region,

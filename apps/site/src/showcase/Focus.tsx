@@ -1,3 +1,4 @@
+import { useCopy } from './copy'
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import {
   Button,
@@ -96,6 +97,7 @@ function Vinyl({ cover, playing }: { cover: string; playing: boolean }) {
 }
 
 export default function Focus() {
+  const copy = useCopy()
   const [trackIndex, choose] = useState(0)
   const [playing, started] = useState(false)
   const [time, progress] = useState(0)
@@ -157,7 +159,7 @@ export default function Focus() {
     const player = audio.current
     if (!player) return
     void player.play().catch((e) => {
-      if (e.name !== 'AbortError') notify('播放失败，请检查浏览器音频权限')
+      if (e.name !== 'AbortError') notify(copy('播放失败，请检查浏览器音频权限'))
     })
   }
   function playPause() {
@@ -240,11 +242,11 @@ export default function Focus() {
           </h1>
           <div className="st-top-tools">
             <div className="st-level">
-              <button onClick={silence} aria-label={muted || !volume ? '取消静音' : '静音'}>
+              <button onClick={silence} aria-label={muted || !volume ? copy('取消静音') : copy('静音')}>
                 {muted || !volume ? <VolumeX size={18} /> : <Volume2 size={18} />}
               </button>
               <Slider
-                aria-label="播放音量"
+                aria-label={copy('播放音量')}
                 value={muted ? 0 : volume}
                 onValueChange={(n) => {
                   adjust(n)
@@ -254,18 +256,18 @@ export default function Focus() {
             </div>
             <button className="st-log" onClick={() => show(true)}>
               <History size={17} />
-              <span>今日专注</span> {totalMinutes} 分钟
+              <span>{copy('今日专注')}</span> {totalMinutes} {copy('分钟')}
             </button>
           </div>
         </header>
 
         <div className="st-space">
-          <section className="st-music" aria-label="黑胶播放器">
+          <section className="st-music" aria-label={copy('黑胶播放器')}>
             <Vinyl cover={track.cover} playing={playing} />
             <div className="st-player">
               <div className="st-title">
                 <Reaction
-                  label="收藏曲目"
+                  label={copy('收藏曲目')}
                   active={liked}
                   onActiveChange={(on) =>
                     like(on ? [...likes, track.audio] : likes.filter((id) => id !== track.audio))
@@ -273,7 +275,7 @@ export default function Focus() {
                 />
                 <div key={track.audio}>
                   <h2>{track.title}</h2>
-                  <p>{track.name} · Still Sessions</p>
+                  <p>{copy(track.name)} · Still Sessions</p>
                 </div>
                 <button
                   className="st-queue"
@@ -281,7 +283,7 @@ export default function Focus() {
                     filter(false)
                     list(true)
                   }}
-                  aria-label="打开播放列表"
+                  aria-label={copy('打开播放列表')}
                 >
                   <ListMusic size={22} />
                 </button>
@@ -291,7 +293,7 @@ export default function Focus() {
                 <Waveform
                   height={43}
                   samples={track.wave}
-                  label="播放进度"
+                  label={copy('播放进度')}
                   value={time}
                   step={0.1}
                   max={length}
@@ -306,12 +308,12 @@ export default function Focus() {
                 <span>{secondsLabel(length)}</span>
               </div>
               <div className="st-transport">
-                <button aria-label="上一首" onClick={() => next(trackIndex - 1)}>
+                <button aria-label={copy('上一首')} onClick={() => next(trackIndex - 1)}>
                   <SkipBack fill="currentColor" size={21} />
                 </button>
                 <button
                   className="st-play"
-                  aria-label={playing ? '暂停音乐' : '播放音乐'}
+                  aria-label={playing ? copy('暂停音乐') : copy('播放音乐')}
                   onClick={playPause}
                 >
                   {playing ? (
@@ -320,30 +322,30 @@ export default function Focus() {
                     <Play fill="currentColor" size={22} />
                   )}
                 </button>
-                <button aria-label="下一首" onClick={() => next(trackIndex + 1)}>
+                <button aria-label={copy('下一首')} onClick={() => next(trackIndex + 1)}>
                   <SkipForward fill="currentColor" size={21} />
                 </button>
               </div>
             </div>
           </section>
 
-          <section className="st-time" aria-label="专注计时">
+          <section className="st-time" aria-label={copy('专注计时')}>
             <div className="st-mode">
               <Timer size={19} />
               <span>
                 {running
-                  ? '专注中'
+                  ? copy('专注中')
                   : !remaining
-                    ? '本轮已完成'
+                    ? copy('本轮已完成')
                     : clock.remaining < clock.duration * 1000
-                      ? '计时已暂停'
-                      : '专注计时'}
+                      ? copy('计时已暂停')
+                      : copy('专注计时')}
               </span>
             </div>
             <div
               className="st-count"
               role="timer"
-              aria-label={Math.floor(remaining / 60) + ' 分 ' + (remaining % 60) + ' 秒'}
+              aria-label={Math.floor(remaining / 60) + copy(' 分 ') + (remaining % 60) + copy(' 秒')}
             >
               <RollingNumber value={Math.floor(remaining / 60)} minDigits={2} />
               <span aria-hidden="true">:</span>
@@ -354,12 +356,12 @@ export default function Focus() {
             </div>
             <div className="st-options">
               <Segmented
-                label="专注时长"
+                label={copy('专注时长')}
                 value={mode}
                 options={(mode === 'custom'
-                  ? [...options, { label: clock.duration / 60 + ' 分', value: 'custom' }]
+                  ? [...options, { label: clock.duration / 60 + copy(' 分'), value: 'custom' }]
                   : options
-                ).map((o) => ({ ...o, disabled: running && o.value !== mode }))}
+                ).map((o) => ({ ...o, label: copy(o.label), disabled: running && o.value !== mode }))}
                 onValueChange={setDuration}
               />
               <button
@@ -367,9 +369,9 @@ export default function Focus() {
                 aria-pressed={mode === 'custom'}
                 className="st-custom"
                 onClick={editMinutes}
-                aria-label={mode === 'custom' ? '调整自定义时长' : '自定义时长'}
+                aria-label={mode === 'custom' ? copy('调整自定义时长') : copy('自定义时长')}
               >
-                {mode === 'custom' ? '调整' : '自定义'}
+                {mode === 'custom' ? copy('调整') : copy('自定义')}
               </button>
             </div>
             <div className="st-start">
@@ -380,19 +382,19 @@ export default function Focus() {
                   <Play size={17} fill="currentColor" />
                 )}
                 {running
-                  ? '暂停专注'
+                  ? copy('暂停专注')
                   : !remaining
-                    ? '再来一轮'
+                    ? copy('再来一轮')
                     : clock.remaining < clock.duration * 1000
-                      ? '继续专注'
-                      : '开始专注'}
+                      ? copy('继续专注')
+                      : copy('开始专注')}
               </Button>
-              <button aria-label="重置计时" onClick={() => reset()}>
+              <button aria-label={copy('重置计时')} onClick={() => reset()}>
                 <RotateCcw size={20} />
               </button>
             </div>
             <Switch
-              label="音乐跟随计时"
+              label={copy('音乐跟随计时')}
               size="sm"
               checked={linked}
               onCheckedChange={(value) => {
@@ -405,36 +407,38 @@ export default function Focus() {
       </div>
 
       <Dialog
-        title="自定义专注时长"
-        description="拖动旋钮或按方向键调节，范围 1 到 90 分钟。"
+        closeLabel={copy('关闭')}
+        title={copy('自定义专注时长')}
+        description={copy('拖动旋钮或按方向键调节，范围 1 到 90 分钟。')}
         open={custom}
         onOpenChange={tune}
         footer={
           <Button variant="solid" pill onClick={saveMinutes}>
-            设为 {minutes} 分钟
+            {copy('设为')} {minutes} {copy('分钟')}
           </Button>
         }
       >
         <div className="st-dial">
           <Dial
-            label="分钟数"
+            label={copy('分钟数')}
             value={minutes}
             min={1}
             max={90}
             onValueChange={dial}
             size={203}
-            formatValue={(n) => n + ' 分'}
+            formatValue={(n) => n + copy(' 分')}
           />
         </div>
       </Dialog>
       <Dialog
-        title={clock.duration === 10 ? '体验完成' : '完成了一轮专注'}
+        closeLabel={copy('关闭')}
+        title={clock.duration === 10 ? copy('体验完成') : copy('完成了一轮专注')}
         open={done}
         onOpenChange={finish}
         description={
           clock.duration === 10
-            ? '10 秒体验已记入历史，不累计专注分钟数。'
-            : '刚刚专注了 ' + clock.duration / 60 + ' 分钟，休息一下吧。'
+            ? copy('10 秒体验已记入历史，不累计专注分钟数。')
+            : copy('刚刚专注了 ') + clock.duration / 60 + copy(' 分钟，休息一下吧。')
         }
         footer={
           <Button
@@ -446,21 +450,21 @@ export default function Focus() {
             }}
           >
             <Check size={17} />
-            完成
+            {copy('完成')}
           </Button>
         }
       />
-      <Sheet title="播放列表" open={queue} onOpenChange={list}>
+      <Sheet closeLabel={copy('关闭面板')} title={copy('播放列表')} open={queue} onOpenChange={list}>
         <Segmented
-          label="筛选曲目"
+          label={copy('筛选曲目')}
           stretch
           value={favoriteOnly ? 'likes' : 'all'}
           options={[
-            { label: '全部曲目', value: 'all' },
+            { label: copy('全部曲目'), value: 'all' },
             {
               label: (
                 <>
-                  <Heart size={15} /> 已收藏
+                  <Heart size={15} /> {copy('已收藏')}
                 </>
               ),
               value: 'likes',
@@ -482,18 +486,21 @@ export default function Focus() {
               <img src={sceneImage(t.cover)} alt="" />
               <span>
                 <b>{t.title}</b>
-                <small>{t.name}</small>
+                <small>{copy(t.name)}</small>
               </span>
               {t === track && (playing ? <AudioLines size={20} /> : <Equal size={18} />)}
               {secondsLabel(t.length)}
             </button>
           ))}
-          {!available.length && <p>在播放器中点亮爱心，喜欢的曲目就会出现在这里。</p>}
+          {!available.length && <p>{copy('在播放器中点亮爱心，喜欢的曲目就会出现在这里。')}</p>}
         </div>
       </Sheet>
       <Sheet
-        title="专注记录"
-        description={`今天已专注 ${totalMinutes} 分钟。仅在此浏览器保留最近 100 次记录。`}
+        closeLabel={copy('关闭面板')}
+        title={copy('专注记录')}
+        description={
+          copy('今天已专注 ') + totalMinutes + copy(' 分钟。仅在此浏览器保留最近 100 次记录。')
+        }
         open={history}
         onOpenChange={show}
       >
@@ -502,17 +509,17 @@ export default function Focus() {
             <div key={s.at}>
               <Clock3 size={18} />
               <span>
-                {new Date(s.at).toLocaleString('zh-CN', {
+                {new Date(s.at).toLocaleString(copy.locale, {
                   month: 'long',
                   day: 'numeric',
                   hour: '2-digit',
                   minute: '2-digit',
                 })}
               </span>
-              <b>{s.duration === 10 ? '10 秒体验' : s.duration / 60 + ' 分钟'}</b>
+              <b>{s.duration === 10 ? copy('10 秒体验') : s.duration / 60 + copy(' 分钟')}</b>
             </div>
           ))}
-          {!sessions.length && <p>完成一次专注后，记录会显示在这里。</p>}
+          {!sessions.length && <p>{copy('完成一次专注后，记录会显示在这里。')}</p>}
         </div>
       </Sheet>
     </div>

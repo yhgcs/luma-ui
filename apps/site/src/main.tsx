@@ -1,3 +1,4 @@
+import { useT, LanguageProvider } from './i18n'
 import './base.css'
 import 'luma-kit-react/style.css'
 import { StrictMode, type ReactNode, useEffect, useLayoutEffect, useRef, useState } from 'react'
@@ -20,6 +21,7 @@ function path() {
 }
 // An asynchronous action in one example must not send feedback into a different application.
 function PageNotices({ children, theme }: { children: ReactNode; theme?: 'light' | 'dark' }) {
+  const t = useT()
   const [notice, notify] = useState({ text: '', count: 0 })
   return (
     <Notice.Provider value={(text) => notify((n) => ({ text, count: n.count + 1 }))}>
@@ -27,6 +29,7 @@ function PageNotices({ children, theme }: { children: ReactNode; theme?: 'light'
       {notice.text && (
         <div data-luma-theme={theme}>
           <Toast
+            closeLabel={t('关闭提示')}
             key={notice.count}
             open
             onOpenChange={() => notify((n) => ({ ...n, text: '' }))}
@@ -41,6 +44,7 @@ function PageNotices({ children, theme }: { children: ReactNode; theme?: 'light'
 }
 
 function App() {
+  const t = useT()
   const [hash, setRoute] = useState(path)
   const [segment, query = ''] = hash.split('?')
   const route = segment.replace(/\/$/, '')
@@ -70,15 +74,17 @@ function App() {
   }, [dark, example])
   useLayoutEffect(() => {
     const title =
-      example?.name ??
+      (example ? t(example.name) : undefined) ??
       entry?.name ??
       (
-        { components: '组件', examples: '页面案例', docs: '快速开始', skill: 'AI Skill' } as Record<
-          string,
-          string
-        >
+        {
+          components: t('组件'),
+          examples: t('页面案例'),
+          docs: t('快速开始'),
+          skill: 'AI Skill',
+        } as Record<string, string>
       )[route]
-    document.title = title ? title + ' · Luma UI' : 'Luma UI · 开源 React 组件库'
+    document.title = title ? title + ' · Luma UI' : t('Luma UI · 开源 React 组件库')
     if (route === 'components' && previousRoute.current.split('?')[0] === route) {
       previousRoute.current = hash
       return
@@ -97,7 +103,7 @@ function App() {
       if (returning) returning.scrollIntoView({ block: 'nearest', behavior: 'instant' })
       previousRoute.current = hash
     }
-  }, [hash, route, entry, example])
+  }, [hash, route, entry, example, t])
   return (
     <Theme.Provider value={{ dark, toggle: () => setDark((d) => !d) }}>
       <PageNotices key={example?.id} theme={example?.theme}>
@@ -106,7 +112,7 @@ function App() {
           className="skip-link"
           onClick={() => document.querySelector('main')?.focus()}
         >
-          跳到主要内容
+          {t('跳到主要内容')}
         </button>
         {!example && <Header route={route} />}
         <main tabIndex={-1}>
@@ -132,10 +138,10 @@ function App() {
             <Overview />
           ) : (
             <div className="no-result">
-              <h1>页面未找到</h1>
-              <p>可以返回组件目录继续浏览。</p>
+              <h1>{t('页面未找到')}</h1>
+              <p>{t('可以返回组件目录继续浏览。')}</p>
               <a className="action solid" href="#/components">
-                浏览组件
+                {t('浏览组件')}
               </a>
             </div>
           )}
@@ -148,6 +154,8 @@ function App() {
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    <LanguageProvider>
+      <App />
+    </LanguageProvider>
   </StrictMode>,
 )

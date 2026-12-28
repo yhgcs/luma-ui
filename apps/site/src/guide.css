@@ -91,6 +91,27 @@
   background-image: radial-gradient(var(--lu-line) 0.8px, transparent 1px);
   background-size: 15px 15px;
 }
+.locale-demo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 22px;
+  background: var(--lu-soft);
+  padding: 26px 12px;
+  border-radius: 20px;
+}
+.locale-demo > div[lang] {
+  min-width: 0;
+  width: min(314px, 100%);
+  background: var(--lu-panel);
+  border-radius: 18px;
+  box-shadow: var(--lu-lift);
+  padding: 18px clamp(10px, 4vw, 18px);
+}
+.locale-demo .lu-calendar {
+  --lu-day: clamp(26px, 7.9vw, 35px);
+  max-width: 100%;
+}
 .starter-preview .lu-switch {
   gap: 22px;
 }

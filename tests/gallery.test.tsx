@@ -7,6 +7,7 @@ import * as ui from 'luma-kit-react'
 import { controls, defaults, type Values, type Setting } from '../apps/site/src/controls'
 import { catalog } from '../apps/site/src/catalog'
 import { Example, exampleCode } from '../apps/site/src/Example'
+import { english } from '../apps/site/src/locales/messages'
 import { api } from '../apps/site/src/api'
 import { cases } from '../apps/site/src/showcase/cases'
 
@@ -32,6 +33,31 @@ describe('官网示例', () => {
       expect(api[item.name].rows.length).toBeGreaterThan(0)
       expect(reference).toContain(item.name)
     }
+  })
+  it('localizes metadata, prop descriptions, controls and standalone snippets for every component', () => {
+    function expectEnglish(copy: string) {
+      expect(english(copy), copy).not.toMatch(/\p{Script=Han}/u)
+    }
+    for (const c of cases) {
+      expectEnglish(c.name)
+      expectEnglish(c.description)
+    }
+    for (const item of catalog) {
+      for (const value of [item.cn, item.description, item.group, api[item.name].tip])
+        expectEnglish(value)
+      for (const [, , description] of api[item.name].rows) expectEnglish(description)
+      for (const control of Object.values<Setting>(controls[item.name])) {
+        expectEnglish(control.label)
+        for (const option of control.options ?? []) expectEnglish(option.label)
+      }
+      const code = exampleCode(item.name, defaults(item.name, true), true)
+      expect(code, item.name).not.toMatch(/\p{Script=Han}|useT\(|\.\.\/i18n|\bt\('/u)
+    }
+  })
+  it('keeps typed text as data even when it looks like a translation call', () => {
+    const text = `t('保存') " \n${String.fromCharCode(96)} / 标签`
+    const code = exampleCode('Input', { ...defaults('Input', true), label: text }, true)
+    expect(code).toContain(JSON.stringify(text))
   })
   it.each(cases)(
     'links every public UI import from $brand to its component page',
@@ -73,9 +99,19 @@ describe('官网示例', () => {
     const root = resolve(external || '.')
     const virtual = new Map<string, string>()
     for (const item of catalog) {
-      for (const [i, settings] of [defaults(item.name), alternatives(item.name)].entries()) {
-        virtual.set(join(root, item.name + i + '.tsx'), exampleCode(item.name, settings))
+      for (const en of [false, true]) {
+        for (const [i, settings] of [defaults(item.name, en), alternatives(item.name)].entries()) {
+          virtual.set(
+            join(root, item.name + (en ? 'En' : 'Zh') + i + '.tsx'),
+            exampleCode(item.name, settings, en),
+          )
+        }
       }
+    }
+    for (const lang of ['', '.en']) {
+      const snippet = readFileSync('README' + lang + '.md', 'utf8').match(/```tsx\n([\s\S]+?)```/)?.[1]
+      expect(snippet).toBeTruthy()
+      virtual.set(join(root, 'Readme' + lang + '.tsx'), snippet!)
     }
     for (const file of [
       'apps/site/src/Starter.tsx',

@@ -1,5 +1,7 @@
 # 从完整页面开始
 
+[English](pages.en.md) · [在线案例](https://yhgcs.github.io/luma-ui/?lang=zh#/examples)
+
 ## 新建独立应用
 
 在工作区选一个新目录。官网 Skill 压缩包内已有组件和素材。若直接使用源码库中的脚本，先在仓库根目录运行 `npm ci` 和 `npm run bundle`。
@@ -15,6 +17,8 @@ npm run dev
 ```
 
 示例适用于通过 skills 命令全局安装或放在 Codex 目录中的 Skill。若只在项目内安装，按实际路径调整 `skill`，例如 `.agents/skills/luma-ui`。脚本只创建新目录，包含 Vite 入口、TypeScript 配置、依赖声明、样式、对应素材和 `vendor/` 下的本地组件包。框架与构建依赖仍需 npm 缓存或网络。生成后按用户需要改动功能和文案，交付时提供可操作的预览地址。
+
+独立项目右上角可切换中英文。四个案例共用 `copy.ts`，从 `src/shared.ts` 接收当前语言。切换时保留表单值和已有记录。
 
 ## 在已有工程里复用
 
