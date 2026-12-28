@@ -21,6 +21,8 @@ import {
   CopyButton,
   UI_INSTALL,
   NPM,
+  MIRROR_ORIGIN,
+  MIRROR_INSTALL,
   SKILL_INSTALL,
   SKILL_UPDATE,
   GITHUB,
@@ -413,6 +415,12 @@ export function SkillPage() {
   const t = useT()
   const [task, setTask] = useState('motion')
   const [mode, setMode] = useState('install')
+  const [source, setSource] = useState(() =>
+    typeof location !== 'undefined' && location.origin === MIRROR_ORIGIN ? 'mirror' : 'pages',
+  )
+  const mirror = source === 'mirror'
+  const install = mirror ? MIRROR_INSTALL : SKILL_INSTALL
+  const update = mirror ? MIRROR_INSTALL + ' --update' : SKILL_UPDATE
   const [template, pick] = useState<string>(cases[0].id)
   const current = cases.find((c) => c.id === template)!
   const projectPrompt = t.en
@@ -444,7 +452,7 @@ npm run dev`
             {t('或从十三个完整的页面案例开始。')}
           </p>
           <div className="skill-actions">
-            <CopyButton label={t('复制安装命令')} code={SKILL_INSTALL} primary />
+            <CopyButton label={t('复制安装命令')} code={install} primary />
             <a className="text-link" {...download('skill')}>
               <Download size={16} /> {t('下载 ZIP')}
             </a>
@@ -487,14 +495,33 @@ npm run dev`
             size="sm"
           />
         </div>
+        <div className="skill-source">
+          <span>{t('安装来源')}</span>
+          <Segmented
+            label={t('安装来源')}
+            options={[
+              { label: 'GitHub Pages', value: 'pages' },
+              { label: t('镜像直装'), value: 'mirror' },
+            ]}
+            value={source}
+            onValueChange={setSource}
+            size="sm"
+          />
+        </div>
         <p aria-live="polite">
-          {mode === 'install'
-            ? t('运行一条命令，装好 Skill、组件包和十三个页面模板。如果已安装过，请选择「更新版本」。')
-            : t(
-                '适用于通过 skills 命令安装的版本。若修改过本地文件，请先备份，再按终端提示更新 Luma UI。',
-              )}
+          {mirror
+            ? mode === 'install'
+              ? t(
+                  '从 vipdev.top 直接安装到 Codex，包含组件包与十三个模板。已用 skills 命令安装过的用户请选择 GitHub Pages 更新。',
+                )
+              : t('升级直装版前，安装器会将原目录移到 skill-backups。请先保存需要合并的本地修改。')
+            : mode === 'install'
+              ? t('运行一条命令，装好 Skill、组件包和十三个页面模板。如果已安装过，请选择「更新版本」。')
+              : t(
+                  '适用于通过 skills 命令安装的版本。若修改过本地文件，请先备份，再按终端提示更新 Luma UI。',
+                )}
         </p>
-        <Code mini title="Shell" code={mode === 'update' ? SKILL_UPDATE : SKILL_INSTALL} />
+        <Code mini title="Shell" code={mode === 'update' ? update : install} />
         <p>
           {t('安装完成后，在 Codex 新会话输入')} <code>$luma-ui</code> {t('和你的需求。')}
         </p>
@@ -503,6 +530,11 @@ npm run dev`
           <p>
             {t('标准安装会把文件写入')} <code>~/.agents/skills/luma-ui</code>
             {t('。安装器从官网读取索引并验证压缩包摘要。请只选择一种安装方式，避免重复加载。')}
+          </p>
+          <p>
+            {t('镜像直装会把文件写入')} <code>$CODEX_HOME/skills/luma-ui</code>
+            {t('，默认路径为')} <code>~/.codex/skills/luma-ui</code>
+            {t.en ? '.' : '。'}
           </p>
           <p>
             {t('离线安装可将')}{' '}

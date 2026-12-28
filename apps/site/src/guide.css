@@ -400,6 +400,14 @@
   gap: 18px;
   flex-wrap: wrap;
 }
+.skill-source {
+  display: flex;
+  align-items: center;
+  gap: 10px 16px;
+  flex-wrap: wrap;
+  color: var(--lu-muted);
+  font-size: 14px;
+}
 .install-skill summary {
   cursor: pointer;
   color: var(--lu-accent-ink);

@@ -236,6 +236,12 @@ export default function Observatory() {
 npx -y skills@1.12.2 add https://yhgcs.github.io/luma-ui/ -g -a codex -y
 ```
 
+访问 GitHub 不便时，可以改用[镜像直装](https://vipdev.top/luma-ui/?lang=zh#/skill)。两种安装方式选一个即可。
+
+```sh
+npx -y https://vipdev.top/luma-ui/downloads/luma-ui-skill-0.4.0.tgz
+```
+
 打开一个新的 Codex 会话，试试这个需求。
 
 > 用 $luma-ui 从 Ridge 模板做一个山径计划页。保留地图、海拔曲线和时间联动，加上对比两条路线的视图。用示例数据跑起来，检查键盘和手机布局。

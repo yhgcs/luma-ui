@@ -227,6 +227,15 @@ test('Skill install and update commands work at narrow widths', async ({
   await expect(section.locator('.copy')).toHaveAccessibleName('已复制')
   if (browserName === 'chromium')
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(update)
+  const direct = 'npx -y https://vipdev.top/luma-ui/downloads/luma-ui-skill-' + version + '.tgz'
+  await section.getByRole('radio', { name: '镜像直装' }).click()
+  await expect(section.locator('pre')).toHaveText(direct + ' --update')
+  await section.getByRole('radio', { name: '首次安装' }).click()
+  await expect(section.locator('pre')).toHaveText(direct)
+  await page.getByRole('button', { name: '复制安装命令' }).click()
+  await expect(page.locator('.skill-copy .copy')).toHaveAccessibleName('已复制')
+  if (browserName === 'chromium')
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(direct)
   await section.getByText('安装路径和离线安装').click()
   await expect(section.getByRole('link', { name: 'Skill ZIP' })).toHaveAttribute(
     'download',

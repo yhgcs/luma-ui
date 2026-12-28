@@ -147,11 +147,18 @@ def activate(site, staged, url, before, after):
         raise
 
 
-def prepare(site, work, payload, version, url):
+def prepare(site, work, payload, version, url, discovery_url=""):
     staged = work / "swap"
     staged.mkdir(mode=0o755)
     unpack(payload, staged)
     require(set(verify(staged, version)) == set(regular_files(staged)), "Extra downloads")
+    if discovery_url:
+        require(re.fullmatch(r"https://[\w.-]+/(?:[\w-]+/)*" + re.escape(SKILL), discovery_url),
+                "Invalid HTTPS discovery URL")
+        index = staged / INDEX
+        data = json.loads(index.read_text())
+        data["skills"][0]["url"] = discovery_url
+        index.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     before = manifest(site)
     require("index.html" in before, "No previous site to restore")
     for name in before:
@@ -171,7 +178,7 @@ def prepare(site, work, payload, version, url):
     return before, after
 
 
-def main(action, site_path, backup_path, url, version, ref):
+def main(action, site_path, backup_path, url, version, ref, discovery_url=""):
     os.umask(0o022)
     site, backup = Path(site_path), Path(backup_path)
     require(site.is_absolute() and site.resolve() == site and site.name == "luma-ui"
@@ -204,7 +211,7 @@ def main(action, site_path, backup_path, url, version, ref):
             require(sha(payload) == ref, "Transfer checksum mismatch")
             work = backup / release
             work.mkdir(mode=0o700)
-            before, after = prepare(site, work, payload, version, url)
+            before, after = prepare(site, work, payload, version, url, discovery_url)
             print("Verified backup. Rollback ID:", release, flush=True)
             activate(site, work / "swap", url, before, after)
             print("Published", version, url, len(after), "files. HTTPS checks passed.")

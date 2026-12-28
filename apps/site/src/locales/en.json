@@ -1,4 +1,10 @@
 {
+  "安装来源": "Install from",
+  "镜像直装": "Direct mirror",
+  "镜像直装会把文件写入": "The direct mirror installs to",
+  "，默认路径为": ", which defaults to",
+  "从 vipdev.top 直接安装到 Codex，包含组件包与十三个模板。已用 skills 命令安装过的用户请选择 GitHub Pages 更新。": "Install the component package and all 13 templates directly from vipdev.top. If you used the skills CLI, choose GitHub Pages to update that installation.",
+  "升级直装版前，安装器会将原目录移到 skill-backups。请先保存需要合并的本地修改。": "Before updating a direct installation, the installer moves the old folder into skill-backups. Keep a copy of any edits you plan to merge.",
   "深空暮星": "Vesper in orbit",
   "同步行星与标尺": "Link a globe and a compass",
   "用一个角度值同时驱动 Planet 和 Compass。拖动星球或下方标尺，再用方向键微调。星流只是背景，减弱动态效果时会自动静止。": "One angle drives both Planet and Compass. Drag either control and use the arrow keys for fine adjustments. The background stars stop automatically when reduced motion is enabled.",

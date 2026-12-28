@@ -59,11 +59,20 @@ class MirrorTest(unittest.TestCase):
         put(self.build, "downloads/SHA256SUMS", "\n".join(checks).encode())
         put(self.build, "downloads/luma-ui-0.1.0.zip", b"stale")
 
-    def stage(self):
+    def stage(self, discovery_url=""):
         files = mirror.verify(self.build, VERSION)
         with self.tar.open("wb") as stream:
             mirror.archive(self.build, files, stream)
-        return mirror.prepare(self.site, self.work, self.tar, VERSION, URL)
+        return mirror.prepare(self.site, self.work, self.tar, VERSION, URL, discovery_url)
+
+    def test_alternate_discovery_host_keeps_local_zip_and_digest(self):
+        external = "https://example.org/luma-ui/" + mirror.SKILL
+        self.stage(external)
+        staged = self.work / "swap"
+        item = json.loads((staged / mirror.INDEX).read_text())["skills"][0]
+        self.assertEqual(item["url"], external)
+        self.assertEqual(item["digest"], "sha256:" + mirror.sha(staged / mirror.SKILL))
+        self.assertEqual((staged / mirror.SKILL).read_bytes(), b"skill")
 
     @patch("mirror.origin_check")
     def test_release_and_rollback(self, inspect):

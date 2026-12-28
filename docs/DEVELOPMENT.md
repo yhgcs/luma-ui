@@ -71,6 +71,7 @@ npx -y skills@1.12.2 add https://yhgcs.github.io/luma-ui/ -g -a codex -y
 
 也可以选择下面任一方式安装到 `$CODEX_HOME/skills/luma-ui`，未设置时使用 `~/.codex/skills/luma-ui`。
 
+- 从镜像直装可运行 `npx -y https://vipdev.top/luma-ui/downloads/luma-ui-skill-0.4.0.tgz`。升级直装版时在同一命令末尾加 `--update`，安装器会先备份旧版。
 - [下载 Skill ZIP](https://yhgcs.github.io/luma-ui/downloads/luma-ui-skill.zip)，手动将文件夹解压到技能目录，保留已有的自定义文件。
 - 源码仓库内执行 `npm ci` 和 `npm run skill:install`。内容相同时跳过安装，已有不同版本时停止。需要升级时运行 `npm run skill:update`，安装器会先把可识别的上一版备份到 Codex 目录下的 `skill-backups/`。
 - 使用 [Release](https://github.com/yhgcs/luma-ui/releases) 附件中的独立安装器。下载到当前目录，检查校验值后执行 `npx -y file:./luma-ui-skill-0.4.0.tgz`，可附加 `--update` 备份升级。
@@ -139,3 +140,5 @@ npm run deploy:site
 本地需要 Python 3.9+ 和已核对主机指纹的 OpenSSH。可在本机 SSH 配置中指定别名、密钥和端口。Linux 源站需要 Python 3.9+、curl、支持 `renameat2` 目录交换的 glibc 和文件系统。使用可写入专用目录及站点父目录的授权账号。已有站点应为名为 `luma-ui` 的真实目录，备份目录与站点位于同一文件系统、置于站点外，权限为 `0700`。HTTPS 站点应允许从回环地址访问 `/luma-ui/`、`.well-known/agent-skills/` 和下载文件。
 
 发布程序会检查下载清单、传输包的 SHA-256 和备份的每个文件，保留旧标签页可能需要的带哈希资源和旧版下载地址。目录切换后自动从源站校验首页、发现索引、Skill 压缩包、下载清单与三张场景图。检查失败时换回旧目录。保留输出中的 `Rollback ID`，需要手动回退时在同一配置下运行 `npm run deploy:rollback -- <Rollback-ID>`。如果当前版本或备份已改变，回退会停止。服务器配置、GitHub Pages 和 npm 版本不受此命令影响。
+
+带宽有限的源站可以在 GitHub Pages 上线后执行 `npm run deploy:site -- --discovery-via-pages`。本机 curl 会先验证两个站点的 Skill ZIP 摘要一致。此选项仅让镜像的标准发现索引指向 Pages 加速下载。镜像页面默认提供的 npx 直装命令、手动 ZIP 和全部项目仍由镜像独立提供。

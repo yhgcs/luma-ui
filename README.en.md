@@ -237,6 +237,12 @@ Run this once with Node.js 22.20+ to install the Skill, component references and
 npx -y skills@1.12.2 add https://yhgcs.github.io/luma-ui/ -g -a codex -y
 ```
 
+If GitHub is slow to reach, use the [direct mirror](https://vipdev.top/luma-ui/?lang=en#/skill). Choose one installation method.
+
+```sh
+npx -y https://vipdev.top/luma-ui/downloads/luma-ui-skill-0.4.0.tgz
+```
+
 Try this prompt in a new Codex chat.
 
 > Use $luma-ui to build a trail planner from Ridge. Keep the map, elevation chart and clock in sync. Add a two-route comparison, start the demo with sample data and check the keyboard and mobile layout.

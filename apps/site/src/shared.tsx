@@ -37,6 +37,10 @@ export const NPM = 'https://www.npmjs.com/package/' + name
 const skillsCLI = 'npx -y skills@1.12.2'
 export const SKILL_INSTALL = skillsCLI + ' add ' + homepage + ' -g -a codex -y'
 export const SKILL_UPDATE = skillsCLI + ' update luma-ui -g'
+// Keep shell snippets independent of query parameters and arbitrary self-hosted origins.
+export const MIRROR_ORIGIN = 'https://vipdev.top'
+export const MIRROR_INSTALL =
+  'npx -y ' + MIRROR_ORIGIN + '/luma-ui/downloads/luma-ui-skill-' + version + '.tgz'
 export const Theme = createContext({ dark: false, toggle: () => {} })
 export const Notice = createContext<(text: string) => void>(() => {})
 export { useEnglish } from './i18n'
