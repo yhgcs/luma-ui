@@ -6,6 +6,7 @@ coverage/
 *.log
 *.tsbuildinfo
 .vite/
+__pycache__/
 apps/site/public/preview.webp
 apps/site/public/preview.en.webp
 apps/site/public/downloads/
