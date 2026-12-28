@@ -66,14 +66,17 @@ for (const language of ['zh', 'en']) {
   })
 }
 
-test('content fits narrow screens and tablet breakpoints', async ({ page, browserName }) => {
-  test.setTimeout(90000)
-  await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.goto('/')
+test('content fits narrow screens and tablet breakpoints', async ({ context, browserName }) => {
+  test.setTimeout(120000)
   for (const width of browserName === 'chromium'
     ? [320, 360, 390, 768, 821, 1024, 1280]
     : [320, 375, 768, 1280]) {
+    // Isolate each viewport. A single tab navigating hundreds of hash routes can hit
+    // Firefox's history rate limit, and the next layout should start with a fresh scroll position.
+    const page = await context.newPage()
+    await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.setViewportSize({ width, height: 800 })
+    await page.goto('/')
     const routes = [
       '',
       'docs',
@@ -94,7 +97,11 @@ test('content fits narrow screens and tablet breakpoints', async ({ page, browse
           }),
         path,
       )
+      const component = catalog.find((item) => path === 'components/' + item.id)
+      if (component) await expect(page.locator('h1')).toContainText(component.name)
       if (path.startsWith('examples/')) await expect(page.locator('h1')).toContainText(pageTitle(path)!)
+      if (path === 'examples')
+        await expect(page.locator('.cs-visual:not(:empty)')).toHaveCount(cases.length)
       const issues = await page.evaluate(() => {
         const overflow = Array.from(
           document.querySelectorAll<HTMLElement>(
@@ -105,6 +112,7 @@ test('content fits narrow screens and tablet breakpoints', async ({ page, browse
       })
       expect.soft(issues, width + 'px /' + path).toEqual([0])
     }
+    await page.close()
   }
 })
 
