@@ -1,0 +1,243 @@
+@layer luma {
+  .lu-sankey,
+  .lu-donut,
+  .lu-data,
+  .lu-combo,
+  .lu-combo-list {
+    font: 500 14px/1.4 var(--lu-font);
+    color: var(--lu-ink);
+  }
+  .lu-sankey {
+    display: block;
+    width: 100%;
+    overflow: visible;
+  }
+  .lu-ribbon {
+    opacity: 0.76;
+    transition: opacity 0.25s;
+    outline: none;
+  }
+  .lu-ribbon[data-muted='true'] {
+    opacity: 0.22;
+  }
+  .lu-ribbon:hover,
+  .lu-ribbon[aria-pressed='true'],
+  .lu-ribbon:focus-visible {
+    opacity: 1;
+  }
+  .lu-ribbon path {
+    transition: d 0.58s cubic-bezier(0.17, 0.84, 0.19, 1);
+  }
+  .lu-ribbon:focus-visible path:first-of-type {
+    stroke: currentColor;
+    stroke-width: 2;
+  }
+  .lu-sankey rect {
+    transition:
+      y 0.58s,
+      height 0.58s;
+  }
+  .lu-sankey-light {
+    animation: lu-sankey-flow 2.4s linear infinite;
+    opacity: 0.62;
+    pointer-events: none;
+  }
+  @keyframes lu-sankey-flow {
+    to {
+      stroke-dashoffset: -100;
+    }
+  }
+  .lu-donut {
+    display: grid;
+    place-items: center;
+    position: relative;
+    width: min(100%, 220px);
+    aspect-ratio: 1;
+    font-variant-numeric: tabular-nums;
+    container-type: inline-size;
+  }
+  .lu-donut svg {
+    width: 100%;
+    position: absolute;
+    inset: 0;
+    overflow: visible;
+  }
+  .lu-donut-center {
+    display: grid;
+    place-items: center;
+    text-align: center;
+    gap: 1cqw;
+    max-width: 52%;
+    font-size: 7cqw;
+    line-height: 1.2;
+    pointer-events: none;
+    overflow-wrap: anywhere;
+  }
+  .lu-donut-center strong {
+    font-size: 13cqw;
+    letter-spacing: -0.04em;
+  }
+  .lu-donut circle {
+    transition:
+      stroke-width 0.25s,
+      opacity 0.23s,
+      stroke-dasharray 0.55s,
+      stroke-dashoffset 0.55s,
+      stroke 0.38s;
+    outline: none;
+  }
+  :is(.lu-donut, .lu-sankey) [role='button']:not([aria-disabled='true']) {
+    cursor: pointer;
+  }
+  .lu-donut circle[role='button']:focus-visible,
+  .lu-donut circle[role='button']:hover {
+    filter: drop-shadow(0 0 1.5px currentColor);
+    opacity: 1;
+  }
+  .lu-data {
+    width: 100%;
+    max-width: 100%;
+    overflow: auto;
+    border: 1px solid var(--lu-line);
+    border-radius: 14px;
+    font-variant-numeric: tabular-nums;
+    text-align: start;
+    background: var(--lu-panel);
+  }
+  .lu-data table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    white-space: nowrap;
+  }
+  .lu-data :is(td, th) {
+    padding: 11px 14px;
+    text-align: inherit;
+  }
+  .lu-data th {
+    font-size: 12px;
+    font-weight: 550;
+    background: var(--lu-soft);
+    color: var(--lu-muted);
+  }
+  .lu-data td {
+    border-top: 1px solid var(--lu-line);
+  }
+  .lu-data tbody tr:hover {
+    background: var(--lu-soft);
+  }
+  .lu-data th button {
+    border: 0;
+    cursor: pointer;
+    background: none;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .lu-data th[aria-sort] button,
+  .lu-data th button:hover {
+    color: var(--lu-ink);
+  }
+  .lu-data :is(button):focus-visible,
+  .lu-data:focus-visible,
+  .lu-combo input:focus-visible {
+    outline: 2px solid var(--lu-accent);
+    outline-offset: 2px;
+  }
+  .lu-combo {
+    position: relative;
+    width: min(100%, 260px);
+  }
+  .lu-combo input {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid var(--lu-line);
+    border-radius: 12px;
+    background: var(--lu-panel);
+    color: inherit;
+    font: inherit;
+    height: 44px;
+    padding-inline: 14px 37px;
+    box-shadow: 0 1px 2px #00000008;
+    text-overflow: ellipsis;
+  }
+  .lu-combo input:disabled {
+    opacity: 0.6;
+  }
+  .lu-combo > svg {
+    position: absolute;
+    top: calc(50% - 8px);
+    inset-inline-end: 14px;
+    pointer-events: none;
+    transition: transform 0.22s;
+  }
+  .lu-combo input[aria-expanded='true'] + svg {
+    transform: rotate(180deg);
+  }
+  .lu-combo-list {
+    position: absolute;
+    z-index: 12;
+    margin: 0;
+    inset: auto;
+    top: calc(100% + 4px);
+    border: 1px solid var(--lu-line);
+    border-radius: 14px;
+    list-style: none;
+    background: var(--lu-panel);
+    box-shadow: var(--lu-lift);
+    padding: 5px;
+    width: 100%;
+    max-height: 240px;
+    overflow: auto;
+    overscroll-behavior: contain;
+    text-align: start;
+  }
+  .lu-combo-list:popover-open {
+    position: fixed;
+  }
+  .lu-combo-list:not([hidden]) {
+    animation: lu-combo-in 0.2s ease-out;
+  }
+  @keyframes lu-combo-in {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+  }
+  .lu-combo-list li {
+    padding: 10px 9px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    border-radius: 9px;
+    overflow-wrap: anywhere;
+  }
+  .lu-combo-list [aria-disabled='true'] {
+    cursor: default;
+    opacity: 0.63;
+  }
+  .lu-combo-list li:hover {
+    background: var(--lu-soft);
+  }
+  .lu-combo-list [data-active='true'] {
+    background: var(--lu-accent);
+    color: var(--lu-on-accent);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lu-ribbon,
+    .lu-ribbon path,
+    .lu-sankey rect,
+    .lu-donut circle,
+    .lu-combo > svg {
+      transition: none;
+    }
+    .lu-sankey-light,
+    .lu-combo-list:not([hidden]) {
+      animation: none;
+    }
+  }
+}

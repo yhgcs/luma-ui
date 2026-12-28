@@ -1,0 +1,172 @@
+@layer luma {
+  .lu-pixels,
+  .lu-sprite {
+    position: relative;
+    width: min(100%, 240px);
+    user-select: none;
+  }
+  .lu-pixels {
+    cursor: crosshair;
+    touch-action: none;
+    background: var(--lu-panel);
+  }
+  .lu-pixels[aria-disabled='true'] {
+    cursor: default;
+  }
+  .lu-pixels > svg,
+  .lu-sprite > svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .lu-pixels[data-grid='true']:after {
+    position: absolute;
+    inset: 0;
+    content: '';
+    pointer-events: none;
+    background:
+      linear-gradient(90deg, var(--lu-line) 1px, transparent 1px),
+      linear-gradient(var(--lu-line) 1px, transparent 1px);
+    background-size: var(--lu-px) var(--lu-py);
+    box-shadow: inset -1px -1px var(--lu-line);
+    opacity: 0.65;
+  }
+  .lu-pixels i {
+    position: absolute;
+    width: var(--lu-px);
+    height: var(--lu-py);
+    visibility: hidden;
+    box-shadow:
+      inset 0 0 0 2px #15151c,
+      inset 0 0 0 4px white;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .lu-pixels:focus-visible i {
+    visibility: visible;
+  }
+  .lu-pad {
+    width: min(100%, 126px);
+    aspect-ratio: 1;
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    filter: drop-shadow(0 4px 0 #101018) drop-shadow(0 6px 5px #1b152e47);
+    isolation: isolate;
+    touch-action: none;
+    user-select: none;
+  }
+  .lu-pad button,
+  .lu-pad > span {
+    display: grid;
+    place-items: center;
+    border: none;
+    background: #363644;
+    color: white;
+    padding: 0;
+    cursor: pointer;
+    touch-action: none;
+    transition:
+      transform 0.15s,
+      background 0.15s;
+    box-shadow: inset 0 2px 2px #ffffff42;
+  }
+  .lu-pad button svg {
+    width: 54%;
+    max-width: 24px;
+    pointer-events: none;
+  }
+  .lu-pad button:disabled {
+    opacity: 0.56;
+    cursor: default;
+  }
+  .lu-pad > span {
+    grid-area: 2/2;
+    cursor: default;
+    box-shadow: none;
+  }
+  .lu-pad > span:after {
+    content: '';
+    width: 60%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: linear-gradient(#21212e, #424250);
+    box-shadow: 0 1px 1px #fff2;
+  }
+  .lu-pad [data-side='up'] {
+    grid-area: 1/2;
+    border-radius: 7px 7px 0 0;
+  }
+  .lu-pad [data-side='left'] {
+    grid-area: 2/1;
+    border-radius: 7px 0 0 7px;
+  }
+  .lu-pad [data-side='right'] {
+    grid-area: 2/3;
+    border-radius: 0 7px 7px 0;
+  }
+  .lu-pad [data-side='down'] {
+    grid-area: 3/2;
+    border-radius: 0 0 7px 7px;
+    box-shadow: none;
+  }
+  .lu-pad[data-active='up'] [data-side='up'],
+  .lu-pad[data-active='down'] [data-side='down'],
+  .lu-pad[data-active='left'] [data-side='left'],
+  .lu-pad[data-active='right'] [data-side='right'],
+  .lu-pad button:enabled:active {
+    transform: translateY(3px);
+    background: #232332;
+    color: #ffcd51;
+  }
+  .lu-marquee {
+    width: 100%;
+    display: block;
+    overflow: hidden;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+    direction: ltr;
+    text-align: left;
+  }
+  .lu-marquee[data-fade='true'] {
+    mask-image: linear-gradient(90deg, transparent, black 10% 90%, transparent);
+  }
+  .lu-marquee:active {
+    cursor: grabbing;
+  }
+  .lu-marquee > .lu-lane {
+    display: flex;
+    pointer-events: none;
+    width: 100%;
+  }
+  .lu-marquee > .lu-lane > span {
+    display: flex;
+    gap: 1em;
+    padding-right: 1em;
+    align-items: center;
+    justify-content: space-around;
+    min-width: 100%;
+    width: max-content;
+    flex: none;
+    white-space: nowrap;
+  }
+  :is(.lu-pixels, .lu-pad button, .lu-marquee):focus-visible {
+    outline: 2px solid var(--lu-accent);
+    outline-offset: 3px;
+    z-index: 2;
+    mask: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lu-pad button {
+      transition: none;
+    }
+  }
+}

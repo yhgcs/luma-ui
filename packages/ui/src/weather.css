@@ -1,0 +1,170 @@
+@layer luma {
+  .lu-sky {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    overflow: hidden;
+    aspect-ratio: 2;
+    border-radius: 18px;
+  }
+  .lu-sky > svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .lu-sky-cloud {
+    animation: lu-vapor 31s ease-in-out infinite alternate;
+  }
+  .lu-sky-foam {
+    animation: lu-foam 4.2s ease-in-out infinite alternate;
+  }
+  .lu-sky-rain {
+    animation: lu-shower 0.92s linear infinite;
+  }
+  .lu-sky-snow {
+    animation: lu-flurry 8s linear infinite;
+  }
+  .lu-sky[data-still='true'] svg * {
+    animation: none;
+  }
+  @keyframes lu-vapor {
+    from {
+      transform: translateX(-31px);
+    }
+    to {
+      transform: translateX(27px);
+    }
+  }
+  @keyframes lu-foam {
+    from {
+      transform: translateX(-5px) scaleX(0.98);
+    }
+    to {
+      transform: translateX(6px);
+    }
+  }
+  @keyframes lu-shower {
+    to {
+      transform: translate(-78px, 317px);
+    }
+  }
+  @keyframes lu-flurry {
+    25% {
+      transform: translate(-11px, 80px);
+    }
+    50% {
+      transform: translate(-3px, 160px);
+    }
+    75% {
+      transform: translate(-17px, 240px);
+    }
+    100% {
+      transform: translate(-6px, 320px);
+    }
+  }
+  .lu-sunpath,
+  .lu-rose,
+  .lu-brush {
+    position: relative;
+    width: min(100%, 320px);
+    touch-action: pan-y;
+    cursor: ew-resize;
+    user-select: none;
+    font: 500 12px var(--lu-font);
+    color: var(--lu-ink);
+    border-radius: 10px;
+  }
+  .lu-rose {
+    touch-action: none;
+    cursor: crosshair;
+    width: min(100%, 220px);
+    border-radius: 50%;
+  }
+  :is(.lu-sunpath, .lu-rose)[aria-disabled='true'],
+  .lu-brush:has([aria-disabled='true']) {
+    cursor: default;
+    opacity: 0.62;
+  }
+  :is(.lu-sunpath, .lu-rose):focus-visible,
+  .lu-brush:has(.lu-axis:focus-visible) {
+    outline: 2px solid var(--lu-accent);
+    outline-offset: 4px;
+  }
+  :is(.lu-sunpath, .lu-rose, .lu-brush) > svg {
+    pointer-events: none;
+    width: 100%;
+    display: block;
+  }
+  .lu-rose-needle,
+  .lu-rose-petal,
+  .lu-sunpath-knob {
+    transition:
+      transform 0.32s cubic-bezier(0.16, 1.35, 0.32, 1),
+      opacity 0.32s,
+      d 0.42s ease;
+  }
+  :is(.lu-sunpath, .lu-rose)[data-tracking] :is(.lu-rose-needle, .lu-sunpath-knob) {
+    transition: none;
+  }
+  .lu-brush {
+    height: 72px;
+    isolation: isolate;
+    background: color-mix(in srgb, var(--lu-brush) 6%, transparent);
+  }
+  .lu-brush > svg {
+    height: 100%;
+  }
+  .lu-brush-range {
+    position: absolute;
+    inset: 0 calc(100% - var(--lu-to)) 0 var(--lu-from);
+    background: color-mix(in srgb, var(--lu-brush) 13%, transparent);
+    box-shadow: inset 0 0 0 1.5px var(--lu-brush);
+    cursor: grab;
+    border-radius: 6px;
+    transition:
+      left 0.3s,
+      right 0.3s;
+  }
+  .lu-brush[data-tracking] .lu-brush-range {
+    transition: none;
+    cursor: grabbing;
+  }
+  .lu-brush-range:before,
+  .lu-brush-range:after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    margin: auto 0;
+    width: 15px;
+    height: 34px;
+    border-radius: 6px;
+    cursor: ew-resize;
+    background:
+      linear-gradient(white, white) center/2px 12px no-repeat,
+      var(--lu-brush);
+    box-shadow: 0 2px 5px #0002;
+  }
+  .lu-brush-range:before {
+    left: -7px;
+  }
+  .lu-brush-range:after {
+    right: -7px;
+  }
+  .lu-brush:has(.lu-axis:first-of-type:focus-visible) .lu-brush-range:before,
+  .lu-brush:has(.lu-axis:last-of-type:focus-visible) .lu-brush-range:after {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lu-sky svg * {
+      animation: none;
+    }
+    .lu-rose-needle,
+    .lu-rose-petal,
+    .lu-sunpath-knob,
+    .lu-brush-range {
+      transition: none;
+    }
+  }
+}

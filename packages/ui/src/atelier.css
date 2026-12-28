@@ -1,0 +1,230 @@
+@layer luma {
+  .lu-analog {
+    position: relative;
+    width: min(100%, var(--lu-dial-size));
+    aspect-ratio: 1;
+    border-radius: 50%;
+    overflow: hidden;
+    color: var(--lu-dial-ink);
+    font-family: var(--lu-font);
+    font-weight: 600;
+    background:
+      repeating-radial-gradient(circle, transparent 0 0.8%, #0000000b 0.84% 1.08%),
+      conic-gradient(from 25deg, #fff0, #fff3, #0002, #fff0, #fff2, #0003, #fff0), var(--lu-dial);
+    box-shadow:
+      inset 0 0 0 1px #0004,
+      inset 0 3px 9px #0007,
+      0 1px 0 #fff5;
+  }
+  .lu-analog svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .lu-analog-hands {
+    filter: drop-shadow(0 1.3px 1.4px #0006);
+  }
+  @keyframes lu-hand {
+    to {
+      transform: rotate(6deg);
+    }
+  }
+  .lu-analog-sweep {
+    animation: lu-hand 1s linear forwards;
+  }
+  .lu-material {
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+    color: var(--lu-ink);
+    font: 500 12px/1.35 var(--lu-font);
+  }
+  .lu-material button {
+    display: grid;
+    place-items: center;
+    gap: 9px;
+    min-width: 44px;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    padding: 4px 0;
+    color: inherit;
+    font: inherit;
+    border-radius: 10px;
+  }
+  .lu-material button:disabled {
+    opacity: 0.48;
+    cursor: default;
+  }
+  .lu-material button > span {
+    position: relative;
+    width: 37px;
+    height: 37px;
+    border-radius: 50%;
+    background:
+      linear-gradient(115deg, #0002, transparent 28%, #ffffff90 46%, transparent 68%, #0002),
+      repeating-linear-gradient(22deg, #fff1 0 1px, #0001 1px 2px), var(--lu-swatch);
+    box-shadow:
+      inset 0 0 0 1px #0002,
+      inset 1px 2px 3px #fff5,
+      0 2px 3px #0002;
+    transition: transform 0.38s cubic-bezier(0.2, 1.6, 0.35, 1);
+  }
+  .lu-material button > span[data-finish='pearl'] {
+    background:
+      radial-gradient(ellipse at 34% 23%, white, transparent 24%),
+      radial-gradient(circle at 62% 64%, #fff8, transparent 54%, #0003),
+      conic-gradient(#ff424229, #6767ff38, #22ffe036, #ff424229), var(--lu-swatch);
+  }
+  .lu-material button > span[data-finish='woven'] {
+    background:
+      repeating-linear-gradient(45deg, #0002 0 1.4px, #fff1 1.4px 3px),
+      repeating-linear-gradient(135deg, #fff3 0 1.2px, #0002 1.2px 3px), var(--lu-swatch);
+  }
+  .lu-material button > span[data-finish='matte'] {
+    background: linear-gradient(135deg, #fff2, #0002), var(--lu-swatch);
+  }
+  .lu-material button > span:after {
+    content: '';
+    position: absolute;
+    inset: -5px;
+    border: 2px solid;
+    border-radius: 50%;
+    opacity: 0;
+    transform: scale(0.84);
+    transition: 0.32s cubic-bezier(0.18, 1.45, 0.28, 1);
+  }
+  .lu-material button[aria-checked='true'] > span:after {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .lu-material button:enabled:hover > span {
+    transform: translateY(-2px);
+  }
+  .lu-material button:enabled:active > span {
+    transform: scale(0.87);
+  }
+  .lu-explode {
+    position: relative;
+    width: min(100%, 300px);
+    aspect-ratio: 1;
+    perspective: 1100px;
+    container-type: inline-size;
+    isolation: isolate;
+    touch-action: pan-x;
+    user-select: none;
+    cursor: ns-resize;
+    border-radius: 20px;
+  }
+  .lu-explode > div,
+  .lu-explode > div > div {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transition: transform 0.65s cubic-bezier(0.17, 0.88, 0.15, 1.03);
+    pointer-events: none;
+  }
+  .lu-explode[data-tracking] > div,
+  .lu-explode[data-tracking] > div > div {
+    transition: none;
+  }
+  .lu-explode[aria-disabled='true'] {
+    cursor: default;
+  }
+  .lu-morph {
+    width: min(100%, 320px);
+    max-width: 14em;
+    overflow: hidden;
+    background: var(--lu-soft);
+    color: var(--lu-ink);
+    border-radius: 32px;
+    font: 500 14px/1.5 var(--lu-font);
+    transition:
+      max-width 0.48s cubic-bezier(0.18, 0.9, 0.27, 1),
+      border-radius 0.42s,
+      box-shadow 0.42s,
+      background 0.42s;
+  }
+  .lu-morph[data-open='true'] {
+    max-width: 100%;
+    border-radius: 23px;
+    box-shadow: var(--lu-lift);
+    background: var(--lu-panel);
+  }
+  .lu-morph > button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: start;
+    gap: 10px;
+    font: inherit;
+    color: inherit;
+    overflow-wrap: anywhere;
+    background: none;
+    width: 100%;
+    border: 0;
+    padding: 14px 18px;
+    cursor: pointer;
+    border-radius: inherit;
+  }
+  .lu-morph > button:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+  .lu-morph > button svg {
+    flex: none;
+    transition: transform 0.42s cubic-bezier(0.18, 1.25, 0.25, 1);
+  }
+  .lu-morph[data-open='true'] > button svg {
+    transform: rotate(135deg);
+  }
+  .lu-morph-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transform: translateY(-7px);
+    transition:
+      grid-template-rows 0.4s cubic-bezier(0.2, 0.9, 0.3, 1),
+      opacity 0.2s,
+      transform 0.38s;
+  }
+  .lu-morph-body > div {
+    min-height: 0;
+    overflow: hidden;
+    visibility: hidden;
+  }
+  .lu-morph-body > div > div {
+    padding: 0 18px 18px;
+  }
+  .lu-morph[data-open='true'] .lu-morph-body {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transform: none;
+  }
+  .lu-morph[data-open='true'] .lu-morph-body > div {
+    visibility: visible;
+  }
+  :where(.lu-material button, .lu-explode, .lu-morph > button):focus-visible {
+    outline: 2px solid var(--lu-accent);
+    outline-offset: 3px;
+  }
+  .lu-morph > button:focus-visible {
+    outline-offset: -4px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lu-analog-sweep {
+      animation: none;
+    }
+    .lu-morph,
+    .lu-morph *,
+    .lu-explode > div,
+    .lu-explode > div > div,
+    .lu-material button > span,
+    .lu-material button > span:after {
+      transition: none;
+    }
+  }
+}
