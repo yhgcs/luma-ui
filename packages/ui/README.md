@@ -1,10 +1,10 @@
 # Luma UI
 
-[体验组件](https://yhgcs.github.io/luma-ui/#/components) · [四个页面案例](https://yhgcs.github.io/luma-ui/#/examples) · [使用指南](https://yhgcs.github.io/luma-ui/#/docs) · [GitHub](https://github.com/yhgcs/luma-ui)
+[English usage](https://github.com/yhgcs/luma-ui/blob/main/packages/ui/USAGE.en.md) · [体验组件](https://yhgcs.github.io/luma-ui/?lang=zh#/components) · [八个页面案例](https://yhgcs.github.io/luma-ui/?lang=zh#/examples) · [使用指南](https://yhgcs.github.io/luma-ui/?lang=zh#/docs) · [GitHub](https://github.com/yhgcs/luma-ui)
 
-40 accessible React components with TypeScript types, CSS variables, dark mode and reduced motion support.
+60 accessible React components with TypeScript types, CSS variables, dark mode and reduced motion support.
 
-40 个支持 TypeScript 的 React 组件，使用 ESM、独立样式和 CSS 变量。运行时仅要求宿主提供 React 与 React DOM 18.2+（18 系列）或 19.x。
+60 个支持 TypeScript 的 React 组件，使用 ESM、独立样式和 CSS 变量。运行时仅要求宿主提供 React 与 React DOM 18.2+（18 系列）或 19.x。
 
 ## 使用
 
@@ -36,7 +36,20 @@ export default function Settings() {
 
 在根节点或局部容器设置 `data-luma-theme="dark"` 选择深色，默认浅色。组件样式位于 CSS 层 `luma`，可局部覆盖 `--lu-radius`、`--lu-accent`、`--lu-accent-ink` 和 `--lu-on-accent`。
 
-## 导出
+## 0.3.0 新增
+
+在[新增组件目录](https://yhgcs.github.io/luma-ui/?lang=zh#/components?group=new)中调整参数并复制对应的 TSX。下列应用各自使用了五个新组件。
+
+| 在线案例                                                                     | 新增导出                                                          |
+| ---------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| [Halo · 灯光实验室](https://yhgcs.github.io/luma-ui/?lang=zh#/examples/halo) | PowerButton、XYPad、ColorWheel、LevelFader、CoverFlow             |
+| [Alto · 高山列车](https://yhgcs.github.io/luma-ui/?lang=zh#/examples/alto)   | WheelPicker、SeatMap、RouteMap、SlideConfirm、SplitFlap           |
+| [Forma · 动态海报](https://yhgcs.github.io/luma-ui/?lang=zh#/examples/forma) | BezierEditor、Scrubber、GradientEditor、TransformBox、KineticType |
+| [Orbit · 每日计划](https://yhgcs.github.io/luma-ui/?lang=zh#/examples/orbit) | WeekStrip、BarChart、SwipeActions、ReorderList、CommandPalette    |
+
+Stepper 新增可选的 `labels={{ decrease: '减少数量', increase: '增加数量' }}`。原有 `label` 仍用于输入框。升级时继续使用原来的导入方式和样式入口。
+
+## 其他导出
 
 - 基础组件有 Button、Badge、Avatar、Card。
 - 表单组件有 Input、Textarea、Select、Checkbox、Switch、Slider、Stepper。
@@ -54,6 +67,6 @@ export default function Settings() {
 
 ## Codex Skill
 
-从 [Skill 安装页](https://yhgcs.github.io/luma-ui/#/skill) 复制一行命令，即可安装组件参考和四个完整的 React 模板。安装 Skill 是可选操作，安装组件库不会写入技能目录。
+从 [Skill 安装页](https://yhgcs.github.io/luma-ui/?lang=zh#/skill) 复制一行命令，即可安装组件参考和八个完整的 React 模板。安装 Skill 是可选操作，安装组件库不会写入技能目录。
 
 [MIT License](https://github.com/yhgcs/luma-ui/blob/main/LICENSE)

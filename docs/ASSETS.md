@@ -4,7 +4,11 @@
 
 ## README 动图
 
-[demos](demos) 目录中的动图录自运行中的 Luma UI React 示例。[录制脚本](../scripts/record-demos.mjs) 将组件目录中的六个预览排入同一画面，模拟指针操作，并分别录制四个应用的中英文版本。Playwright 采集画面，FFmpeg 输出无声循环 GIF 和静态 WebP 封面。专注计时按输出帧的时间轴校准。README 图标沿用官网标志。
+[demos](demos) 目录中的动图录自运行中的 Luma UI React 示例。[录制脚本](../scripts/record-demos.mjs) 将运行中的组件按四项或六项编排，记录手势和键盘交互，并分别录制八个应用的中英文版本。Playwright 采集画面，FFmpeg 输出无声循环 GIF 和静态 WebP 封面。专注计时按输出帧的时间轴校准。README 图标沿用官网标志。
+
+## 0.3.0 页面绘图
+
+本版四个案例的插图通过 React 和 SVG 在浏览器中生成，随项目以 MIT 许可发布。Halo 的灯具与光斑见 [Lamp.tsx](../apps/site/src/showcase/Lamp.tsx)，Alto 的山景和列车见 [Panorama.tsx](../apps/site/src/showcase/Panorama.tsx)，Forma 的海报图形见 [PosterArt.tsx](../apps/site/src/showcase/PosterArt.tsx)，Orbit 的行星轨迹见 [OrbitArt.tsx](../apps/site/src/showcase/OrbitArt.tsx)。四个新案例均不需要远程图片或音频。
 
 ## 图像
 

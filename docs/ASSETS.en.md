@@ -4,7 +4,11 @@
 
 ## README recordings
 
-The files in [demos](demos) are silent screen recordings of the running Luma UI React examples. The [capture script](../scripts/record-demos.mjs) arranges six gallery previews, operates them with pointer events, then runs each of the four apps in both languages. Playwright captures the frames and FFmpeg encodes looping GIFs and static WebP covers. The player clock follows the frame timeline. The README icon reuses the website mark.
+The files in [demos](demos) are silent screen recordings of the running Luma UI React examples. The [capture script](../scripts/record-demos.mjs) arranges groups of four or six live previews, records pointer and keyboard input, and runs all eight apps in both languages. Playwright captures the frames and FFmpeg encodes looping GIFs and static WebP covers. The player clock follows the frame timeline. The README icon reuses the website mark.
+
+## Artwork for 0.3.0
+
+The four new apps draw their artwork in the browser with React and SVG, under the project's MIT license. See [Lamp.tsx](../apps/site/src/showcase/Lamp.tsx) for Halo's light and reflections, [Panorama.tsx](../apps/site/src/showcase/Panorama.tsx) for Alto's railway, [PosterArt.tsx](../apps/site/src/showcase/PosterArt.tsx) for Forma's shapes and [OrbitArt.tsx](../apps/site/src/showcase/OrbitArt.tsx) for Orbit's moving moon. All four work without remote imagery or audio.
 
 ## Images
 

@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [Components](https://yhgcs.github.io/luma-ui/?lang=en#/components) · [Examples](https://yhgcs.github.io/luma-ui/?lang=en#/examples) · [Guide](https://yhgcs.github.io/luma-ui/?lang=en#/docs) · [GitHub](https://github.com/yhgcs/luma-ui)
 
-40 React components with TypeScript declarations, ESM exports, CSS custom properties, dark mode and reduced motion support. The only runtime peers are React and React DOM, versions 18.2–18.x or 19.x.
+60 React components with TypeScript declarations, ESM exports, CSS custom properties, dark mode and reduced motion support. The only runtime peers are React and React DOM, versions 18.2–18.x or 19.x.
 
 ## Usage
 
@@ -34,7 +34,20 @@ export default function Settings() {
 
 Set `data-luma-theme="dark"` on the root or a container. The default theme is light. Styles use the `luma` cascade layer. Override `--lu-radius`, `--lu-accent`, `--lu-accent-ink` and `--lu-on-accent` locally.
 
-## Exports
+## New in 0.3.0
+
+[Try the 20 new components](https://yhgcs.github.io/luma-ui/?lang=en#/components?group=new) and copy a live TSX example with your own settings. Each of these apps uses five of the new components.
+
+| Interactive example                                                               | New exports                                                       |
+| --------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| [Halo · Light lab](https://yhgcs.github.io/luma-ui/?lang=en#/examples/halo)       | PowerButton, XYPad, ColorWheel, LevelFader, CoverFlow             |
+| [Alto · Alpine railway](https://yhgcs.github.io/luma-ui/?lang=en#/examples/alto)  | WheelPicker, SeatMap, RouteMap, SlideConfirm, SplitFlap           |
+| [Forma · Motion poster](https://yhgcs.github.io/luma-ui/?lang=en#/examples/forma) | BezierEditor, Scrubber, GradientEditor, TransformBox, KineticType |
+| [Orbit · Daily planner](https://yhgcs.github.io/luma-ui/?lang=en#/examples/orbit) | WeekStrip, BarChart, SwipeActions, ReorderList, CommandPalette    |
+
+For localized Stepper controls, supply `labels={{ decrease: 'Decrease quantity', increase: 'Increase quantity' }}`. The existing `label` still names the input. Earlier projects can keep their imports and stylesheet.
+
+## Other exports
 
 | Group                | Components                                                                       |
 | -------------------- | -------------------------------------------------------------------------------- |
@@ -54,6 +67,6 @@ Motion respects `prefers-reduced-motion`. Give charts, waveforms and dials descr
 
 ## Codex Skill
 
-[Install the optional Skill](https://yhgcs.github.io/luma-ui/?lang=en#/skill) separately for reference material and four standalone React templates. Installing the library leaves your skills directory untouched.
+[Install the optional Skill](https://yhgcs.github.io/luma-ui/?lang=en#/skill) separately for reference material and eight standalone React templates. Installing the library leaves your skills directory untouched.
 
 [MIT License](https://github.com/yhgcs/luma-ui/blob/main/LICENSE)
