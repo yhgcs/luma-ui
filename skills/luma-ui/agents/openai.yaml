@@ -1,4 +1,4 @@
 interface:
   display_name: 'Luma UI'
-  short_description: '用 Luma UI 的 80 个组件构建交互界面，从13 套 React 页面模板起步并验证动效'
-  default_prompt: '用 $luma-ui 从 Ridge 模板创建山径计划页，联动地图、海拔和行程回放。验证键盘、窄屏与减少动态效果，启动预览。'
+  short_description: '用 Luma UI 的 100 个组件或 20 套 React 页面模板搭建界面，验证动效与交互'
+  default_prompt: '用 $luma-ui 和 Atelier 模板创建腕表定制页，联动材质、分层预览和价格，支持保存与比较。检查键盘、窄屏和减少动态效果，启动预览。'

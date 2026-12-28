@@ -1,7 +1,72 @@
 // The same manifest drives the website downloads and the installed skill's scaffolder.
-export const bundledVersion = '0.4.0'
+export const bundledVersion = '0.5.0'
 export const packageFilename = 'luma-kit-react-' + bundledVersion + '.tgz'
 export const projects = {
+  atelier: {
+    title: 'Atelier · 腕表定制',
+    english: 'Atelier · Watch atelier',
+    theme: 'dark',
+    files: ['Atelier.tsx', 'atelier.css', 'Timepiece.tsx', 'timepiece.css', 'caliber.ts', 'storage.ts'],
+    about: 'Fictional watches and prices. Saved builds stay in this browser. No order is placed.',
+    images: [],
+    note: '腕表和价格为虚构样例。方案只保存在本机，不会产生订单。',
+  },
+  cirrus: {
+    title: 'Cirrus · 天气景观',
+    english: 'Cirrus · Weather atlas',
+    theme: 'light',
+    files: ['Cirrus.tsx', 'cirrus.css', 'forecasts.ts', 'storage.ts'],
+    about: 'Simulated forecasts. Saved time windows stay in this browser.',
+    images: [],
+    note: '天气为演示数据。收藏的时段只保存在本机。',
+  },
+  posta: {
+    title: 'Posta · 手写明信片',
+    english: 'Posta · Postcard studio',
+    theme: 'light',
+    files: ['Posta.tsx', 'posta.css', 'Postcard.tsx', 'postcardExport.ts'],
+    about: 'Signatures and messages clear on reload. Images render locally. No mail is sent.',
+    images: [],
+    note: '签名与寄语仅留在当前页面，刷新即清除。图片在本地生成，不发送邮件。',
+  },
+  pico: {
+    title: 'Pico · 像素动画',
+    english: 'Pico · Pixel animator',
+    theme: 'light',
+    files: ['Pico.tsx', 'pico.css', 'sprites.ts', 'storage.ts'],
+    about: 'Frames stay in the current browser. Export happens locally.',
+    images: [],
+    note: '像素画保存到当前浏览器。导出在本地完成。',
+  },
+  kino: {
+    title: 'Kino · 短片影展',
+    english: 'Kino · Short film festival',
+    theme: 'light',
+    files: ['Kino.tsx', 'kino.css', 'Playbill.tsx', 'festival.ts', 'storage.ts'],
+    about:
+      'All films, times and venues are fictional. The itinerary is illustrative. No tickets are issued.',
+    images: [],
+    note: '影片、场次和场馆均为虚构。日程仅作演示，不含票务。',
+  },
+  grid: {
+    title: 'Gridline · 能流看板',
+    english: 'Gridline · Energy dashboard',
+    theme: 'light',
+    files: ['Grid.tsx', 'grid.css', 'energy.ts', 'storage.ts'],
+    about: 'Local simulation without connected hardware. Costs are illustrative.',
+    images: [],
+    note: '本地能源模拟，无真实设备连接，费用为演示估算。',
+  },
+  crumb: {
+    title: 'Crumb · 烘焙计划',
+    english: 'Crumb · Bread planner',
+    theme: 'light',
+    files: ['Crumb.tsx', 'crumb.css', 'Bread.tsx', 'baking.ts', 'storage.ts'],
+    about:
+      'Demo recipes and progress stay in this browser. The timer uses local time and sends no notifications when closed.',
+    images: [],
+    note: '演示配方与进度保存在本机。计时器使用本地时间，关闭页面不会发出通知。',
+  },
   astra: {
     title: 'Astra · 深空观测站',
     english: 'Astra · Deep space',

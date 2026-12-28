@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs'
 import ts from 'typescript'
 import * as ui from 'luma-kit-react'
 import { controls, defaults, type Values, type Setting } from '../apps/site/src/controls'
-import { catalog } from '../apps/site/src/catalog'
+import { additions, catalog } from '../apps/site/src/catalog'
 import { Example, exampleCode } from '../apps/site/src/Example'
 import { english } from '../apps/site/src/locales/messages'
 import { api } from '../apps/site/src/api'
@@ -28,10 +28,26 @@ function alternatives(name: keyof typeof controls) {
 describe('官网示例', () => {
   it('shows the complete library and supplies companion references', () => {
     expect(Object.keys(ui).sort()).toEqual(catalog.map((item) => item.name).sort())
-    const reference = readFileSync('skills/luma-ui/references/components.md', 'utf8')
+    const references = ['components.md', 'components.en.md'].map((name) =>
+      readFileSync('skills/luma-ui/references/' + name, 'utf8'),
+    )
     for (const item of catalog) {
       expect(api[item.name].rows.length).toBeGreaterThan(0)
-      expect(reference).toContain(item.name)
+      for (const reference of references) expect(reference).toContain(item.name)
+    }
+  })
+  it('includes all 20 additions in complete apps and in both template guides', () => {
+    expect(catalog).toHaveLength(100)
+    expect(new Set(cases.map((item) => item.id)).size).toBe(20)
+    expect(additions.size).toBe(20)
+    const used = new Set<string>(cases.flatMap((item) => [...item.components]))
+    for (const name of additions) expect(used.has(name), name).toBe(true)
+    for (const file of ['pages.md', 'pages.en.md']) {
+      const guide = readFileSync('skills/luma-ui/references/' + file, 'utf8')
+      for (const item of cases) {
+        expect(guide).toContain('#/examples/' + item.id)
+        expect(guide).toContain(item.files[0])
+      }
     }
   })
   it('localizes metadata, prop descriptions, controls and standalone snippets for every component', () => {
@@ -75,7 +91,7 @@ describe('官网示例', () => {
           )
             continue
           const imports = node.importClause?.namedBindings
-          if (imports && ts.isNamedImports(imports)) {
+          if (!node.importClause?.isTypeOnly && imports && ts.isNamedImports(imports)) {
             for (const entry of imports.elements)
               if (!entry.isTypeOnly) uiImports.add((entry.propertyName ?? entry.name).text)
           }
@@ -125,6 +141,7 @@ describe('官网示例', () => {
       'skills/luma-ui/references/MotionPanel.tsx',
       'skills/luma-ui/references/LightPanel.tsx',
       'skills/luma-ui/references/PlanetPanel.tsx',
+      'skills/luma-ui/references/DaylightPanel.tsx',
     ]) {
       virtual.set(join(root, file.split('/').pop()!), readFileSync(file, 'utf8'))
     }

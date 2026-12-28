@@ -14,6 +14,14 @@
 | 分步编辑           | Sheet、Steps、ActionMenu                  | Esc 优先收起最内层，关闭归还焦点。添加保存或完成按钮，避免只靠拖动                               |
 | 文字进入视口       | TextReveal                                | 用于一行短标题。避免用于长文、验证错误或需要马上读取的金额                                       |
 
+## 0.5.0 的组合与手势
+
+- **显示与拆解**　AnalogClock 不传 `seconds` 时读取实时时钟。固定预览时传入午夜起的秒数。MaterialPicker 和 CardFan 用方向键切换，跳过禁用项。ExplodedView 的图层只负责展示，交互控件放在外部，给分离程度提供文字读数。MorphPanel 收起时检查焦点能回到触发按钮。
+- **纸张与手写**　Envelope 内只放静态预览。用单独的表单编辑内容，InkStamp 的按下态与预览共享。SignaturePad 按空格或 Enter 起笔与收笔，方向键移动，Shift 加大步幅，Esc 取消当前一笔。未完成的笔迹不写入导出。
+- **时间与气象**　按 [DaylightPanel](DaylightPanel.tsx) 让 Sky 与 SunPath 共享十进制小时。给 WindRose 的扇区提供方位名称和单位。RangeBrush 的两个端点都可聚焦，拖动内部整体平移，统计时包含首尾样本。图表宽度变化后也要复查端点。
+- **像素与循环**　PixelCanvas 用方向键移动，空格或 Enter 绘制，Delete 或退格擦除。保持 SpritePlayer 的行列、帧顺序与导出一致。DPad 长按会重复触发，松开与取消都应结束连发。给循环横幅和动画保留暂停入口，减少动态效果时允许用户主动播放。
+- **筛选与图表**　Combobox 用上下键定位选项，回车确认，Esc 丢弃搜索词，Tab 离开。DataTable 的排序键使用原始值，单元格单独格式化。以稳定 id 关联 Sankey 流线和 DonutChart 扇区，键盘确认与点击应得到相同结果，数据清空时同步清理选择。
+
 ## 0.4.0 的组合与手势
 
 - **观测与方位**　[PlanetPanel.tsx](PlanetPanel.tsx) 把同一组 `value` 与 `onValueChange` 传给 Planet 和 Compass。角度是 0–359 的整数，跨过零点自然环绕。指针拖动、方向键和 Page Up、Page Down 共用相同范围。Starfield 只作背景，装入有宽高的定位层，纯装饰时关闭指针事件。RadialMenu 最好使用 3–8 个带图标的短命令，保留每项的文字 `label`，验证 Esc 退出和焦点回到触发器。

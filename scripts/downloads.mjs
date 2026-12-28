@@ -166,7 +166,7 @@ try {
     version,
     type: 'module',
     license: 'MIT',
-    description: 'Install the Luma UI Codex Skill with 13 interactive React templates.',
+    description: `Install the Luma UI Codex Skill with ${Object.keys(projects).length} interactive React templates.`,
     bin: { 'luma-ui-skill': 'skill-cli.mjs' },
     engines: { node: '>=18' },
     homepage: homepage + '#/skill',

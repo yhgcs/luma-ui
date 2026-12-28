@@ -1,4 +1,4 @@
-# Components and themes · Luma UI 0.4.0
+# Components and themes · Luma UI 0.5.0
 
 [简体中文](components.md) · [Skill guide](guide.en.md) · [Live component reference](https://yhgcs.github.io/luma-ui/?lang=en#/components)
 
@@ -47,6 +47,30 @@ import 'luma-kit-react/style.css'
 - `RollingNumber` takes a numeric `value` and optional decimals, minDigits, group, locale and duration. Put units next to it.
 - `ActivityRings` takes `label` and `rings={[{label,value,max,color,endColor}]}`. Each ring has its own range with max defaulting to 100. Set size, thickness or center children.
 - `TrendChart` and `Heatmap` take `label`, `data={[{label,value}]}`, `index` with `onIndexChange(number)` or `defaultIndex`, `color` and `formatValue(n)`. TrendChart takes height and area. Heatmap fills columns with 7 rows by default. Use max to share a color scale.
+
+## New in 0.5.0
+
+### Materials and structure
+
+- `AnalogClock` takes a `label`. Leave `seconds` unset for live time, optionally with a fixed UTC `offsetMinutes`. Set seconds since midnight to freeze a preview. Style it with `dial`, `ink`, `accent`, `signature` and `numerals`.
+- `MaterialPicker` and `CardFan` take a `label`, `items` and `value + onValueChange(string)` or `defaultValue`. Each item has a unique `value`, `label` and optional `disabled`. Swatches add `color` and `finish` (metal, matte, woven, pearl). Set `showLabels` to display names. Cards add non-interactive `content`. Set `angle` on the fan.
+- `ExplodedView` needs a `label` and decorative `layers` from back to front. Use numeric `value + onValueChange` or `defaultValue` for separation, normally 0–100. Adjust `tilt`, `spread`, `min`, `max`, `step` or `formatValue`. Keep buttons outside the view.
+- `MorphPanel` uses `summary` as its trigger and children as its body. `Envelope` takes `label`, optional `color` and `seal`, and a static note as children. Both support `open + onOpenChange(boolean)` or `defaultOpen`.
+
+### Drawing and feedback
+
+- `SignaturePad` needs `label`. Its `value` or `defaultValue` is a readonly `SignatureStroke[]`, each stroke a list of `[x,y]` points in a 300 × 112 space. `onValueChange` returns all strokes. Set `ink`, `weight`, `undoLabel` and `clearLabel`. Use Space to start or end a stroke and arrows to move. Explain any persistence of personal signatures before storing them.
+- `InkStamp` uses `label`, children and `pressed + onPressedChange(boolean)` or `defaultPressed`. Style the impression with `ink` and `angle`.
+- `PixelCanvas` needs `label` and `color` (empty to erase). Use a row-major color array for `value` or `defaultValue`. `onValueChange(string[])` commits each stroke. Toggle `grid`. `SpritePlayer` accepts an array of these `frames` plus `label`, `fps`, `mode` (loop, once, pingpong), `paused`, `startFrame` and `onFrameChange(index)`. Both take `columns` and `rows` between 1 and 64.
+- `DPad` takes `label`, `labels={{up,right,down,left}}`, `repeat` and `onPress(direction)`. Use functional updates for repeated steps. `Marquee` takes `label`, `speed`, `reverse`, `fade` and `paused + onPausedChange` or `defaultPaused`. Keep duplicated children static, without duplicate IDs or focus targets.
+
+### Weather and data
+
+- `Sky` takes decimal `hour`, `scene` (coast, alpine, sky), `weather` (clear, cloudy, rain, snow) and `paused`. Omit `label` for decoration. `SunPath` needs `label` and uses `value + onValueChange` or `defaultValue` for 0–24 hours. `step` defaults to 0.25. Provide `sunrise` and `sunset`.
+- `WindRose` takes `label`, `data` and optional `labels` clockwise from north. It selects a sector index. `RangeBrush` takes `labels={[start,end]}` and `data`. Its selection is an inclusive index pair. Both support `value + onValueChange` or `defaultValue`, `formatValue`, `accent` and `disabled`.
+- `Sankey` takes `links` with `id, source, target, value` and optional `color, targetColor`. Use `paused` to stop highlights. `DonutChart` takes `data` with `id, label, value` and optional `color`, plus `gap`, `thickness` or `center`. Give both a `label` and unique string IDs as `value` or `defaultValue`. Select with `onValueChange(id)` and show units with `formatValue(number)`.
+- `DataTable` needs `label`, `rows`, stable `rowKey(row)` and `columns` with `key, label, value(row)` and optional `render(row), align, sortable`. Use `sort + onSortChange` or `defaultSort` with `{key,direction}` where direction is asc or desc.
+- `Combobox` uses `label`, `items=[{label,value,keywords?,disabled?}]` and `value + onValueChange(string)` or `defaultValue`. Keywords are strings in an array. Localize `placeholder` and `emptyLabel`. Only confirmed selections commit.
 
 ## New in 0.4.0
 

@@ -1,4 +1,4 @@
-# Luma UI 0.4.0 组件与主题参考
+# Luma UI 0.5.0 组件与主题参考
 
 [English](components.en.md) · [中文在线参考](https://yhgcs.github.io/luma-ui/?lang=zh#/components)
 
@@ -49,6 +49,30 @@ import 'luma-kit-react/style.css'
 - `RollingNumber` 传数值 `value`，可设 decimals、minDigits、group、locale、duration。数字分组和小数精度由组件处理，单位放在旁边。
 - `ActivityRings` 传 `label` 和 `rings={[{label,value,max,color,endColor}]}`。每环独立计算进度，max 默认 100。可选 size、thickness 和中心 children。
 - `TrendChart` 和 `Heatmap` 传 `label`、`data={[{label,value}]}`。使用 `index` 与 `onIndexChange(number)` 或 `defaultIndex`，支持 `color` 和 `formatValue(n)`。TrendChart 可设 height 和 area。Heatmap 按列排布，rows 默认 7，max 用于统一颜色刻度。
+
+## 0.5.0 新增
+
+### 材质与结构
+
+- `AnalogClock` 传 `label`，省略 `seconds` 时显示实时时间，可用 `offsetMinutes` 指定固定 UTC 偏移。受控预览传从午夜起的秒数。`dial`、`ink`、`accent`、`signature`、`numerals` 决定表盘。
+- `MaterialPicker` 与 `CardFan` 使用 `label`、`items`、`value + onValueChange(string)` 或 `defaultValue`。每项有唯一 `value`、`label`、可选 `disabled`。前者加 `color` 和 `finish`（metal、matte、woven、pearl），`showLabels` 显示名称。后者加非交互的 `content`，`angle` 调节扇形角度。
+- `ExplodedView` 需要 `label` 与由底至顶的装饰层 `layers`，用数字 `value + onValueChange` 或 `defaultValue` 表达分离度，默认 0–100。支持 `tilt`、`spread`、`min`、`max`、`step`、`formatValue`。将实际按钮放在视图外。
+- `MorphPanel` 的 `summary` 是触发按钮内容，展开正文为 children。`Envelope` 需要 `label`，支持 `color`、`seal` 与静态卡片 children。两者用 `open + onOpenChange(boolean)` 或 `defaultOpen`。
+
+### 绘制和反馈
+
+- `SignaturePad` 需要 `label`。`value` 或 `defaultValue` 是只读 `SignatureStroke[]`，每笔为 300 × 112 坐标中的点列 `[x, y][]`。`onValueChange` 返回所有笔迹。设置 `ink`、`weight`、`undoLabel`、`clearLabel`。空格起笔和结束，方向键移动。将签名视作私密内容，持久化前明确告诉用户。
+- `InkStamp` 用 `label`、children、`pressed + onPressedChange(boolean)` 或 `defaultPressed`。`ink`、`angle` 设置印色及角度。
+- `PixelCanvas` 用 `label` 和 `color`（空字符串擦除）。`value` 或 `defaultValue` 是从左上角按行排列的颜色数组，每笔完成后 `onValueChange(string[])` 更新。`grid` 控制网格。`SpritePlayer` 用相同数组构成 `frames`，传 `label`、`fps`、`mode`（loop、once、pingpong）、`paused`、`startFrame`、`onFrameChange(index)`。两者均用 `columns` 与 `rows`，每轴 1–64 格。
+- `DPad` 用 `label`、`labels={{up,right,down,left}}`、`repeat` 和 `onPress(direction)`。连发时用函数式状态更新。`Marquee` 用 `label`、`speed`、`reverse`、`fade`、`paused + onPausedChange` 或 `defaultPaused`。循环复制的 children 仅放静态内容，避免重复 id 与焦点。
+
+### 天气与数据
+
+- `Sky` 传十进制 `hour`、`scene`（coast、alpine、sky）、`weather`（clear、cloudy、rain、snow）与 `paused`。装饰用途省略 `label`。`SunPath` 需要 `label`，用 `value + onValueChange` 或 `defaultValue` 选择 0–24 小时，`step` 默认 0.25，`sunrise` 和 `sunset` 来自调用方。
+- `WindRose` 用 `label`、`data` 和可选 `labels`，从北顺时针排列，选择值为扇区索引。`RangeBrush` 传 `labels={[起点,终点]}` 与 `data`，选择值是含两端的索引元组。均支持 `value + onValueChange` 或 `defaultValue`、`formatValue`、`accent`、`disabled`。
+- `Sankey` 的 `links` 每项有 `id, source, target, value`，可设 `color, targetColor`。`paused` 暂停流光。`DonutChart` 的 `data` 每项有 `id, label, value` 与可选 `color`，支持 `gap`、`thickness`、`center`。均传 `label`，使用唯一的字符串 id 作为 `value` 或 `defaultValue`。`onValueChange(id)` 选择，`formatValue(number)` 显示单位。
+- `DataTable` 传 `label`、`rows`、稳定的 `rowKey(row)` 和 `columns`，列含 `key, label, value(row)` 及可选 `render(row), align, sortable`。以 `sort + onSortChange` 或 `defaultSort` 提供 `{key,direction}`，direction 为 asc 或 desc。
+- `Combobox` 传 `label`、`items=[{label,value,keywords?,disabled?}]`，使用 `value + onValueChange(string)` 或 `defaultValue`。`keywords` 是字符串数组。提供 `placeholder` 和 `emptyLabel`。只在确认选项后提交值。
 
 ## 0.4.0 新增
 

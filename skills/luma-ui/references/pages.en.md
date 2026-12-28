@@ -9,8 +9,8 @@ Choose a new directory. The installed Skill includes the React package and demo 
 ```sh
 skill="$HOME/.agents/skills/luma-ui"
 [ -f "$skill/SKILL.md" ] || skill="${CODEX_HOME:-$HOME/.codex}/skills/luma-ui"
-node "$skill/scripts/create-example.mjs" astra ./astra-demo
-cd astra-demo
+node "$skill/scripts/create-example.mjs" atelier ./atelier-demo
+cd atelier-demo
 npm install
 npm run build
 npm run dev
@@ -20,26 +20,40 @@ These commands cover global installations made by the skills CLI and installatio
 
 ## Reuse a flow in an existing project
 
-On the website, open an example and choose **View source** or **Download project**. The Skill includes the same implementation in `assets/examples/src/showcase/` and media in `assets/examples/public/`. In the repository these directories live under `apps/site/`. Keep the host's data, authentication, error recovery and interactions. Check notifications, theme, routing and CSS cascade layers. All 13 apps read the language from `src/shared.ts`. Aural, Lenso, Pulse and Still share `copy.ts`. The toolbar switches languages in place. Keep stored values and user notes stable.
+On the website, open an example and choose **View source** or **Download project**. The Skill includes the same implementation in `assets/examples/src/showcase/` and media in `assets/examples/public/`. In the repository these directories live under `apps/site/`. Keep the host's data, authentication, error recovery and interactions. Check notifications, theme, routing and CSS cascade layers. All 20 apps read the language from `src/shared.ts`. Aural, Lenso, Pulse and Still share `copy.ts`. The toolbar switches languages in place. Keep stored values and user notes stable.
 
-| Template | Live app                                                           | Entry and logic                                       | What to test                                                                                                |
-| -------- | ------------------------------------------------------------------ | ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| `astra`  | [Astra](https://yhgcs.github.io/luma-ui/?lang=en#/examples/astra)  | Astra.tsx, observation.ts, storage.ts                 | Rotate the planet and compass, change worlds and save a note. Reload and restore the observation.           |
-| `fizz`   | [Fizz](https://yhgcs.github.io/luma-ui/?lang=en#/examples/fizz)    | Fizz.tsx, Glass.tsx, mix.ts, storage.ts               | Change the flavor, volume and strength. Peel back the label, save a recipe and download it.                 |
-| `folio`  | [Folio](https://yhgcs.github.io/luma-ui/?lang=en#/examples/folio)  | Folio.tsx, plates.ts, storage.ts                      | Turn a page, magnify a wing, open a marker and annotate the plate. Filter by bookmarks.                     |
-| `relay`  | [Relay](https://yhgcs.github.io/luma-ui/?lang=en#/examples/relay)  | Relay.tsx, pipeline.ts, storage.ts                    | Edit the input, reorder steps, pause and resume a run, then compare its log with the exported TXT.          |
-| `ridge`  | [Ridge](https://yhgcs.github.io/luma-ui/?lang=en#/examples/ridge)  | Ridge.tsx, Terrain.tsx, trails.ts, storage.ts         | Scrub the trail and elevation profile. Zoom, set a time and pace, replay and reload a saved trip.           |
-| `halo`   | [Halo](https://yhgcs.github.io/luma-ui/?lang=en#/examples/halo)    | Halo.tsx, Lamp.tsx, storage.ts                        | Set power, color, intensity and direction. Save, recall, rename and remove a scene after reloading.         |
-| `alto`   | [Alto](https://yhgcs.github.io/luma-ui/?lang=en#/examples/alto)    | Alto.tsx, Panorama.tsx, rail.ts, storage.ts           | Select a stop, date, departure and seats. Slide to book, download a sample ticket and cancel.               |
-| `forma`  | [Forma](https://yhgcs.github.io/luma-ui/?lang=en#/examples/forma)  | Forma.tsx, PosterArt.tsx, poster.ts, exportPoster.tsx | Adjust the title and gradient. Scrub, undo, redo and verify static and moving exports.                      |
-| `orbit`  | [Orbit](https://yhgcs.github.io/luma-ui/?lang=en#/examples/orbit)  | Orbit.tsx, OrbitArt.tsx, planner.ts, storage.ts       | Change dates, create and reorder tasks, search, reschedule, undo a deletion and verify the weekly chart.    |
-| `shop`   | [Aural](https://yhgcs.github.io/luma-ui/?lang=en#/examples/shop)   | Shop.tsx, cart.ts, storage.ts                         | Pick a finish and package, add to bag, change quantities, revisit delivery, place a demo order and rate it. |
-| `studio` | [Lenso](https://yhgcs.github.io/luma-ui/?lang=en#/examples/studio) | Studio.tsx, develop.ts                                | Import a photo, try presets, adjust levels, undo and redo, compare results and export.                      |
-| `pulse`  | [Pulse](https://yhgcs.github.io/luma-ui/?lang=en#/examples/pulse)  | Pulse.tsx, activity.ts, storage.ts                    | Choose a day, change goals, add and edit a workout, check the linked charts and delete a record.            |
-| `focus`  | [Still](https://yhgcs.github.io/luma-ui/?lang=en#/examples/focus)  | Focus.tsx, timer.ts, recordings.ts, storage.ts        | Change tracks, scrub, choose a duration, pause and resume. Try the 10-second session to check completion.   |
+| Template  | Live app                                                              | Entry and logic                                       | What to test                                                                                                |
+| --------- | --------------------------------------------------------------------- | ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `atelier` | [Atelier](https://yhgcs.github.io/luma-ui/?lang=en#/examples/atelier) | Atelier.tsx, Timepiece.tsx, caliber.ts, storage.ts    | Change three finishes, pull the layers apart, check the total, save and reload.                             |
+| `cirrus`  | [Cirrus](https://yhgcs.github.io/luma-ui/?lang=en#/examples/cirrus)   | Cirrus.tsx, forecasts.ts, storage.ts                  | Change location, day and units. Drag and reopen a saved time window.                                        |
+| `posta`   | [Posta](https://yhgcs.github.io/luma-ui/?lang=en#/examples/posta)     | Posta.tsx, Postcard.tsx, postcardExport.ts            | Write a message, draw and undo a stroke, change the stamp, preview and inspect the PNG.                     |
+| `pico`    | [Pico](https://yhgcs.github.io/luma-ui/?lang=en#/examples/pico)       | Pico.tsx, sprites.ts, storage.ts                      | Paint, duplicate, shift and undo a frame. Change speed and export SVG and PNG.                              |
+| `kino`    | [Kino](https://yhgcs.github.io/luma-ui/?lang=en#/examples/kino)       | Kino.tsx, Playbill.tsx, festival.ts, storage.ts       | Filter by venue, replace a clash and inspect the calendar.                                                  |
+| `grid`    | [Gridline](https://yhgcs.github.io/luma-ui/?lang=en#/examples/grid)   | Grid.tsx, energy.ts, storage.ts                       | Edit the rate and devices, sort by usage and check zero demand and CSV.                                     |
+| `crumb`   | [Crumb](https://yhgcs.github.io/luma-ui/?lang=en#/examples/crumb)     | Crumb.tsx, Bread.tsx, baking.ts, storage.ts           | Scale a bake, check ingredients, plan across midnight and reload a running timer.                           |
+| `astra`   | [Astra](https://yhgcs.github.io/luma-ui/?lang=en#/examples/astra)     | Astra.tsx, observation.ts, storage.ts                 | Rotate the planet and compass, change worlds and save a note. Reload and restore the observation.           |
+| `fizz`    | [Fizz](https://yhgcs.github.io/luma-ui/?lang=en#/examples/fizz)       | Fizz.tsx, Glass.tsx, mix.ts, storage.ts               | Change the flavor, volume and strength. Peel back the label, save a recipe and download it.                 |
+| `folio`   | [Folio](https://yhgcs.github.io/luma-ui/?lang=en#/examples/folio)     | Folio.tsx, plates.ts, storage.ts                      | Turn a page, magnify a wing, open a marker and annotate the plate. Filter by bookmarks.                     |
+| `relay`   | [Relay](https://yhgcs.github.io/luma-ui/?lang=en#/examples/relay)     | Relay.tsx, pipeline.ts, storage.ts                    | Edit the input, reorder steps, pause and resume a run, then compare its log with the exported TXT.          |
+| `ridge`   | [Ridge](https://yhgcs.github.io/luma-ui/?lang=en#/examples/ridge)     | Ridge.tsx, Terrain.tsx, trails.ts, storage.ts         | Scrub the trail and elevation profile. Zoom, set a time and pace, replay and reload a saved trip.           |
+| `halo`    | [Halo](https://yhgcs.github.io/luma-ui/?lang=en#/examples/halo)       | Halo.tsx, Lamp.tsx, storage.ts                        | Set power, color, intensity and direction. Save, recall, rename and remove a scene after reloading.         |
+| `alto`    | [Alto](https://yhgcs.github.io/luma-ui/?lang=en#/examples/alto)       | Alto.tsx, Panorama.tsx, rail.ts, storage.ts           | Select a stop, date, departure and seats. Slide to book, download a sample ticket and cancel.               |
+| `forma`   | [Forma](https://yhgcs.github.io/luma-ui/?lang=en#/examples/forma)     | Forma.tsx, PosterArt.tsx, poster.ts, exportPoster.tsx | Adjust the title and gradient. Scrub, undo, redo and verify static and moving exports.                      |
+| `orbit`   | [Orbit](https://yhgcs.github.io/luma-ui/?lang=en#/examples/orbit)     | Orbit.tsx, OrbitArt.tsx, planner.ts, storage.ts       | Change dates, create and reorder tasks, search, reschedule, undo a deletion and verify the weekly chart.    |
+| `shop`    | [Aural](https://yhgcs.github.io/luma-ui/?lang=en#/examples/shop)      | Shop.tsx, cart.ts, storage.ts                         | Pick a finish and package, add to bag, change quantities, revisit delivery, place a demo order and rate it. |
+| `studio`  | [Lenso](https://yhgcs.github.io/luma-ui/?lang=en#/examples/studio)    | Studio.tsx, develop.ts                                | Import a photo, try presets, adjust levels, undo and redo, compare results and export.                      |
+| `pulse`   | [Pulse](https://yhgcs.github.io/luma-ui/?lang=en#/examples/pulse)     | Pulse.tsx, activity.ts, storage.ts                    | Choose a day, change goals, add and edit a workout, check the linked charts and delete a record.            |
+| `focus`   | [Still](https://yhgcs.github.io/luma-ui/?lang=en#/examples/focus)     | Focus.tsx, timer.ts, recordings.ts, storage.ts        | Change tracks, scrub, choose a duration, pause and resume. Try the 10-second session to check completion.   |
 
 ## State and limits
 
+- **Atelier** Each of the 64 builds uses a case, dial and strap ID. Use those three values for both pricing and appearance. Keep up to 12 saved builds in the browser. The demo does not place orders.
+- **Cirrus** The three forecasts are fictional. Both endpoint hours count towards the mean. Calculate before converting units and keep indices from 0 to 24. Up to 12 windows can be saved.
+- **Posta** Messages and strokes live in page memory and clear on reload. The browser creates a PNG containing the user’s writing. Explain local processing and compare line breaks and pen positions with the preview.
+- **Pico** Each book contains 1–12 frames of 16 × 16 cells. Commit one history entry per stroke. The empty string represents transparency. Check the animation SVG and the horizontal PNG sheet for frame order.
+- **Kino** The three-day festival has 18 fictional screenings. Store show IDs. Ask which to keep on overlap and allow adjacent screenings. Use UTC for the calendar file and export only the final choices.
+- **Gridline** Use a single simulated allocation for the charts, table and CSV. After changing solar or battery supply, reconcile delivered energy with total demand. Handle zero demand without dividing by zero.
+- **Crumb** Derive quantities from the chosen recipe and serving count. Work back from the finish time and preserve the previous-day indicator. Restore a running timer from its deadline and a paused timer from seconds remaining.
 - **Astra** Three fictional worlds share the active bearing. Manual input stops auto-rotation. Restore both coordinates and text for up to 60 local observations.
 - **Fizz** This mixes a virtual soda. Store extras by id. Match milliliters in the glass to the exported recipe. Keep up to 24 local recipes.
 - **Folio** Six decorative plates are drawn in plates.ts. Each can hold a bookmark and a note independently. Test removing the last item in the filtered view.

@@ -14,6 +14,14 @@
 | Edit in steps               | Sheet, Steps, ActionMenu                  | Esc dismisses the innermost layer. Return focus on close. Include an explicit save or finish action.                                                   |
 | Reveal a heading            | TextReveal                                | Keep it short. Display long copy, errors and important amounts immediately.                                                                            |
 
+## Interaction patterns in 0.5.0
+
+- **Objects and layers.** Omit `seconds` for a live AnalogClock or pass seconds since midnight for a fixed preview. Arrow keys skip disabled choices in MaterialPicker and CardFan. Keep ExplodedView layers decorative, put interactive controls outside and expose the separation as text. Check focus returns to the trigger when MorphPanel closes.
+- **Paper and ink.** Keep an Envelope preview static and edit the message in a separate form. Share the InkStamp state with the preview. In SignaturePad, Space or Enter starts and finishes a stroke. Arrows move the pen, Shift increases the step and Escape cancels the pending stroke. Export only completed strokes.
+- **Weather and time.** Link Sky and SunPath with a decimal hour as in [DaylightPanel](DaylightPanel.tsx). Provide labels and units for WindRose sectors. RangeBrush has two focusable ends. Drag the center to move the interval. Include both endpoints in summaries and test again after a resize.
+- **Pixels and loops.** Move with arrows, paint with Space or Enter and erase with Backspace or Delete on PixelCanvas. Keep SpritePlayer dimensions and frame order consistent with exports. DPad holds repeat until release or cancellation. Offer pause controls for scrolling text and animation, with explicit playback under reduced motion.
+- **Filtering and charts.** Navigate Combobox with arrows, commit with Enter, dismiss the query with Escape and leave with Tab. Sort DataTable by raw values and format cells separately. Use stable IDs for Sankey flows and DonutChart segments. Verify keyboard activation matches a click and clear obsolete selections with the dataset.
+
 ## Interaction patterns in 0.4.0
 
 - **Orientation.** [PlanetPanel.tsx](PlanetPanel.tsx) shares one `value` and `onValueChange` between Planet and Compass. Degrees wrap from 359 to 0. Test dragging, arrows and Page Up or Down. Size the Starfield layer and disable pointer events on decorative backgrounds. Prefer 3–8 short commands with icons and text labels in RadialMenu. Check Escape and focus restoration.
