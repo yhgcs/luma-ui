@@ -11,7 +11,7 @@ from unittest.mock import patch, call
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import mirror
 
-VERSION = "0.4.0"
+VERSION = json.loads((Path(__file__).resolve().parents[1] / "package.json").read_text())["version"]
 URL = "https://example.org/luma-ui/"
 
 

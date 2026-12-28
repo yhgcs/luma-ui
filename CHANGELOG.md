@@ -2,9 +2,28 @@
 
 [English](CHANGELOG.en.md) · [项目首页](README.md)
 
+## 0.5.0 · 2026-12-28
+
+[20 个新组件](https://yhgcs.github.io/luma-ui/?lang=zh#/components?group=new)让组件总数达到 100。新增七个可在线操作、阅读源码和下载的页面案例，支持中英文切换。React 18.2 至 18.x 和 19.x 仍可使用原来的导入路径与样式入口。
+
+| 应用                                                                             | 可以体验的操作                                                 | 使用的新增组件                                                |
+| -------------------------------------------------------------------------------- | -------------------------------------------------------------- | ------------------------------------------------------------- |
+| [Atelier · 腕表定制](https://yhgcs.github.io/luma-ui/?lang=zh#/examples/atelier) | 选择表盘、表壳和表带。拖动拆解腕表，再保存专属配置。           | `AnalogClock`、`MaterialPicker`、`ExplodedView`、`MorphPanel` |
+| [Cirrus · 天气景观](https://yhgcs.github.io/luma-ui/?lang=zh#/examples/cirrus)   | 追随日光穿过三个地点，查看逐小时的天气，收藏适合出行的时间段。 | `Sky`、`SunPath`、`WindRose`、`RangeBrush`                    |
+| [Posta · 手写明信片](https://yhgcs.github.io/luma-ui/?lang=zh#/examples/posta)   | 选一张原创风景卡，写下寄语、落笔签名、盖上邮戳，再导出为图片。 | `Envelope`、`CardFan`、`SignaturePad`、`InkStamp`             |
+| [Pico · 像素动画](https://yhgcs.github.io/luma-ui/?lang=zh#/examples/pico)       | 画出像素角色，复制和移动每一帧，调节播放速度并导出精灵图。     | `PixelCanvas`、`SpritePlayer`、`DPad`、`Marquee`              |
+| [Kino · 短片影展](https://yhgcs.github.io/luma-ui/?lang=zh#/examples/kino)       | 浏览原创海报和虚构片单，处理撞场，把个人观影计划导入日历。     | `Marquee`、`Combobox`、`InkStamp`、`MorphPanel`               |
+| [Gridline · 能流看板](https://yhgcs.github.io/luma-ui/?lang=zh#/examples/grid)   | 分配光伏与电网供电，切换设备和场景，追踪用电成本并导出报表。   | `Sankey`、`DonutChart`、`DataTable`、`Combobox`               |
+| [Crumb · 烘焙计划](https://yhgcs.github.io/luma-ui/?lang=zh#/examples/crumb)     | 搭配面包配方，按份量换算食材，从出炉时间反推步骤并启动计时。   | `AnalogClock`、`MorphPanel`、`InkStamp`                       |
+
+- 官网新增第五个可交互场景。用[日光示例](skills/luma-ui/references/DaylightPanel.tsx)学习联动天空、时间和雨景。
+- 两份 README 各新增五组组件与七个页面的循环录屏。偏好减少动态效果时展示静态封面。
+- Skill 包含 20 个项目模板、完整的 0.5.0 组件包、双语选型与手势指南。用 `node skills/luma-ui/scripts/create-example.mjs atelier ./my-watch` 从已打包的源码树生成腕表项目。
+- [GitHub Pages](https://yhgcs.github.io/luma-ui/?lang=zh#/) 与 [vipdev.top](https://vipdev.top/luma-ui/?lang=zh#/) 提供相同的构建和下载清单。
+
 ## 0.4.0 · 2026-12-28
 
-[新增 20 个组件](https://yhgcs.github.io/luma-ui/?lang=zh#/components?group=new)，组件总数达到 80。样式入口和 React 兼容范围保持不变。五个新增应用均提供在线交互、源码和独立工程下载。
+[新增 20 个组件](https://yhgcs.github.io/luma-ui/?lang=zh#/components)，组件总数达到 80。样式入口和 React 兼容范围保持不变。五个新增应用均提供在线交互、源码和独立工程下载。
 
 | 在线案例                                                                       | 新增导出                                                      |
 | ------------------------------------------------------------------------------ | ------------------------------------------------------------- |
@@ -21,7 +40,7 @@
 
 ## 0.3.0 · 2026-12-28
 
-一次安装提供 60 个 React 组件。[体验本版 20 个新组件](https://yhgcs.github.io/luma-ui/?lang=zh#/components?group=new)或[浏览八个可运行应用](https://yhgcs.github.io/luma-ui/?lang=zh#/examples)。
+一次安装提供 60 个 React 组件。[体验本版 20 个新组件](https://yhgcs.github.io/luma-ui/?lang=zh#/components)或[浏览八个可运行应用](https://yhgcs.github.io/luma-ui/?lang=zh#/examples)。
 
 - **Halo 灯光实验室**用 PowerButton、ColorWheel、XYPad、LevelFader、CoverFlow 模拟灯光并保存场景。
 - **Alto 高山列车**用 RouteMap、WheelPicker、SeatMap、SlideConfirm、SplitFlap 完成选班、选座、确认与下载样票。订票过程为模拟。

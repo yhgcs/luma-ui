@@ -2,9 +2,28 @@
 
 [简体中文](CHANGELOG.md) · [Overview](README.en.md)
 
+## 0.5.0 · 2026-12-28
+
+[20 new components](https://yhgcs.github.io/luma-ui/?lang=en#/components?group=new) bring the library to 100. Seven new bilingual apps include live previews, the running source and standalone downloads. React 18.2–18.x and 19.x keep the same imports and stylesheet.
+
+| App                                                                                    | Try it                                                                                              | New components in use                                         |
+| -------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| [Atelier · Watch atelier](https://yhgcs.github.io/luma-ui/?lang=en#/examples/atelier)  | Choose a dial, case and strap. Pull the watch apart and save your custom build.                     | `AnalogClock`, `MaterialPicker`, `ExplodedView`, `MorphPanel` |
+| [Cirrus · Weather atlas](https://yhgcs.github.io/luma-ui/?lang=en#/examples/cirrus)    | Follow daylight across three locations, explore hourly forecasts and save a window to head outside. | `Sky`, `SunPath`, `WindRose`, `RangeBrush`                    |
+| [Posta · Postcard studio](https://yhgcs.github.io/luma-ui/?lang=en#/examples/posta)    | Choose an illustrated card, write a note, sign and stamp it, then export the artwork.               | `Envelope`, `CardFan`, `SignaturePad`, `InkStamp`             |
+| [Pico · Pixel animator](https://yhgcs.github.io/luma-ui/?lang=en#/examples/pico)       | Draw a pixel character, duplicate and shift frames, adjust playback and export a sprite sheet.      | `PixelCanvas`, `SpritePlayer`, `DPad`, `Marquee`              |
+| [Kino · Short film festival](https://yhgcs.github.io/luma-ui/?lang=en#/examples/kino)  | Browse original posters for a fictional festival, resolve clashes and export your own calendar.     | `Marquee`, `Combobox`, `InkStamp`, `MorphPanel`               |
+| [Gridline · Energy dashboard](https://yhgcs.github.io/luma-ui/?lang=en#/examples/grid) | Balance solar and grid power, change loads and scenarios, track cost and export a report.           | `Sankey`, `DonutChart`, `DataTable`, `Combobox`               |
+| [Crumb · Bread planner](https://yhgcs.github.io/luma-ui/?lang=en#/examples/crumb)      | Choose a bake, scale ingredients, work backwards from serving time and start a step timer.          | `AnalogClock`, `MorphPanel`, `InkStamp`                       |
+
+- The fifth home scene makes the sky interactive. [DaylightPanel](skills/luma-ui/references/DaylightPanel.tsx) links the time, landscape and showers.
+- Each README adds five component recordings and seven app walkthroughs, with still images for reduced motion.
+- The Skill includes 20 project templates, the 0.5.0 package and bilingual selection and gesture guides. Run `node skills/luma-ui/scripts/create-example.mjs atelier ./my-watch` from a bundled checkout to create a watch app.
+- [GitHub Pages](https://yhgcs.github.io/luma-ui/?lang=en#/) and [vipdev.top](https://vipdev.top/luma-ui/?lang=en#/) serve the same build and downloads.
+
 ## 0.4.0 · 2026-12-28
 
-[20 new components](https://yhgcs.github.io/luma-ui/?lang=en#/components?group=new) bring the library to 80. The CSS entry point and React peer range are unchanged. Each of the five new apps can be opened, inspected and downloaded separately.
+[20 new components](https://yhgcs.github.io/luma-ui/?lang=en#/components) bring the library to 80. The CSS entry point and React peer range are unchanged. Each of the five new apps can be opened, inspected and downloaded separately.
 
 | App                                                                                 | New exports                                                   |
 | ----------------------------------------------------------------------------------- | ------------------------------------------------------------- |
@@ -21,7 +40,7 @@
 
 ## 0.3.0 · 2026-12-28
 
-The package now includes 60 React components. [Try the 20 additions](https://yhgcs.github.io/luma-ui/?lang=en#/components?group=new) or [open one of eight working apps](https://yhgcs.github.io/luma-ui/?lang=en#/examples).
+The package now includes 60 React components. [Try the 20 additions](https://yhgcs.github.io/luma-ui/?lang=en#/components) or [open one of eight working apps](https://yhgcs.github.io/luma-ui/?lang=en#/examples).
 
 - **Halo** combines PowerButton, ColorWheel, XYPad, LevelFader and CoverFlow in a lighting simulator with saved scenes.
 - **Alto** uses RouteMap, WheelPicker, SeatMap, SlideConfirm and SplitFlap to pick a departure and seats, confirm a simulated booking and download a sample ticket.
