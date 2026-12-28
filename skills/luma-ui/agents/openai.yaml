@@ -1,4 +1,4 @@
 interface:
   display_name: 'Luma UI'
-  short_description: '用 Luma UI 的 60 个组件构建交互界面，从八套 React 页面模板起步并验证动效'
-  default_prompt: '用 $luma-ui 从 Forma 模板创建动态海报编辑器，支持拖拽排字、曲线调整和导出。验证键盘、窄屏与减少动态效果，启动预览。'
+  short_description: '用 Luma UI 的 80 个组件构建交互界面，从13 套 React 页面模板起步并验证动效'
+  default_prompt: '用 $luma-ui 从 Ridge 模板创建山径计划页，联动地图、海拔和行程回放。验证键盘、窄屏与减少动态效果，启动预览。'

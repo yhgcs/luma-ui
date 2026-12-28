@@ -1,7 +1,52 @@
 // The same manifest drives the website downloads and the installed skill's scaffolder.
-export const bundledVersion = '0.3.0'
+export const bundledVersion = '0.4.0'
 export const packageFilename = 'luma-kit-react-' + bundledVersion + '.tgz'
 export const projects = {
+  astra: {
+    title: 'Astra · 深空观测站',
+    english: 'Astra · Deep space',
+    theme: 'dark',
+    files: ['Astra.tsx', 'astra.css', 'observation.ts', 'storage.ts'],
+    about: 'A fictional observatory. Notes stay in this browser.',
+    images: [],
+    note: '星球与观测记录为创意模拟，笔记保存在本机。',
+  },
+  fizz: {
+    title: 'Fizz · 气泡调饮',
+    english: 'Fizz · Soda studio',
+    theme: 'light',
+    files: ['Fizz.tsx', 'fizz.css', 'Glass.tsx', 'glass.css', 'mix.ts', 'storage.ts'],
+    about: 'Recipes stay in this browser. No orders are placed.',
+    images: [],
+    note: '配方只保存在本机，不产生订单。',
+  },
+  folio: {
+    title: 'Folio · 蝴蝶图鉴',
+    english: 'Folio · Butterfly folio',
+    theme: 'light',
+    files: ['Folio.tsx', 'folio.css', 'plates.ts', 'storage.ts'],
+    about: 'Original decorative wing studies. Notes and bookmarks stay in this browser.',
+    images: [],
+    note: '蝶翼为原创装饰图案，收藏和笔记保存在本机。',
+  },
+  relay: {
+    title: 'Relay · 文本工作流',
+    english: 'Relay · Text workflow',
+    theme: 'light',
+    files: ['Relay.tsx', 'relay.css', 'pipeline.ts', 'storage.ts'],
+    about: 'Transforms run locally in the browser. Input is never uploaded.',
+    images: [],
+    note: '文本仅在浏览器内处理，输入不上传。',
+  },
+  ridge: {
+    title: 'Ridge · 山径计划',
+    english: 'Ridge · Trail planner',
+    theme: 'light',
+    files: ['Ridge.tsx', 'ridge.css', 'Terrain.tsx', 'trails.ts', 'storage.ts'],
+    about: 'Illustrative terrain and routes for interaction demos only.',
+    images: [],
+    note: '地形与路线为虚构数据，仅用于交互演示。',
+  },
   halo: {
     title: 'Halo · 灯光实验室',
     english: 'Halo · Light lab',

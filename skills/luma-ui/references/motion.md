@@ -14,6 +14,14 @@
 | 分步编辑           | Sheet、Steps、ActionMenu                  | Esc 优先收起最内层，关闭归还焦点。添加保存或完成按钮，避免只靠拖动                               |
 | 文字进入视口       | TextReveal                                | 用于一行短标题。避免用于长文、验证错误或需要马上读取的金额                                       |
 
+## 0.4.0 的组合与手势
+
+- **观测与方位**　[PlanetPanel.tsx](PlanetPanel.tsx) 把同一组 `value` 与 `onValueChange` 传给 Planet 和 Compass。角度是 0–359 的整数，跨过零点自然环绕。指针拖动、方向键和 Page Up、Page Down 共用相同范围。Starfield 只作背景，装入有宽高的定位层，纯装饰时关闭指针事件。RadialMenu 最好使用 3–8 个带图标的短命令，保留每项的文字 `label`，验证 Esc 退出和焦点回到触发器。
+- **即时反馈**　LiquidGauge 读取 0–100 的百分比，不负责输入。用 Slider 改变原始数值并提供单位。`shape="fill"` 需要外层容器限定宽高与形状。PeelSticker 的正反面只放展示内容，支持点按和从右下向左上拖动。ChoiceChips 传唯一字符串数组，动态限制数量时仍要允许取消选择。ConfettiButton 搭配持久的成功文案，异步保存时在确认成功后触发反馈。
+- **翻阅与放大**　PageTurn 和 Filmstrip 使用相同顺序的 `{ id, label, content }`，共享从零开始的 `index`。筛选后按 id 重新查找位置。将 Magnifier 与 Hotspots 放在不同查看模式，避免重叠手势。标记使用相对图像左上角的 0–100 坐标。用 `data-no-turn` 排除自定义手势区域。验证键盘、手指松开及取消拖动。
+- **流程编辑**　FlowCanvas 的 `edges` 通过节点 id 连接。拖动或按方向键改变节点坐标，按住 Shift 加速。业务步骤顺序、节点位置与选中项应独立保存。TreeView 用左右键进出分组，回车选择叶节点。SplitPane 的方向是两个区域的排列方向，纵向布局需要定高，双击或按 Enter 复位。LogStream 只控制跟随滚动，暂停任务由宿主处理。日志行使用稳定 id，高频数据在应用层限长。
+- **路径与时间**　PanZoom 用双指、双击或 Alt 加滚轮缩放，支持加减键、方向键和 Home。通过 `data-no-pan` 留出自定义交互区域。将 PathProgress 与 ElevationChart 绑定到同一 0–100 进度值，保持底图比例并按路径长度等距采样高度。TimePicker 读写 `HH:mm`，内圈选 13–23 时与零时，外圈选 1–12 时。Enter 切换时分。日期、时区和跨日计算归宿主处理。
+
 ## 0.3.0 的手势与替代操作
 
 | 任务           | 组件                                       | 接入与验证                                                                                                                                     |

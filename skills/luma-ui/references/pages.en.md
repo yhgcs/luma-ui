@@ -9,8 +9,8 @@ Choose a new directory. The installed Skill includes the React package and demo 
 ```sh
 skill="$HOME/.agents/skills/luma-ui"
 [ -f "$skill/SKILL.md" ] || skill="${CODEX_HOME:-$HOME/.codex}/skills/luma-ui"
-node "$skill/scripts/create-example.mjs" pulse ./pulse-demo
-cd pulse-demo
+node "$skill/scripts/create-example.mjs" astra ./astra-demo
+cd astra-demo
 npm install
 npm run build
 npm run dev
@@ -20,10 +20,15 @@ These commands cover global installations made by the skills CLI and installatio
 
 ## Reuse a flow in an existing project
 
-On the website, open an example and choose **View source** or **Download project**. The Skill includes the same implementation in `assets/examples/src/showcase/` and media in `assets/examples/public/`. In the repository these directories live under `apps/site/`. Keep the host's data, authentication, error recovery and interactions. Check notifications, theme, routing and CSS cascade layers. All eight apps read the language from `src/shared.ts`. Aural, Lenso, Pulse and Still share `copy.ts`. The toolbar switches languages in place. Keep stored values and user notes stable.
+On the website, open an example and choose **View source** or **Download project**. The Skill includes the same implementation in `assets/examples/src/showcase/` and media in `assets/examples/public/`. In the repository these directories live under `apps/site/`. Keep the host's data, authentication, error recovery and interactions. Check notifications, theme, routing and CSS cascade layers. All 13 apps read the language from `src/shared.ts`. Aural, Lenso, Pulse and Still share `copy.ts`. The toolbar switches languages in place. Keep stored values and user notes stable.
 
 | Template | Live app                                                           | Entry and logic                                       | What to test                                                                                                |
 | -------- | ------------------------------------------------------------------ | ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `astra`  | [Astra](https://yhgcs.github.io/luma-ui/?lang=en#/examples/astra)  | Astra.tsx, observation.ts, storage.ts                 | Rotate the planet and compass, change worlds and save a note. Reload and restore the observation.           |
+| `fizz`   | [Fizz](https://yhgcs.github.io/luma-ui/?lang=en#/examples/fizz)    | Fizz.tsx, Glass.tsx, mix.ts, storage.ts               | Change the flavor, volume and strength. Peel back the label, save a recipe and download it.                 |
+| `folio`  | [Folio](https://yhgcs.github.io/luma-ui/?lang=en#/examples/folio)  | Folio.tsx, plates.ts, storage.ts                      | Turn a page, magnify a wing, open a marker and annotate the plate. Filter by bookmarks.                     |
+| `relay`  | [Relay](https://yhgcs.github.io/luma-ui/?lang=en#/examples/relay)  | Relay.tsx, pipeline.ts, storage.ts                    | Edit the input, reorder steps, pause and resume a run, then compare its log with the exported TXT.          |
+| `ridge`  | [Ridge](https://yhgcs.github.io/luma-ui/?lang=en#/examples/ridge)  | Ridge.tsx, Terrain.tsx, trails.ts, storage.ts         | Scrub the trail and elevation profile. Zoom, set a time and pace, replay and reload a saved trip.           |
 | `halo`   | [Halo](https://yhgcs.github.io/luma-ui/?lang=en#/examples/halo)    | Halo.tsx, Lamp.tsx, storage.ts                        | Set power, color, intensity and direction. Save, recall, rename and remove a scene after reloading.         |
 | `alto`   | [Alto](https://yhgcs.github.io/luma-ui/?lang=en#/examples/alto)    | Alto.tsx, Panorama.tsx, rail.ts, storage.ts           | Select a stop, date, departure and seats. Slide to book, download a sample ticket and cancel.               |
 | `forma`  | [Forma](https://yhgcs.github.io/luma-ui/?lang=en#/examples/forma)  | Forma.tsx, PosterArt.tsx, poster.ts, exportPoster.tsx | Adjust the title and gradient. Scrub, undo, redo and verify static and moving exports.                      |
@@ -35,6 +40,11 @@ On the website, open an example and choose **View source** or **Download project
 
 ## State and limits
 
+- **Astra** Three fictional worlds share the active bearing. Manual input stops auto-rotation. Restore both coordinates and text for up to 60 local observations.
+- **Fizz** This mixes a virtual soda. Store extras by id. Match milliliters in the glass to the exported recipe. Keep up to 24 local recipes.
+- **Folio** Six decorative plates are drawn in plates.ts. Each can hold a bookmark and a note independently. Test removing the last item in the filtered view.
+- **Relay** Chain up to five distinct transformations from seven operations. Canvas positions only control layout. Step order determines execution. The browser stores the steps and keeps input in memory. Preview the first 300 rows and export the full output.
+- **Ridge** The terrain and trails are fictional. Never use them for navigation. Share percentage by path length across the chart and map. Save up to 12 local trips by route, time and pace. Test the +1 day marker.
 - **Halo** drives the lamp and its reflection from one Light object. Store up to 24 custom scenes alongside the presets. Select a saved scene to restore its settings. No actual hardware is connected.
 - **Alto** simulates the next 14 days of departures from one origin. A date and service identify occupied seats. Changing either resets new choices. Each sample ticket covers one to four seats. A production integration needs server-side reservation and verification.
 - **Forma** maps 120 frames to four seconds. Invert the easing curve at the timeline position. Group continuous edits and keep up to 50 undo steps. Export a 1600 × 2000 PNG or native SVG. Animated SVG uses script-free CSS and honors reduced motion. Write titles as text nodes and release temporary object URLs.

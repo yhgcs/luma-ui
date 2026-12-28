@@ -9,8 +9,8 @@
 ```sh
 skill="$HOME/.agents/skills/luma-ui"
 [ -f "$skill/SKILL.md" ] || skill="${CODEX_HOME:-$HOME/.codex}/skills/luma-ui"
-node "$skill/scripts/create-example.mjs" pulse ./pulse-demo
-cd pulse-demo
+node "$skill/scripts/create-example.mjs" astra ./astra-demo
+cd astra-demo
 npm install
 npm run build
 npm run dev
@@ -18,25 +18,35 @@ npm run dev
 
 示例适用于通过 skills 命令全局安装或放在 Codex 目录中的 Skill。若只在项目内安装，按实际路径调整 `skill`，例如 `.agents/skills/luma-ui`。脚本只创建新目录，包含 Vite 入口、TypeScript 配置、依赖声明、样式、对应素材和 `vendor/` 下的本地组件包。框架与构建依赖仍需 npm 缓存或网络。生成后按用户需要改动功能和文案，交付时提供可操作的预览地址。
 
-独立项目右上角可切换中英文。八个案例都从 `src/shared.ts` 接收当前语言。Aural、Lenso、Pulse 和 Still 共用 `copy.ts`。切换时保留表单值和已有记录。
+独立项目右上角可切换中英文。13 个案例都从 `src/shared.ts` 接收当前语言。Aural、Lenso、Pulse 和 Still 共用 `copy.ts`。切换时保留表单值和已有记录。
 
 ## 在已有工程里复用
 
 打开官网 `#/examples`，进入目标页面后可查阅「查看源码」和「下载独立项目」。本地技能包的 `assets/examples/src/showcase/` 包含相同实现，素材在 `assets/examples/public/`。工程源码中的对应目录是 `apps/site/`。只引入所需组件和资源。检查宿主的通知、主题、路由和 CSS 层顺序。保留用户的数据来源、登录状态、错误恢复和已有交互。
 
-| 模板参数 | 官网路由                                                          | 入口与业务逻辑                                        | 交互验证                                                             |
-| -------- | ----------------------------------------------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------- |
-| halo     | [Halo](https://yhgcs.github.io/luma-ui/?lang=zh#/examples/halo)   | Halo.tsx、Lamp.tsx、storage.ts                        | 开关、调色、移动光斑，保存场景，刷新后重选并改名或删除               |
-| alto     | [Alto](https://yhgcs.github.io/luma-ui/?lang=zh#/examples/alto)   | Alto.tsx、Panorama.tsx、rail.ts、storage.ts           | 选站、调整日期和班次、选座、滑动确认、下载样票并取消                 |
-| forma    | [Forma](https://yhgcs.github.io/luma-ui/?lang=zh#/examples/forma) | Forma.tsx、PosterArt.tsx、poster.ts、exportPoster.tsx | 修改字形和渐变，拖动时间轴，撤销、重做，校验静态与动画导出           |
-| orbit    | [Orbit](https://yhgcs.github.io/luma-ui/?lang=zh#/examples/orbit) | Orbit.tsx、OrbitArt.tsx、planner.ts、storage.ts       | 切换日期，创建、排序、检索和改期，删除后撤销，验证周统计             |
-| shop     | `#/examples/shop`                                                 | Shop.tsx、cart.ts、storage.ts                         | 选择配色与版本，加入购物袋，改数量，回退配送步骤，完成模拟下单和评分 |
-| studio   | `#/examples/studio`                                               | Studio.tsx、develop.ts                                | 导入照片，应用预设，调整色阶，撤销后重做，拖动对比并下载图片         |
-| pulse    | `#/examples/pulse`                                                | Pulse.tsx、activity.ts、storage.ts                    | 选择日期，修改目标，新增与编辑记录，检查三个图表和删除后的状态       |
-| focus    | `#/examples/focus`                                                | Focus.tsx、timer.ts、recordings.ts、storage.ts        | 切歌，拖动波形，设置时长，暂停再继续，用 10 秒体验检查自然结束       |
+| 模板参数 | 官网路由                                                          | 入口与业务逻辑                                        | 交互验证                                                               |
+| -------- | ----------------------------------------------------------------- | ----------------------------------------------------- | ---------------------------------------------------------------------- |
+| astra    | [Astra](https://yhgcs.github.io/luma-ui/?lang=zh#/examples/astra) | Astra.tsx、observation.ts、storage.ts                 | 拖动球面和标尺，切换星球，保存观测，重载后从笔记回到原方位。           |
+| fizz     | [Fizz](https://yhgcs.github.io/luma-ui/?lang=zh#/examples/fizz)   | Fizz.tsx、Glass.tsx、mix.ts、storage.ts               | 切换果味，改变容量与浓度，揭开用量标签，保存并下载配方。               |
+| folio    | [Folio](https://yhgcs.github.io/luma-ui/?lang=zh#/examples/folio) | Folio.tsx、plates.ts、storage.ts                      | 滑动翻页，切换放大与标注，写批注，收藏后按收藏筛选。                   |
+| relay    | [Relay](https://yhgcs.github.io/luma-ui/?lang=zh#/examples/relay) | Relay.tsx、pipeline.ts、storage.ts                    | 输入多行文本，改变处理顺序，暂停再继续，核对日志与 TXT 导出。          |
+| ridge    | [Ridge](https://yhgcs.github.io/luma-ui/?lang=zh#/examples/ridge) | Ridge.tsx、Terrain.tsx、trails.ts、storage.ts         | 拖动路线和剖面，缩放地图，改时间与速度，回放路线并重新打开已保存计划。 |
+| halo     | [Halo](https://yhgcs.github.io/luma-ui/?lang=zh#/examples/halo)   | Halo.tsx、Lamp.tsx、storage.ts                        | 开关、调色、移动光斑，保存场景，刷新后重选并改名或删除                 |
+| alto     | [Alto](https://yhgcs.github.io/luma-ui/?lang=zh#/examples/alto)   | Alto.tsx、Panorama.tsx、rail.ts、storage.ts           | 选站、调整日期和班次、选座、滑动确认、下载样票并取消                   |
+| forma    | [Forma](https://yhgcs.github.io/luma-ui/?lang=zh#/examples/forma) | Forma.tsx、PosterArt.tsx、poster.ts、exportPoster.tsx | 修改字形和渐变，拖动时间轴，撤销、重做，校验静态与动画导出             |
+| orbit    | [Orbit](https://yhgcs.github.io/luma-ui/?lang=zh#/examples/orbit) | Orbit.tsx、OrbitArt.tsx、planner.ts、storage.ts       | 切换日期，创建、排序、检索和改期，删除后撤销，验证周统计               |
+| shop     | `#/examples/shop`                                                 | Shop.tsx、cart.ts、storage.ts                         | 选择配色与版本，加入购物袋，改数量，回退配送步骤，完成模拟下单和评分   |
+| studio   | `#/examples/studio`                                               | Studio.tsx、develop.ts                                | 导入照片，应用预设，调整色阶，撤销后重做，拖动对比并下载图片           |
+| pulse    | `#/examples/pulse`                                                | Pulse.tsx、activity.ts、storage.ts                    | 选择日期，修改目标，新增与编辑记录，检查三个图表和删除后的状态         |
+| focus    | `#/examples/focus`                                                | Focus.tsx、timer.ts、recordings.ts、storage.ts        | 切歌，拖动波形，设置时长，暂停再继续，用 10 秒体验检查自然结束         |
 
 ## 状态与边界
 
+- **Astra** 三颗虚构星球共享经度状态。手动旋转暂停自转，最多保存 60 条带经度的本地观测。坐标与正文一并恢复。
+- **Fizz** 只模拟调饮。配料按稳定 id 存储，杯中毫升数与导出内容应一致。最多保存 24 份本地配方。
+- **Folio** 六张装饰图版由 plates.ts 绘制。每张图可收藏和保存一条批注，删除批注保留收藏。只看收藏时检查移除最后一张的空状态。
+- **Relay** 七种本地变换最多串联五个不同步骤。画布位置只影响布局，步骤列表决定执行顺序。只保存操作序列，输入不写入本地存储。预览截取前 300 行，导出保留全部结果。
+- **Ridge** 路线和等高线均为示意，不能用于导航。地图与曲线共享路径长度百分比。计划保存路线、出发时间和速度，最多 12 条。核对跨日时间的 +1 标记。
 - **Halo** 由一个 Light 对象驱动台灯与光斑。预设之外最多保存 24 个场景，重选恢复参数。没有硬件调用。
 - **Alto** 从同一车站出发，提供未来 14 天的模拟班次。按日期和车次合并已占座位，切换班次或日期后清空新选择。每张样票 1–4 席。接真实系统时需由服务端锁座和核验结果，保留模拟标识直到接入完成。
 - **Forma** 以 120 帧表示 4 秒。曲线按横坐标反求进度。拖动编辑连续合并，保留 50 步历史。静态 PNG 为 1600 × 2000，动画 SVG 使用无脚本 CSS 并适配减少动态效果。用 DOM 文本节点写入标题，导出后释放临时 URL。

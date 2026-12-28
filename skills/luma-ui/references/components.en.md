@@ -1,4 +1,4 @@
-# Components and themes · Luma UI 0.3.0
+# Components and themes · Luma UI 0.4.0
 
 [简体中文](components.md) · [Skill guide](guide.en.md) · [Live component reference](https://yhgcs.github.io/luma-ui/?lang=en#/components)
 
@@ -47,6 +47,45 @@ import 'luma-kit-react/style.css'
 - `RollingNumber` takes a numeric `value` and optional decimals, minDigits, group, locale and duration. Put units next to it.
 - `ActivityRings` takes `label` and `rings={[{label,value,max,color,endColor}]}`. Each ring has its own range with max defaulting to 100. Set size, thickness or center children.
 - `TrendChart` and `Heatmap` take `label`, `data={[{label,value}]}`, `index` with `onIndexChange(number)` or `defaultIndex`, `color` and `formatValue(n)`. TrendChart takes height and area. Heatmap fills columns with 7 rows by default. Use max to share a color scale.
+
+## New in 0.4.0
+
+Open a component for prop types and runnable examples. For interaction contracts, see [motion and keyboard controls](motion.en.md).
+
+### [Astra · Deep space](https://yhgcs.github.io/luma-ui/?lang=en#/examples/astra)
+
+- [Planet](https://yhgcs.github.io/luma-ui/?lang=en#/components/planet) Rotate a shaded sphere to inspect the surface at different longitudes. `label`, `value / defaultValue`, `onValueChange`, `surface`, `rings`, `size`, `disabled`. Drag or use arrow keys to rotate. Page Up and Page Down turn by 15°. The globe and rings render locally.
+- [Starfield](https://yhgcs.github.io/luma-ui/?lang=en#/components/starfield) Move the vanishing point through a field of stars at different depths. `count`, `speed`, `color`, `paused`, `interactive`. Set the parent height. The vanishing point follows the pointer. Motion pauses offscreen and for reduced motion.
+- [Compass](https://yhgcs.github.io/luma-ui/?lang=en#/components/compass) Scrub through bearings on a continuous scale that wraps at north. `label`, `value / defaultValue`, `onValueChange`, `directions`, `disabled`. Use arrows for small changes and Home for north. Share a bearing with Planet to synchronize both controls.
+- [RadialMenu](https://yhgcs.github.io/luma-ui/?lang=en#/components/radialmenu) Fan actions out from a central button and navigate around the circle. `label`, `trigger`, `items`, `onSelect`, `radius`. Use icons or short labels. Arrow keys move around the circle and Escape returns to the trigger.
+
+### [Fizz · Soda studio](https://yhgcs.github.io/luma-ui/?lang=en#/examples/fizz)
+
+- [LiquidGauge](https://yhgcs.github.io/luma-ui/?lang=en#/components/liquidgauge) Watch two waves rise and settle as a value changes. `label`, `value`, `color`, `shape`, `size`, `bubbles`, `paused`, `children`. Use a value from 0 to 100 and fill to fit a custom vessel. Keep text on a contrasting background.
+- [PeelSticker](https://yhgcs.github.io/luma-ui/?lang=en#/components/peelsticker) Peel back the lower corner to reveal the content underneath. `label`, `children / reveal`, `open / defaultOpen`, `onOpenChange`, `size`, `disabled`. Drag the lower corner, click or press Space. Keep the underlying content non-interactive.
+- [ChoiceChips](https://yhgcs.github.io/luma-ui/?lang=en#/components/choicechips) Combine options as chips and remove selections even at the limit. `label`, `options`, `value / defaultValue`, `onValueChange`, `limit`, `disabled`. Selected chips stay removable at the limit. Keep values stable when translating labels.
+- [ConfettiButton](https://yhgcs.github.io/luma-ui/?lang=en#/components/confettibutton) Launch a spray of tumbling confetti on activation. `children`, `particles`, `colors`, `onClick`, `disabled`. Click or press Enter to celebrate. Call preventDefault in onClick to skip the burst while an action is pending.
+
+### [Folio · Butterfly folio](https://yhgcs.github.io/luma-ui/?lang=en#/examples/folio)
+
+- [PageTurn](https://yhgcs.github.io/luma-ui/?lang=en#/components/pageturn) Drag the page edge or press the arrow keys to turn illustrated pages. `label`, `items`, `index / defaultIndex`, `onIndexChange`, `controls`, `labels`. Drag left past a quarter of the page and release. Arrow keys, Home and End also turn pages.
+- [Filmstrip](https://yhgcs.github.io/luma-ui/?lang=en#/components/filmstrip) Browse thumbnails on a scrolling strip that keeps the selection in view. `label`, `items`, `index / defaultIndex`, `onIndexChange`, `size`. Scroll and select a frame or use arrow keys. Keep thumbnails free of interactive controls.
+- [Magnifier](https://yhgcs.github.io/luma-ui/?lang=en#/components/magnifier) Move a circular lens across an image to inspect fine details. `label`, `src / alt`, `zoom / size`, `active / defaultActive`, `onActiveChange`. Click to toggle the lens. Move with the pointer or arrows, press Home to center and Escape to close.
+- [Hotspots](https://yhgcs.github.io/luma-ui/?lang=en#/components/hotspots) Anchor notes to an image and tap a marker to inspect its details. `label`, `children`, `points`, `value / defaultValue`, `onValueChange`. Tap the same marker or press Escape to dismiss it. Use percentage coordinates to follow image resizing.
+
+### [Relay · Text workflow](https://yhgcs.github.io/luma-ui/?lang=en#/examples/relay)
+
+- [FlowCanvas](https://yhgcs.github.io/luma-ui/?lang=en#/components/flowcanvas) Drag nodes and trace the order of operations along animated connections. `label`, `nodes / defaultNodes`, `onNodesChange`, `edges`, `value / defaultValue`, `onValueChange`, `height / nodeWidth`, `movable / animated`, `snap`. Drag a node or move it with arrow keys. Hold Shift for larger steps. Coordinates exclude the canvas margins.
+- [SplitPane](https://yhgcs.github.io/luma-ui/?lang=en#/components/splitpane) Drag a divider or use the keyboard to resize adjacent panels. `label`, `first / second`, `direction`, `value / defaultValue`, `onValueChange`, `min / max`. Drag or use arrows to resize. Double-click or press Enter to reset. Give a vertical split a height.
+- [TreeView](https://yhgcs.github.io/luma-ui/?lang=en#/components/treeview) Open nested groups and move through the hierarchy with arrow keys. `label`, `items`, `value / defaultValue`, `onValueChange`, `expanded / defaultExpanded`, `onExpandedChange`. Left and Right navigate branches. Up and Down move focus. Jump by initial or press Enter to select a leaf.
+- [LogStream](https://yhgcs.github.io/luma-ui/?lang=en#/components/logstream) Follow incoming messages and pause automatic scrolling to read older entries. `label`, `entries`, `height`, `following / defaultFollowing`, `onFollowingChange`, `labels`. New entries follow automatically. Scroll up to pause, then resume to jump to the latest line. Keep row ids stable.
+
+### [Ridge · Trail planner](https://yhgcs.github.io/luma-ui/?lang=en#/examples/ridge)
+
+- [PanZoom](https://yhgcs.github.io/luma-ui/?lang=en#/components/panzoom) Pan a surface, pinch to zoom or explore with the keyboard. `label`, `children`, `value / defaultValue`, `onValueChange`, `maxScale`, `controls / labels`, `disabled`. Double-click, pinch or hold Alt and scroll to zoom. Use + and − to scale, arrows to pan, and Home to reset.
+- [PathProgress](https://yhgcs.github.io/luma-ui/?lang=en#/components/pathprogress) Drag a cursor along a custom route and measure progress by path length. `label`, `points`, `track / thickness`, `value / defaultValue`, `onValueChange`, `step`, `formatValue`, `color`, `disabled`. Drag along the route or use the arrows. Size the parent and supply the path in percentage coordinates.
+- [ElevationChart](https://yhgcs.github.io/luma-ui/?lang=en#/components/elevationchart) Read interpolated heights along a filled profile with a movable cursor. `label`, `values`, `formatHeight`, `height`, `value / defaultValue`, `onValueChange`, `step`, `formatValue`, `color`, `disabled`. Tap or drag to inspect interpolated values. Pass evenly spaced samples and share progress with a route.
+- [TimePicker](https://yhgcs.github.io/luma-ui/?lang=en#/components/timepicker) Set hours and minutes with analog hands or arrow keys. `label`, `labels`, `value / defaultValue`, `onValueChange`, `minuteStep`, `size`, `disabled`. Use the outer ring for 1–12 and the inner ring for 13–23 and midnight. Enter switches units. Arrows adjust the time.
 
 ## New in 0.3.0
 

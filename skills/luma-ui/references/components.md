@@ -1,4 +1,4 @@
-# Luma UI 0.3.0 组件与主题参考
+# Luma UI 0.4.0 组件与主题参考
 
 [English](components.en.md) · [中文在线参考](https://yhgcs.github.io/luma-ui/?lang=zh#/components)
 
@@ -49,6 +49,45 @@ import 'luma-kit-react/style.css'
 - `RollingNumber` 传数值 `value`，可设 decimals、minDigits、group、locale、duration。数字分组和小数精度由组件处理，单位放在旁边。
 - `ActivityRings` 传 `label` 和 `rings={[{label,value,max,color,endColor}]}`。每环独立计算进度，max 默认 100。可选 size、thickness 和中心 children。
 - `TrendChart` 和 `Heatmap` 传 `label`、`data={[{label,value}]}`。使用 `index` 与 `onIndexChange(number)` 或 `defaultIndex`，支持 `color` 和 `formatValue(n)`。TrendChart 可设 height 和 area。Heatmap 按列排布，rows 默认 7，max 用于统一颜色刻度。
+
+## 0.4.0 新增
+
+点击组件名可查看参数类型和可运行代码。控件组合与键盘约定见[动效指南](motion.md)。
+
+### [Astra · 深空观测站](https://yhgcs.github.io/luma-ui/?lang=zh#/examples/astra)
+
+- [Planet](https://yhgcs.github.io/luma-ui/?lang=zh#/components/planet) 拖动带光影和环带的球体，观察不同经度的纹理。 `label`、`value / defaultValue`、`onValueChange`、`surface`、`rings`、`size`、`disabled`。拖动或按左右键旋转。Page Up 和 Page Down 每次转动 15°。球面与环带在本地绘制。
+- [Starfield](https://yhgcs.github.io/luma-ui/?lang=zh#/components/starfield) 让多层星点沿视线飞行，靠近光心时改变透视。 `count`、`speed`、`color`、`paused`、`interactive`。给父容器设置高度。移入时光心随指针偏移，离开可视区或启用减少动态效果时静止。
+- [Compass](https://yhgcs.github.io/luma-ui/?lang=zh#/components/compass) 拖动环绕一周的方位刻度，平滑越过正北。 `label`、`value / defaultValue`、`onValueChange`、`directions`、`disabled`。按方向键微调，Home 指向正北。将同一个角度传给 Planet 可联动两个控件。
+- [RadialMenu](https://yhgcs.github.io/luma-ui/?lang=zh#/components/radialmenu) 从中心展开一圈快捷操作，沿圆周选择。 `label`、`trigger`、`items`、`onSelect`、`radius`。用简短文字或图标。方向键沿圆周移动，按 Esc 返回触发器。
+
+### [Fizz · 气泡调饮](https://yhgcs.github.io/luma-ui/?lang=zh#/examples/fizz)
+
+- [LiquidGauge](https://yhgcs.github.io/luma-ui/?lang=zh#/components/liquidgauge) 数值改变时双层波浪随水位上升和回落。 `label`、`value`、`color`、`shape`、`size`、`bubbles`、`paused`、`children`。数值范围 0–100。用 fill 让波浪铺满自定义容器。建议把读数放在高对比度背景上。
+- [PeelSticker](https://yhgcs.github.io/luma-ui/?lang=zh#/components/peelsticker) 从贴纸右下角揭开表层，查看藏在下面的内容。 `label`、`children / reveal`、`open / defaultOpen`、`onOpenChange`、`size`、`disabled`。拖动右下角，或用点按、空格键切换。下层内容应为非交互元素。
+- [ChoiceChips](https://yhgcs.github.io/luma-ui/?lang=zh#/components/choicechips) 点选可组合的标签，达到上限时保留取消入口。 `label`、`options`、`value / defaultValue`、`onValueChange`、`limit`、`disabled`。达到上限时仍可取消已选项。用稳定的 value 表示选项，界面翻译只改 label。
+- [ConfettiButton](https://yhgcs.github.io/luma-ui/?lang=zh#/components/confettibutton) 按下按钮，让碎纸沿不同轨迹弹起、翻滚并落下。 `children`、`particles`、`colors`、`onClick`、`disabled`。点击或按回车触发。需要等待提交结果时，先在 onClick 中调用 preventDefault 阻止庆祝动画。
+
+### [Folio · 蝴蝶图鉴](https://yhgcs.github.io/luma-ui/?lang=zh#/examples/folio)
+
+- [PageTurn](https://yhgcs.github.io/luma-ui/?lang=zh#/components/pageturn) 拖动页边翻阅插图，用方向键逐页阅读。 `label`、`items`、`index / defaultIndex`、`onIndexChange`、`controls`、`labels`。从右向左拖过约四分之一页，松开翻页。方向键和 Home、End 也可以翻阅。
+- [Filmstrip](https://yhgcs.github.io/luma-ui/?lang=zh#/components/filmstrip) 沿胶片滚动浏览，选中的缩略图自动进入视野。 `label`、`items`、`index / defaultIndex`、`onIndexChange`、`size`。横向滚动选择帧，或用方向键移动焦点。缩略图里只放展示内容。
+- [Magnifier](https://yhgcs.github.io/luma-ui/?lang=zh#/components/magnifier) 在图像上移动圆形镜片，放大查看局部纹理。 `label`、`src / alt`、`zoom / size`、`active / defaultActive`、`onActiveChange`。点击开关镜片，移动指针或用方向键查看细节。按 Home 回到中心，Esc 收起镜片。
+- [Hotspots](https://yhgcs.github.io/luma-ui/?lang=zh#/components/hotspots) 将说明锚定在画面坐标上，点按标记阅读详情。 `label`、`children`、`points`、`value / defaultValue`、`onValueChange`。点击同一标记或按 Esc 关闭说明。使用百分比坐标让标记跟随图像缩放。
+
+### [Relay · 文本工作流](https://yhgcs.github.io/luma-ui/?lang=zh#/examples/relay)
+
+- [FlowCanvas](https://yhgcs.github.io/luma-ui/?lang=zh#/components/flowcanvas) 移动流程节点，跟随连线上的光点查看处理顺序。 `label`、`nodes / defaultNodes`、`onNodesChange`、`edges`、`value / defaultValue`、`onValueChange`、`height / nodeWidth`、`movable / animated`、`snap`。拖动节点或用方向键移动，按住 Shift 增大步幅。节点坐标基于扣除边距后的区域。
+- [SplitPane](https://yhgcs.github.io/luma-ui/?lang=zh#/components/splitpane) 拖动分隔条，或用键盘重新分配两个窗格的空间。 `label`、`first / second`、`direction`、`value / defaultValue`、`onValueChange`、`min / max`。拖动分隔线或按方向键调整比例，双击或按 Enter 还原。上下布局需要给容器设置高度。
+- [TreeView](https://yhgcs.github.io/luma-ui/?lang=zh#/components/treeview) 展开嵌套分组，通过方向键在层级间穿行。 `label`、`items`、`value / defaultValue`、`onValueChange`、`expanded / defaultExpanded`、`onExpandedChange`。左右键展开、折叠或回到父级，上下键移动。按首字母跳转，Enter 选择叶子项。
+- [LogStream](https://yhgcs.github.io/luma-ui/?lang=zh#/components/logstream) 逐行查看带级别的消息，向上翻阅时暂停跟随。 `label`、`entries`、`height`、`following / defaultFollowing`、`onFollowingChange`、`labels`。追加日志时自动跟随。向上滚动暂停，再点跟随按钮跳到最新一行。为每一行提供稳定的 id。
+
+### [Ridge · 山径计划](https://yhgcs.github.io/luma-ui/?lang=zh#/examples/ridge)
+
+- [PanZoom](https://yhgcs.github.io/luma-ui/?lang=zh#/components/panzoom) 拖动画面、双指缩放，或用键盘定位目标。 `label`、`children`、`value / defaultValue`、`onValueChange`、`maxScale`、`controls / labels`、`disabled`。双击或双指缩放，按住 Alt 滚动可定点缩放。用 + 和 − 控制比例，方向键平移，Home 复位。
+- [PathProgress](https://yhgcs.github.io/luma-ui/?lang=zh#/components/pathprogress) 沿自定义折线拖动游标，按实际路径长度读取进度。 `label`、`points`、`track / thickness`、`value / defaultValue`、`onValueChange`、`step`、`formatValue`、`color`、`disabled`。沿折线拖动或按方向键移动。用父容器限定宽高，路径以百分比坐标绘制。
+- [ElevationChart](https://yhgcs.github.io/luma-ui/?lang=zh#/components/elevationchart) 沿渐变面积图查看高度，游标在采样点之间连续插值。 `label`、`values`、`formatHeight`、`height`、`value / defaultValue`、`onValueChange`、`step`、`formatValue`、`color`、`disabled`。点按或拖动游标读取插值。传入等间隔采样点，用相同进度关联路线和图表。
+- [TimePicker](https://yhgcs.github.io/luma-ui/?lang=zh#/components/timepicker) 旋转表针或用方向键选择小时和分钟。 `label`、`labels`、`value / defaultValue`、`onValueChange`、`minuteStep`、`size`、`disabled`。外圈选择 1–12 时，内圈选择 13–23 时与零时。按 Enter 切换时、分，方向键调整。
 
 ## 0.3.0 新增
 
