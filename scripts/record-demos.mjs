@@ -12,6 +12,18 @@ const destination = 'docs/demos'
 const fps = 16
 const base = process.env.LUMA_BASE || 'http://127.0.0.1:5173/'
 const dimensions = {
+  objects: [824, 604, 748],
+  post: [824, 604, 748],
+  weather: [824, 604, 748],
+  pixels: [824, 604, 748],
+  analytics: [824, 604, 748],
+  atelier: [1200, 810, 720],
+  cirrus: [1200, 833, 728],
+  posta: [1200, 852, 702],
+  pico: [1200, 833, 682],
+  kino: [1200, 860, 672],
+  grid: [1200, 1020, 712],
+  crumb: [1200, 812, 660],
   cosmos: [824, 604, 748],
   delight: [824, 604, 748],
   reading: [824, 604, 748],
@@ -37,6 +49,11 @@ const dimensions = {
   focus: [1200, 920, 660],
 }
 const groups = {
+  objects: ['AnalogClock', 'MaterialPicker', 'ExplodedView', 'MorphPanel'],
+  post: ['Envelope', 'CardFan', 'SignaturePad', 'InkStamp'],
+  weather: ['Sky', 'SunPath', 'WindRose', 'RangeBrush'],
+  pixels: ['PixelCanvas', 'SpritePlayer', 'DPad', 'Marquee'],
+  analytics: ['Sankey', 'DonutChart', 'DataTable', 'Combobox'],
   cosmos: ['Planet', 'Starfield', 'Compass', 'RadialMenu'],
   delight: ['LiquidGauge', 'PeelSticker', 'ChoiceChips', 'ConfettiButton'],
   reading: ['PageTurn', 'Filmstrip', 'Magnifier', 'Hotspots'],
@@ -60,6 +77,9 @@ function gallery(id) {
   body{background:linear-gradient(123deg,#f0f3fa,#eff1f7 52%,#e9eff8)}
   .component .sample-area {background:transparent;min-height:0;padding:18px 20px 0;}
   .component,.component:hover,.component:focus-within {border:0;background:#fff;border-radius:24px;box-shadow:0 5px 12px #1b233108}
+  .sample-ExplodedView > div {width: 184px !important}
+  .sample-Envelope>div {width:160px!important;padding-top:0!important}
+  .sample-Combobox .lu-combo{transform:translateY(30px)}
   .component>a {padding:0 0 16px;justify-content:center;height:40px;}
   .component>a h2{font-size:15px; font-weight:550;letter-spacing:-.02em; color:#575963}
   .component>a svg{display:none}
@@ -151,6 +171,213 @@ async function perform(page, dir, id) {
     await page.mouse.down()
     for (const [x, y, n = 8] of points.slice(1)) await move(selector, n, x, y)
     await release()
+  }
+  if (id === 'objects') {
+    await press('.lu-material button:nth-child(3)')
+    await hold(4)
+    await press('.lu-material button:nth-child(4)')
+    await drag('.lu-explode', [
+      [0.55, 0.33],
+      [0.55, 0.91, 13],
+      [0.55, 0.19, 16],
+    ])
+    await press('.lu-morph>button')
+    await hold(8)
+    await press('.lu-morph .lu-switch')
+    await hold(7)
+    await press('.lu-morph>button')
+    await hold(9)
+  }
+  if (id === 'post') {
+    await press('.lu-mail')
+    await hold(7)
+    await drag('.lu-fan', [
+      [0.65, 0.5],
+      [0.34, 0.5, 8],
+    ])
+    await hold(8)
+    await press('.lu-imprint')
+    await press('.lu-signature-tools button:last-child')
+    await drag('.lu-signature-sheet', [
+      [0.1, 0.61],
+      [0.18, 0.22, 5],
+      [0.22, 0.71, 4],
+      [0.31, 0.27, 5],
+      [0.29, 0.68, 4],
+      [0.42, 0.44, 4],
+      [0.47, 0.67, 4],
+      [0.57, 0.35, 4],
+      [0.58, 0.62, 3],
+      [0.82, 0.45, 6],
+    ])
+    await press('.lu-imprint')
+    await hold(8)
+    await press('.lu-mail')
+    await hold(11)
+  }
+  if (id === 'weather') {
+    await drag('.lu-sunpath', [
+      [0.65, 0.4],
+      [0.22, 0.74, 11],
+      [0.74, 0.45, 16],
+    ])
+    await drag('.lu-rose', [
+      [0.78, 0.21],
+      [0.88, 0.62, 9],
+      [0.26, 0.76, 9],
+      [0.18, 0.39, 7],
+    ])
+    await drag('.lu-brush', [
+      [0.74, 0.5],
+      [0.96, 0.5, 8],
+    ])
+    await drag('.lu-brush', [
+      [0.48, 0.5],
+      [0.29, 0.5, 10],
+    ])
+    await hold(5)
+  }
+  if (id === 'pixels') {
+    await drag('.lu-pixels', [
+      [0.05, 0.15],
+      [0.25, 0.34, 5],
+      [0.46, 0.54, 5],
+      [0.55, 0.54, 3],
+      [0.88, 0.23, 7],
+    ])
+    await press('.lu-pad [data-side="right"]')
+    await press('.lu-pad [data-side="down"]')
+    await press('.lu-pad [data-side="left"]')
+    await drag('.lu-marquee', [
+      [0.83, 0.46],
+      [0.09, 0.46, 16],
+    ])
+    await press('.sample-SpritePlayer button')
+    await hold(15)
+  }
+  if (id === 'analytics') {
+    await press('.lu-sankey .lu-ribbon:nth-of-type(3)')
+    await press('.lu-donut', 7, 0.27, 0.77)
+    await hold(7)
+    await press('.lu-data th:last-child button')
+    await hold(9)
+    await press('.lu-combo input')
+    await hold(5)
+    await press('.lu-combo-list li:nth-child(2)')
+    await hold(8)
+    await press('.lu-donut', 8, 0.2, 0.33)
+    await hold(5)
+  }
+  if (id === 'atelier') {
+    await press('.at-part:first-child button:nth-child(2)')
+    await press('.at-part:nth-child(2) button:nth-child(3)')
+    await press('.at-part:last-child button:nth-child(2)')
+    await press('.at-controls button')
+    await hold(14)
+    await press('.at-part:nth-child(2) button:nth-child(2)')
+    await hold(7)
+    await press('.at-controls button')
+    await hold(12)
+    await press('.at-mode button')
+    await hold(11)
+  }
+  if (id === 'cirrus') {
+    await drag('.ci-app .lu-sunpath', [
+      [0.68, 0.41],
+      [0.22, 0.6, 17],
+      [0.52, 0.35, 10],
+      [0.91, 0.62, 14],
+    ])
+    await press('.ci-places button:nth-child(2)')
+    await hold(10)
+    await drag('.ci-app .lu-sunpath', [
+      [0.92, 0.7],
+      [0.46, 0.42, 14],
+    ])
+    await press('.ci-days button:nth-child(2)')
+    await hold(10)
+    await press('.ci-places button:nth-child(3)')
+    await hold(10)
+  }
+  if (id === 'posta') {
+    await drag('.po-choice .lu-fan', [
+      [0.55, 0.45],
+      [0.25, 0.4, 9],
+    ])
+    await hold(7)
+    await drag('.lu-signature-sheet', [
+      [0.12, 0.73],
+      [0.31, 0.16, 6],
+      [0.39, 0.74, 5],
+      [0.57, 0.27, 4],
+      [0.58, 0.68, 4],
+      [0.68, 0.41, 4],
+      [0.74, 0.67, 4],
+      [0.89, 0.45, 4],
+    ])
+    await press('.po-ink .lu-imprint')
+    await hold(5)
+    await press('.po-ink .lu-imprint')
+    await hold(6)
+    await drag('.po-choice .lu-fan', [
+      [0.65, 0.51],
+      [0.3, 0.45, 9],
+    ])
+    await hold(8)
+  }
+  if (id === 'pico') {
+    await press('.pi-action button:last-child')
+    await drag('.pi-paper .lu-pixels', [
+      [0.81, 0.08],
+      [0.91, 0.18, 5],
+      [0.97, 0.07, 5],
+    ])
+    await press('.pi-controls [data-side=right]')
+    await press('.pi-controls [data-side=up]')
+    await press('.pi-strip button:nth-child(4)')
+    await drag('.pi-rate input', [
+      [0.34, 0.5],
+      [0.77, 0.5, 10],
+      [0.18, 0.5, 12],
+    ])
+    await hold(12)
+  }
+  if (id === 'kino') {
+    for (const i of [2, 3, 4, 5]) {
+      await press('.ki-list>div:nth-child(' + i + ')>button:first-child')
+      await hold(6)
+      if (i === 2 || i === 4) await press('.ki-list>div:nth-child(' + i + ')>button:last-child')
+    }
+    await press('.ki-dates button:last-child')
+    await press('.ki-list>div:nth-child(2)>button:first-child')
+    await hold(11)
+  }
+  if (id === 'grid') {
+    await press('.gr-key button:nth-child(3)')
+    await press('.gr-devices th:nth-child(3) button')
+    await hold(7)
+    await drag('.gr-settings > div:nth-child(2) input', [
+      [0.38, 0.51],
+      [0.08, 0.51, 13],
+      [0.58, 0.51, 16],
+    ])
+    await hold(8)
+    await press('.gr-bar input')
+    await press('.gr-bar .lu-combo-list li:last-child')
+    await hold(13)
+  }
+  if (id === 'crumb') {
+    await press('.cr-count .lu-stepper button:last-child')
+    await press('.cr-items>div:first-child label')
+    await press('.cr-items>div:nth-child(2) label')
+    await press('.cr-steps button:nth-child(3)')
+    await press('.cr-timer .lu-button')
+    await hold(18)
+    await press('.cr-timer .lu-button')
+    await press('.cr-recipes button:nth-child(2)')
+    await hold(7)
+    await press('.cr-recipes button:nth-child(3)')
+    await hold(11)
   }
   if (id === 'cosmos') {
     await drag('.lu-planet', [

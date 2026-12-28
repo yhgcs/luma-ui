@@ -125,6 +125,11 @@ try {
     'scripts/deploy.py',
     'scripts/mirror.py',
     'tests/test_deploy.py',
+    'tests/v05-data.test.ts',
+    'tests/v05.test.tsx',
+    'tests/browser/v05.spec.ts',
+    'tests/browser/v05-cases.spec.ts',
+    'skills/luma-ui/references/DaylightPanel.tsx',
     'tests/v04-data.test.ts',
     'tests/v04.test.tsx',
     'tests/browser/v04.spec.ts',
@@ -139,6 +144,7 @@ try {
     '.github/workflows/pages.yml',
     'skills/luma-ui/SKILL.md',
     'apps/site/src/showcase/Showcase.tsx',
+    'apps/site/src/showcase/CaseCover.tsx',
     'tests/gallery.test.tsx',
   ])
     assert.ok(source.has(file), file)
@@ -156,7 +162,14 @@ try {
     ])
       assert.ok(source.has(name + suffix), name + suffix)
     const readme = source.get('README' + suffix).toString()
+    assert.ok(readme.includes('releases/tag/v' + version), 'Missing current release link')
+    assert.ok(readme.includes('luma-ui-skill-' + version + '.tgz'), 'Missing current installer')
     const galleries = [
+      'weather',
+      'objects',
+      'post',
+      'pixels',
+      'analytics',
       'cosmos',
       'delight',
       'reading',

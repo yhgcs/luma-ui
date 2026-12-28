@@ -4,7 +4,11 @@
 
 ## README 动图
 
-[demos](demos) 目录中的动图录自运行中的 Luma UI React 示例。[录制脚本](../scripts/record-demos.mjs) 将运行中的组件按四项或六项编排，记录手势和键盘交互，并分别录制 13 个应用的中英文版本。Playwright 采集画面，FFmpeg 输出无声循环 GIF 和静态 WebP 封面。专注计时按输出帧的时间轴校准。README 图标沿用官网标志。
+[demos](demos) 目录中的动图录自运行中的 Luma UI React 示例。[录制脚本](../scripts/record-demos.mjs) 将运行中的组件按四项或六项编排，记录手势和键盘交互，并分别录制 20 个应用的中英文版本。Playwright 采集画面，FFmpeg 输出无声循环 GIF 和静态 WebP 封面。专注计时按输出帧的时间轴校准。README 图标沿用官网标志。
+
+## 0.5.0 页面绘图
+
+新增七个应用不从第三方请求素材。Atelier 的表盘、表针、刻度与表带由 [Timepiece](../apps/site/src/showcase/Timepiece.tsx) 和 CSS 绘制。Cirrus 的日光、云层、雨雪与地景由 [Sky](../packages/ui/src/weather.tsx) 和 [Landscape](../packages/ui/src/landscape.tsx) 渲染。Posta 的三张风景卡出自 [Postcard](../apps/site/src/showcase/Postcard.tsx)，签名和文字在本地合成 PNG。Pico 的示例角色使用手绘像素帧。Kino 的电影与[海报](../apps/site/src/showcase/Playbill.tsx)为虚构作品。Gridline 使用模拟数据生成流向图和用量图。Crumb 的面包插图由 [Bread](../apps/site/src/showcase/Bread.tsx) 绘制。
 
 ## 0.4.0 页面绘图
 

@@ -4,7 +4,11 @@
 
 ## README recordings
 
-The files in [demos](demos) are silent screen recordings of the running Luma UI React examples. The [capture script](../scripts/record-demos.mjs) arranges groups of four or six live previews, records pointer and keyboard input, and runs all 13 apps in both languages. Playwright captures the frames and FFmpeg encodes looping GIFs and static WebP covers. The player clock follows the frame timeline. The README icon reuses the website mark.
+The files in [demos](demos) are silent screen recordings of the running Luma UI React examples. The [capture script](../scripts/record-demos.mjs) arranges groups of four or six live previews, records pointer and keyboard input, and runs all 20 apps in both languages. Playwright captures the frames and FFmpeg encodes looping GIFs and static WebP covers. The player clock follows the frame timeline. The README icon reuses the website mark.
+
+## Artwork for 0.5.0
+
+The seven new apps render their own illustrations without external image requests. Atelier builds the watch face, hands, markers and strap with [Timepiece](../apps/site/src/showcase/Timepiece.tsx) and CSS. Cirrus combines [Sky](../packages/ui/src/weather.tsx) and [Landscape](../packages/ui/src/landscape.tsx) for the changing light, terrain and precipitation. Posta composes three [illustrations](../apps/site/src/showcase/Postcard.tsx), handwriting and text into a PNG in the browser. Pico uses hand-drawn pixel frames. Kino features fictional films with [original posters](../apps/site/src/showcase/Playbill.tsx). Gridline visualizes simulated power usage. Crumb draws each loaf with [Bread](../apps/site/src/showcase/Bread.tsx).
 
 ## Artwork for 0.4.0
 

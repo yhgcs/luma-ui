@@ -1,10 +1,10 @@
 # Luma UI
 
-[English usage](https://github.com/yhgcs/luma-ui/blob/main/packages/ui/USAGE.en.md) · [体验组件](https://yhgcs.github.io/luma-ui/?lang=zh#/components) · [13 个页面案例](https://yhgcs.github.io/luma-ui/?lang=zh#/examples) · [使用指南](https://yhgcs.github.io/luma-ui/?lang=zh#/docs) · [GitHub](https://github.com/yhgcs/luma-ui)
+[English usage](https://github.com/yhgcs/luma-ui/blob/main/packages/ui/USAGE.en.md) · [体验组件](https://yhgcs.github.io/luma-ui/?lang=zh#/components) · [20 个页面案例](https://yhgcs.github.io/luma-ui/?lang=zh#/examples) · [使用指南](https://yhgcs.github.io/luma-ui/?lang=zh#/docs) · [GitHub](https://github.com/yhgcs/luma-ui)
 
-80 accessible React components with TypeScript types, CSS variables, dark mode and reduced motion support.
+100 accessible React components with TypeScript types, CSS variables, dark mode and reduced motion support.
 
-80 个支持 TypeScript 的 React 组件，使用 ESM、独立样式和 CSS 变量。运行时仅要求宿主提供 React 与 React DOM 18.2+（18 系列）或 19.x。
+100 个支持 TypeScript 的 React 组件，使用 ESM、独立样式和 CSS 变量。运行时仅要求宿主提供 React 与 React DOM 18.2+（18 系列）或 19.x。
 
 ## 使用
 
@@ -36,9 +36,23 @@ export default function Settings() {
 
 在根节点或局部容器设置 `data-luma-theme="dark"` 选择深色，默认浅色。组件样式位于 CSS 层 `luma`，可局部覆盖 `--lu-radius`、`--lu-accent`、`--lu-accent-ink` 和 `--lu-on-accent`。
 
-## 0.4.0 新增
+## 0.5.0 新增
 
-在[新增组件目录](https://yhgcs.github.io/luma-ui/?lang=zh#/components?group=new)中调整参数并复制对应的 TSX。下面五个案例各自组合四个新组件。
+[20 个新组件](https://yhgcs.github.io/luma-ui/?lang=zh#/components?group=new)覆盖材质与拆解、手写与纸张、天气、像素动画和数据分析。任意打开一项即可修改参数并复制 TSX。
+
+| 在线案例                                                                         | 0.5.0 组件                                                    |
+| -------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| [Atelier · 腕表定制](https://yhgcs.github.io/luma-ui/?lang=zh#/examples/atelier) | `AnalogClock`、`MaterialPicker`、`ExplodedView`、`MorphPanel` |
+| [Cirrus · 天气景观](https://yhgcs.github.io/luma-ui/?lang=zh#/examples/cirrus)   | `Sky`、`SunPath`、`WindRose`、`RangeBrush`                    |
+| [Posta · 手写明信片](https://yhgcs.github.io/luma-ui/?lang=zh#/examples/posta)   | `Envelope`、`CardFan`、`SignaturePad`、`InkStamp`             |
+| [Pico · 像素动画](https://yhgcs.github.io/luma-ui/?lang=zh#/examples/pico)       | `PixelCanvas`、`SpritePlayer`、`DPad`、`Marquee`              |
+| [Kino · 短片影展](https://yhgcs.github.io/luma-ui/?lang=zh#/examples/kino)       | `Marquee`、`Combobox`、`InkStamp`、`MorphPanel`               |
+| [Gridline · 能流看板](https://yhgcs.github.io/luma-ui/?lang=zh#/examples/grid)   | `Sankey`、`DonutChart`、`DataTable`、`Combobox`               |
+| [Crumb · 烘焙计划](https://yhgcs.github.io/luma-ui/?lang=zh#/examples/crumb)     | `AnalogClock`、`MorphPanel`、`InkStamp`                       |
+
+让 Sky 和 SunPath 共用小时数，默认每次调整 15 分钟。签名与像素绘制可用受控状态实现撤销。表格和图表共用业务标识，排序后仍选中原来的对象。参见[日光示例](https://github.com/yhgcs/luma-ui/blob/main/skills/luma-ui/references/DaylightPanel.tsx)和[交互参考](https://github.com/yhgcs/luma-ui/blob/main/skills/luma-ui/references/motion.md)。
+
+## 0.4.0 组件
 
 | 在线案例                                                                       | 新增导出                                                      |
 | ------------------------------------------------------------------------------ | ------------------------------------------------------------- |
@@ -79,6 +93,6 @@ Stepper 新增可选的 `labels={{ decrease: '减少数量', increase: '增加�
 
 ## Codex Skill
 
-从 [Skill 安装页](https://yhgcs.github.io/luma-ui/?lang=zh#/skill) 复制一行命令，即可安装组件参考和 13 个完整的 React 模板。安装 Skill 是可选操作，安装组件库不会写入技能目录。
+从 [Skill 安装页](https://yhgcs.github.io/luma-ui/?lang=zh#/skill) 复制一行命令，即可安装组件参考和 20 个完整的 React 模板。安装 Skill 是可选操作，安装组件库不会写入技能目录。
 
 [MIT License](https://github.com/yhgcs/luma-ui/blob/main/LICENSE)
