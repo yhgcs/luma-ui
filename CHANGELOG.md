@@ -2,6 +2,23 @@
 
 [English](CHANGELOG.en.md) · [项目首页](README.md)
 
+## 0.4.0 · 2026-12-28
+
+[新增 20 个组件](https://yhgcs.github.io/luma-ui/?lang=zh#/components?group=new)，组件总数达到 80。样式入口和 React 兼容范围保持不变。五个新增应用均提供在线交互、源码和独立工程下载。
+
+| 在线案例                                                                       | 新增导出                                                      |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------- |
+| [Astra · 深空观测站](https://yhgcs.github.io/luma-ui/?lang=zh#/examples/astra) | `Planet`、`Starfield`、`Compass`、`RadialMenu`                |
+| [Fizz · 气泡调饮](https://yhgcs.github.io/luma-ui/?lang=zh#/examples/fizz)     | `LiquidGauge`、`PeelSticker`、`ChoiceChips`、`ConfettiButton` |
+| [Folio · 蝴蝶图鉴](https://yhgcs.github.io/luma-ui/?lang=zh#/examples/folio)   | `PageTurn`、`Filmstrip`、`Magnifier`、`Hotspots`              |
+| [Relay · 文本工作流](https://yhgcs.github.io/luma-ui/?lang=zh#/examples/relay) | `FlowCanvas`、`SplitPane`、`TreeView`、`LogStream`            |
+| [Ridge · 山径计划](https://yhgcs.github.io/luma-ui/?lang=zh#/examples/ridge)   | `PanZoom`、`PathProgress`、`ElevationChart`、`TimePicker`     |
+
+- 官网新增深空场景，完整中英文应用共 13 个。[PlanetPanel](skills/luma-ui/references/PlanetPanel.tsx) 演示用同一角度驱动行星仪和航向标尺。
+- Codex Skill 增加五个模板、0.4.0 本地组件包和双语交互指南。
+- 两份 README 各新增十段实录，并为减弱动态效果提供静态封面。
+- [GitHub Pages](https://yhgcs.github.io/luma-ui/?lang=zh#/) 与[镜像站](https://vipdev.top/luma-ui/?lang=zh#/) 同步提供官网和下载。
+
 ## 0.3.0 · 2026-12-28
 
 一次安装提供 60 个 React 组件。[体验本版 20 个新组件](https://yhgcs.github.io/luma-ui/?lang=zh#/components?group=new)或[浏览八个可运行应用](https://yhgcs.github.io/luma-ui/?lang=zh#/examples)。

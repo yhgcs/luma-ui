@@ -166,7 +166,7 @@ try {
     version,
     type: 'module',
     license: 'MIT',
-    description: 'Install the Luma UI Codex Skill with all eight React examples.',
+    description: 'Install the Luma UI Codex Skill with 13 interactive React templates.',
     bin: { 'luma-ui-skill': 'skill-cli.mjs' },
     engines: { node: '>=18' },
     homepage: homepage + '#/skill',
@@ -223,7 +223,7 @@ try {
     if (existsSync(join(root, item))) files.push(item)
   }
   for (const where of ['apps/site/src', 'packages/ui/src', 'scripts', 'tests', 'docs']) {
-    if (existsSync(join(root, where))) tree(where, files, /\.(ts|tsx|css|mjs|md|json)$/)
+    if (existsSync(join(root, where))) tree(where, files, /\.(ts|tsx|css|mjs|py|md|json)$/)
   }
   tree('docs/demos', files, /\.(gif|webp|svg)$/)
   tree('apps/site/public/scenes', files, /\.webp$/)

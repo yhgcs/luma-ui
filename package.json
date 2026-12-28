@@ -1,7 +1,7 @@
 {
   "name": "luma-ui-workspace",
   "private": true,
-  "version": "0.3.0",
+  "version": "0.4.0",
   "license": "MIT",
   "workspaces": [
     "packages/*",
@@ -19,6 +19,9 @@
     "verify:bundles": "node scripts/verify-downloads.mjs",
     "typecheck": "tsc --noEmit -p apps/site && tsc --noEmit -p tests",
     "preview": "npm run preview -w @luma-kit/site",
+    "deploy:site": "python3 -B scripts/deploy.py publish",
+    "deploy:rollback": "python3 -B scripts/deploy.py rollback",
+    "test:deploy": "python3 -B -m unittest discover -s tests -p test_deploy.py",
     "test": "vitest run",
     "test:e2e": "playwright test",
     "check": "npm run build && npm test && npm run test:e2e",

@@ -122,6 +122,14 @@ try {
     'apps/site/src/locales/en.json',
     'apps/site/src/i18n.tsx',
     'scripts/record-demos.mjs',
+    'scripts/deploy.py',
+    'scripts/mirror.py',
+    'tests/test_deploy.py',
+    'tests/v04-data.test.ts',
+    'tests/v04.test.tsx',
+    'tests/browser/v04.spec.ts',
+    'tests/browser/v04-cases.spec.ts',
+    'skills/luma-ui/references/PlanetPanel.tsx',
     'packages/ui/USAGE.en.md',
     'skills/luma-ui/references/guide.en.md',
     'packages/ui/build-css.mjs',
@@ -148,7 +156,18 @@ try {
     ])
       assert.ok(source.has(name + suffix), name + suffix)
     const readme = source.get('README' + suffix).toString()
-    const galleries = ['components', 'controls', 'journey', 'planning', 'motion']
+    const galleries = [
+      'cosmos',
+      'delight',
+      'reading',
+      'workflow',
+      'explore',
+      'components',
+      'controls',
+      'journey',
+      'planning',
+      'motion',
+    ]
     for (const id of [...galleries, ...Object.keys(projects)]) {
       const prefix = 'docs/demos/' + id + '-' + lang
       for (const extension of ['.gif', '.webp']) {

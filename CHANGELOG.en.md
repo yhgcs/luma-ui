@@ -2,6 +2,23 @@
 
 [简体中文](CHANGELOG.md) · [Overview](README.en.md)
 
+## 0.4.0 · 2026-12-28
+
+[20 new components](https://yhgcs.github.io/luma-ui/?lang=en#/components?group=new) bring the library to 80. The CSS entry point and React peer range are unchanged. Each of the five new apps can be opened, inspected and downloaded separately.
+
+| App                                                                                 | New exports                                                   |
+| ----------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| [Astra · Deep space](https://yhgcs.github.io/luma-ui/?lang=en#/examples/astra)      | `Planet`, `Starfield`, `Compass`, `RadialMenu`                |
+| [Fizz · Soda studio](https://yhgcs.github.io/luma-ui/?lang=en#/examples/fizz)       | `LiquidGauge`, `PeelSticker`, `ChoiceChips`, `ConfettiButton` |
+| [Folio · Butterfly folio](https://yhgcs.github.io/luma-ui/?lang=en#/examples/folio) | `PageTurn`, `Filmstrip`, `Magnifier`, `Hotspots`              |
+| [Relay · Text workflow](https://yhgcs.github.io/luma-ui/?lang=en#/examples/relay)   | `FlowCanvas`, `SplitPane`, `TreeView`, `LogStream`            |
+| [Ridge · Trail planner](https://yhgcs.github.io/luma-ui/?lang=en#/examples/ridge)   | `PanZoom`, `PathProgress`, `ElevationChart`, `TimePicker`     |
+
+- The website now has 13 bilingual apps and a fourth home scene. The guide includes a linked [PlanetPanel](skills/luma-ui/references/PlanetPanel.tsx) example.
+- The Codex Skill adds five templates, a bundled 0.4.0 archive and bilingual interaction notes.
+- Both READMEs add ten recordings with still alternatives for reduced motion.
+- Both [GitHub Pages](https://yhgcs.github.io/luma-ui/?lang=en#/) and the [mirror](https://vipdev.top/luma-ui/?lang=en#/) serve the same site and downloads.
+
 ## 0.3.0 · 2026-12-28
 
 The package now includes 60 React components. [Try the 20 additions](https://yhgcs.github.io/luma-ui/?lang=en#/components?group=new) or [open one of eight working apps](https://yhgcs.github.io/luma-ui/?lang=en#/examples).
