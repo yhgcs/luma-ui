@@ -12,6 +12,16 @@ const destination = 'docs/demos'
 const fps = 16
 const base = process.env.LUMA_BASE || 'http://127.0.0.1:5173/'
 const dimensions = {
+  cosmos: [824, 604, 748],
+  delight: [824, 604, 748],
+  reading: [824, 604, 748],
+  workflow: [824, 604, 748],
+  explore: [824, 604, 748],
+  astra: [1200, 790, 650],
+  fizz: [1200, 830, 646],
+  folio: [1200, 845, 668],
+  relay: [1260, 830, 712],
+  ridge: [1200, 825, 680],
   components: [1110, 604, 970],
   controls: [1110, 604, 970],
   journey: [824, 604, 800],
@@ -27,6 +37,11 @@ const dimensions = {
   focus: [1200, 920, 660],
 }
 const groups = {
+  cosmos: ['Planet', 'Starfield', 'Compass', 'RadialMenu'],
+  delight: ['LiquidGauge', 'PeelSticker', 'ChoiceChips', 'ConfettiButton'],
+  reading: ['PageTurn', 'Filmstrip', 'Magnifier', 'Hotspots'],
+  workflow: ['FlowCanvas', 'SplitPane', 'TreeView', 'LogStream'],
+  explore: ['PanZoom', 'PathProgress', 'ElevationChart', 'TimePicker'],
   components: ['CoverFlow', 'ColorWheel', 'SplitFlap', 'LevelFader', 'BezierEditor', 'TransformBox'],
   controls: ['PowerButton', 'XYPad', 'KineticType', 'GradientEditor', 'Scrubber', 'CommandPalette'],
   journey: ['RouteMap', 'WheelPicker', 'SeatMap', 'SlideConfirm'],
@@ -136,6 +151,182 @@ async function perform(page, dir, id) {
     await page.mouse.down()
     for (const [x, y, n = 8] of points.slice(1)) await move(selector, n, x, y)
     await release()
+  }
+  if (id === 'cosmos') {
+    await drag('.lu-planet', [
+      [0.8, 0.45],
+      [0.2, 0.48, 16],
+    ])
+    await press('.sample-Starfield button')
+    await hold(5)
+    await drag('.lu-compass', [
+      [0.79, 0.55],
+      [0.12, 0.6, 12],
+    ])
+    await press('.lu-radial>button')
+    await hold(7)
+    await press('.lu-radial [data-command]:nth-child(2)')
+    await hold(4)
+    await press('.sample-Starfield button')
+  }
+  if (id === 'delight') {
+    await press('.sample-LiquidGauge button:last-child')
+    await drag('.lu-peel', [
+      [0.78, 0.81],
+      [0.35, 0.28, 14],
+    ])
+    await hold(5)
+    await press('.lu-chips button:nth-child(3)')
+    await press('.lu-chips button:first-child')
+    await press('.lu-confetti')
+    await hold(9)
+    await press('.sample-LiquidGauge button:first-child')
+    await press('.lu-peel')
+    await press('.lu-confetti')
+  }
+  if (id === 'reading') {
+    await drag('.lu-page-window', [
+      [0.89, 0.58],
+      [0.41, 0.57, 12],
+    ])
+    await press('.lu-strip button:nth-child(4)')
+    await press('.lu-strip button:nth-child(5)')
+    await move('.lu-loupe', 8, 0.2, 0.65)
+    await move('.lu-loupe', 15, 0.72, 0.47)
+    await press('.lu-pin')
+    await hold(7)
+    await press('.lu-pin:nth-of-type(2)')
+    await hold(6)
+    await press('.lu-pages button:last-child')
+  }
+  if (id === 'workflow') {
+    await move('.lu-node:nth-of-type(2)', 6)
+    await page.mouse.down()
+    await move('.lu-flow-plane', 12, 0.44, 0.27)
+    await release()
+    await drag('.lu-split', [
+      [0.435, 0.52],
+      [0.77, 0.53, 10],
+      [0.35, 0.5, 9],
+    ])
+    await press('.lu-tree [role=treeitem]:nth-child(3)')
+    await press('.lu-tree [role=treeitem]:nth-child(4)')
+    await press('.sample-LogStream .lu-console + button')
+    await press('.sample-LogStream .lu-console + button', 3)
+    await press('.sample-LogStream .lu-console + button', 3)
+    await hold(6)
+  }
+  if (id === 'explore') {
+    await press('.lu-zoom-controls button:last-child')
+    await press('.lu-zoom-controls button:last-child', 2)
+    await drag('.lu-viewport', [
+      [0.69, 0.67],
+      [0.18, 0.29, 12],
+    ])
+    await drag('.lu-trace', [
+      [0.33, 0.47],
+      [0.5, 0.12, 7],
+      [0.68, 0.8, 7],
+      [0.81, 0.58, 5],
+    ])
+    await drag('.lu-profile', [
+      [0.24, 0.6],
+      [0.88, 0.6, 15],
+    ])
+    await press('.lu-dial-time', 6, 0.7, 0.15)
+    await press('.lu-dial-time', 5, 0.91, 0.5)
+    await press('.lu-zoom-controls button:nth-child(2)')
+  }
+  if (id === 'astra') {
+    await drag('.as-lens canvas', [
+      [0.59, 0.52],
+      [0.3, 0.54, 17],
+    ])
+    await press('.as-switch button:nth-child(2)')
+    await hold(12)
+    await drag('.lu-compass', [
+      [0.75, 0.58],
+      [0.2, 0.54, 14],
+    ])
+    await press('.as-switch button:nth-child(3)')
+    await hold(12)
+    await press('.as-tools .lu-radial>button')
+    await hold(6)
+    await press('.as-tools [data-command]:nth-child(2)')
+    await hold(9)
+    await press('.as-switch button:first-child')
+  }
+  if (id === 'fizz') {
+    await press('.fz-flavors button:nth-child(3)')
+    await drag('.fz-app .lu-slider', [
+      [0.61, 0.52],
+      [0.21, 0.55, 9],
+      [0.93, 0.56, 13],
+    ])
+    await press('.fz-app .lu-chips button:nth-child(4)')
+    await drag('.lu-peel', [
+      [0.77, 0.76],
+      [0.12, 0.16, 12],
+    ])
+    await hold(7)
+    await press('.fz-flavors button:nth-child(4)')
+    await press('.fz-app .lu-chips button:nth-child(2)')
+    await press('.fz-flavors button:first-child')
+  }
+  if (id === 'folio') {
+    await drag('.lu-page-window', [
+      [0.88, 0.59],
+      [0.29, 0.55, 13],
+    ])
+    await hold(7)
+    await press('.fl-mode button:nth-child(2)')
+    await move('.lu-loupe', 8, 0.21, 0.34)
+    await move('.lu-loupe', 16, 0.65, 0.72)
+    await press('.fl-mode button:nth-child(3)')
+    await press('.lu-pin:nth-of-type(2)')
+    await hold(6)
+    await press('.fl-mode button:first-child')
+    await press('.lu-strip button:nth-child(3)')
+    await press('.fl-bookmark')
+    await press('.lu-strip button:first-child')
+  }
+  if (id === 'relay') {
+    await move('.ry-board .lu-node:nth-of-type(3)', 4)
+    await page.mouse.down()
+    await move('.lu-flow-plane', 10, 0.59, 0.46)
+    await release()
+    await press('.ry-toolbar .lu-button')
+    await hold(45)
+    await drag('.lu-split', [
+      [0.49, 0.52],
+      [0.62, 0.5, 9],
+      [0.38, 0.53, 9],
+    ])
+    await press('.ry-rail button:nth-child(2)')
+    await press('.ry-tools button[title]:nth-of-type(2)')
+  }
+  if (id === 'ridge') {
+    await drag('.lu-profile', [
+      [0.08, 0.5],
+      [0.8, 0.55, 17],
+    ])
+    await press('.lu-zoom-controls button:last-child')
+    await drag('.rg-map', [
+      [0.54, 0.6],
+      [0.45, 0.4, 10],
+    ])
+    await press('.rg-trips button:nth-child(2)')
+    await press('.rg-play')
+    await hold(14)
+    await drag('.rg-pace input', [
+      [0.36, 0.52],
+      [0.83, 0.53, 9],
+    ])
+    await press('.rg-trips button:nth-child(3)')
+    await drag('.lu-profile', [
+      [0.05, 0.52],
+      [0.68, 0.61, 14],
+    ])
   }
   if (id === 'components') {
     const flap = '.sample-SplitFlap button'

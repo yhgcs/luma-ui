@@ -1,10 +1,10 @@
 # Luma UI
 
-[English usage](https://github.com/yhgcs/luma-ui/blob/main/packages/ui/USAGE.en.md) · [体验组件](https://yhgcs.github.io/luma-ui/?lang=zh#/components) · [八个页面案例](https://yhgcs.github.io/luma-ui/?lang=zh#/examples) · [使用指南](https://yhgcs.github.io/luma-ui/?lang=zh#/docs) · [GitHub](https://github.com/yhgcs/luma-ui)
+[English usage](https://github.com/yhgcs/luma-ui/blob/main/packages/ui/USAGE.en.md) · [体验组件](https://yhgcs.github.io/luma-ui/?lang=zh#/components) · [13 个页面案例](https://yhgcs.github.io/luma-ui/?lang=zh#/examples) · [使用指南](https://yhgcs.github.io/luma-ui/?lang=zh#/docs) · [GitHub](https://github.com/yhgcs/luma-ui)
 
-60 accessible React components with TypeScript types, CSS variables, dark mode and reduced motion support.
+80 accessible React components with TypeScript types, CSS variables, dark mode and reduced motion support.
 
-60 个支持 TypeScript 的 React 组件，使用 ESM、独立样式和 CSS 变量。运行时仅要求宿主提供 React 与 React DOM 18.2+（18 系列）或 19.x。
+80 个支持 TypeScript 的 React 组件，使用 ESM、独立样式和 CSS 变量。运行时仅要求宿主提供 React 与 React DOM 18.2+（18 系列）或 19.x。
 
 ## 使用
 
@@ -36,9 +36,21 @@ export default function Settings() {
 
 在根节点或局部容器设置 `data-luma-theme="dark"` 选择深色，默认浅色。组件样式位于 CSS 层 `luma`，可局部覆盖 `--lu-radius`、`--lu-accent`、`--lu-accent-ink` 和 `--lu-on-accent`。
 
-## 0.3.0 新增
+## 0.4.0 新增
 
-在[新增组件目录](https://yhgcs.github.io/luma-ui/?lang=zh#/components?group=new)中调整参数并复制对应的 TSX。下列应用各自使用了五个新组件。
+在[新增组件目录](https://yhgcs.github.io/luma-ui/?lang=zh#/components?group=new)中调整参数并复制对应的 TSX。下面五个案例各自组合四个新组件。
+
+| 在线案例                                                                       | 新增导出                                                      |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------- |
+| [Astra · 深空观测站](https://yhgcs.github.io/luma-ui/?lang=zh#/examples/astra) | `Planet`、`Starfield`、`Compass`、`RadialMenu`                |
+| [Fizz · 气泡调饮](https://yhgcs.github.io/luma-ui/?lang=zh#/examples/fizz)     | `LiquidGauge`、`PeelSticker`、`ChoiceChips`、`ConfettiButton` |
+| [Folio · 蝴蝶图鉴](https://yhgcs.github.io/luma-ui/?lang=zh#/examples/folio)   | `PageTurn`、`Filmstrip`、`Magnifier`、`Hotspots`              |
+| [Relay · 文本工作流](https://yhgcs.github.io/luma-ui/?lang=zh#/examples/relay) | `FlowCanvas`、`SplitPane`、`TreeView`、`LogStream`            |
+| [Ridge · 山径计划](https://yhgcs.github.io/luma-ui/?lang=zh#/examples/ridge)   | `PanZoom`、`PathProgress`、`ElevationChart`、`TimePicker`     |
+
+联动组件时把状态保存在父组件。Planet 与 Compass 共用一个角度，PathProgress 与 ElevationChart 共用 0–100 的进度。缩放地图时保持底图比例。键盘替代操作及取消手势见[动效指南](https://github.com/yhgcs/luma-ui/blob/main/skills/luma-ui/references/motion.md)。
+
+## 0.3.0 组件
 
 | 在线案例                                                                     | 新增导出                                                          |
 | ---------------------------------------------------------------------------- | ----------------------------------------------------------------- |
@@ -67,6 +79,6 @@ Stepper 新增可选的 `labels={{ decrease: '减少数量', increase: '增加�
 
 ## Codex Skill
 
-从 [Skill 安装页](https://yhgcs.github.io/luma-ui/?lang=zh#/skill) 复制一行命令，即可安装组件参考和八个完整的 React 模板。安装 Skill 是可选操作，安装组件库不会写入技能目录。
+从 [Skill 安装页](https://yhgcs.github.io/luma-ui/?lang=zh#/skill) 复制一行命令，即可安装组件参考和 13 个完整的 React 模板。安装 Skill 是可选操作，安装组件库不会写入技能目录。
 
 [MIT License](https://github.com/yhgcs/luma-ui/blob/main/LICENSE)

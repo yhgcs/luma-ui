@@ -2,27 +2,60 @@
 
 <h1 align="center"><img src="docs/demos/luma.svg" alt="" width="38" height="38" align="center"> Luma UI</h1>
 
-<p align="center"><strong>60 个 React 组件，8 个交互应用，1 个 Codex Skill。</strong><br>亲手试动效，调整参数，把正在运行的 TSX 带回项目。</p>
+<p align="center"><strong>80 个 React 组件，13 个交互应用，1 个 Codex Skill。</strong><br>亲手试动效，调整参数，把正在运行的 TSX 带回项目。</p>
 
 <p align="center">
-  <a href="https://yhgcs.github.io/luma-ui/?lang=zh#/">官网</a> · <a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components">组件</a> · <a href="https://yhgcs.github.io/luma-ui/?lang=zh#/examples">案例</a> · <a href="https://yhgcs.github.io/luma-ui/?lang=zh#/docs">文档</a> · <a href="https://yhgcs.github.io/luma-ui/?lang=zh#/skill">Skill</a> · <a href="https://www.npmjs.com/package/luma-kit-react">npm</a>
+  <a href="https://yhgcs.github.io/luma-ui/?lang=zh#/">官网</a> · <a href="https://vipdev.top/luma-ui/?lang=zh#/">镜像站</a> · <a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components">组件</a> · <a href="https://yhgcs.github.io/luma-ui/?lang=zh#/examples">案例</a> · <a href="https://yhgcs.github.io/luma-ui/?lang=zh#/docs">文档</a> · <a href="https://yhgcs.github.io/luma-ui/?lang=zh#/skill">Skill</a> · <a href="https://www.npmjs.com/package/luma-kit-react">npm</a>
 </p>
 
-<p align="center"><a href="https://github.com/yhgcs/luma-ui/releases/tag/v0.3.0"><strong>v0.3.0</strong></a>　·　<a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components?group=new">20 个新组件</a>　·　<a href="https://yhgcs.github.io/luma-ui/?lang=zh#/examples">4 个新应用</a></p>
+<p align="center"><a href="https://github.com/yhgcs/luma-ui/releases/tag/v0.4.0"><strong>v0.4.0</strong></a>　·　<a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components?group=new">20 个新组件</a>　·　<a href="https://yhgcs.github.io/luma-ui/?lang=zh#/examples">5 个新应用</a></p>
 
-<a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components?group=new"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/demos/components-zh.webp"><img src="docs/demos/components-zh.gif" width="100%" alt="滑动封面、旋转色轮、翻动字牌、推拉电平、改变曲线并拖动贴纸。"></picture></a>
+<a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components?group=new"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/demos/cosmos-zh.webp"><img src="docs/demos/cosmos-zh.gif" width="100%" alt="转动行星和标尺，让星流加速，再展开环形菜单。"></picture></a>
+
+<p align="center"><a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components/planet">行星仪</a>　·　<a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components/starfield">星流</a>　·　<a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components/compass">航向标尺</a>　·　<a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components/radialmenu">环形菜单</a></p>
+
+<details>
+<summary><b>展开其余 16 个新组件的交互实录</b></summary>
+
+### 触感反馈
+
+<a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components?group=new"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/demos/delight-zh.webp"><img src="docs/demos/delight-zh.gif" width="100%" alt="改变水位，揭开贴纸，选择配料，触发礼花。"></picture></a>
+
+<p align="center"><a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components/liquidgauge">液位计</a>　·　<a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components/peelsticker">揭角贴纸</a>　·　<a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components/choicechips">选择标签</a>　·　<a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components/confettibutton">礼花按钮</a></p>
+
+### 图版与阅读
+
+<a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components?group=new"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/demos/reading-zh.webp"><img src="docs/demos/reading-zh.gif" width="100%" alt="滑动翻页，浏览色卡，放大细节，再点按标注。"></picture></a>
+
+<p align="center"><a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components/pageturn">翻页书</a>　·　<a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components/filmstrip">缩略胶片</a>　·　<a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components/magnifier">放大镜</a>　·　<a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components/hotspots">图上标注</a></p>
+
+### 工作流编辑
+
+<a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components?group=new"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/demos/workflow-zh.webp"><img src="docs/demos/workflow-zh.gif" width="100%" alt="拖动节点，调整分栏，展开项目文件，追加日志。"></picture></a>
+
+<p align="center"><a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components/flowcanvas">节点画布</a>　·　<a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components/splitpane">分栏面板</a>　·　<a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components/treeview">树形导航</a>　·　<a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components/logstream">日志流</a></p>
+
+### 地图与时间
+
+<a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components?group=new"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/demos/explore-zh.webp"><img src="docs/demos/explore-zh.gif" width="100%" alt="缩放图案，拖动路径和海拔游标，拨动时针。"></picture></a>
+
+<p align="center"><a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components/panzoom">缩放画布</a>　·　<a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components/pathprogress">路径进度</a>　·　<a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components/elevationchart">剖面图</a>　·　<a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components/timepicker">时刻盘</a></p>
+
+</details>
+
+<details>
+<summary><b>再看 26 个组件，从调色、排字到预订和计划</b></summary>
+
+<a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/demos/components-zh.webp"><img src="docs/demos/components-zh.gif" width="100%" alt="滑动封面、旋转色轮、翻动字牌、推拉电平、改变曲线并拖动贴纸。"></picture></a>
 
 <p align="center">
   <a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components/coverflow">立体封面流</a> · <a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components/colorwheel">色轮</a> · <a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components/splitflap">翻页字符牌</a><br>
   <a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components/levelfader">电平推子</a> · <a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components/beziereditor">缓动曲线</a> · <a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components/transformbox">变换框</a>
 </p>
 
-<details>
-<summary><b>展开查看另外 14 个新组件和 6 个经典组件的实录</b></summary>
-
 ### 调节与输入
 
-<a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components?group=new"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/demos/controls-zh.webp"><img src="docs/demos/controls-zh.gif" width="100%" alt="切换电源、定位坐标、播放排字动效、编辑渐变、滑动标尺并搜索命令。"></picture></a>
+<a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/demos/controls-zh.webp"><img src="docs/demos/controls-zh.gif" width="100%" alt="切换电源、定位坐标、播放排字动效、编辑渐变、滑动标尺并搜索命令。"></picture></a>
 
 <p align="center">
   <a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components/powerbutton">电源键</a> · <a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components/xypad">二维控制板</a> · <a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components/kinetictype">动态排字</a><br>
@@ -31,7 +64,7 @@
 
 ### 预订流程
 
-<a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components?group=new"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/demos/journey-zh.webp"><img src="docs/demos/journey-zh.gif" width="100%" alt="选站、滚动选择发车时间、换座，最后滑动提交。"></picture></a>
+<a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/demos/journey-zh.webp"><img src="docs/demos/journey-zh.gif" width="100%" alt="选站、滚动选择发车时间、换座，最后滑动提交。"></picture></a>
 
 <p align="center">
   <a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components/routemap">路线图</a> · <a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components/wheelpicker">滚轮选择器</a> · <a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components/seatmap">座位图</a> · <a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components/slideconfirm">滑动确认</a>
@@ -39,7 +72,7 @@
 
 ### 日程与列表
 
-<a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components?group=new"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/demos/planning-zh.webp"><img src="docs/demos/planning-zh.gif" width="100%" alt="切换日期、读取柱状图、拖动排序、侧滑归档后撤销。"></picture></a>
+<a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/demos/planning-zh.webp"><img src="docs/demos/planning-zh.gif" width="100%" alt="切换日期、读取柱状图、拖动排序、侧滑归档后撤销。"></picture></a>
 
 <p align="center">
   <a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components/weekstrip">周历</a> · <a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components/barchart">柱状图</a> · <a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components/reorderlist">拖拽排序</a> · <a href="https://yhgcs.github.io/luma-ui/?lang=zh#/components/swipeactions">侧滑操作</a>
@@ -64,28 +97,24 @@
 npm install luma-kit-react
 ```
 
-在入口引入一次样式。调节亮度后关灯，再打开，推子会回到上次的数值。
+在应用入口引入一次样式。把同一个角度交给行星仪和航向标尺，拖动任意一个，另一个就会同步更新。也可以用方向键微调。
 
 ```tsx
 'use client'
 
 import { useState } from 'react'
-import { LevelFader, PowerButton } from 'luma-kit-react'
+import { Compass, Planet } from 'luma-kit-react'
 import 'luma-kit-react/style.css'
 
-export default function Light() {
-  const [on, setOn] = useState(true)
-  const [level, setLevel] = useState(72)
+export default function Observatory() {
+  const [angle, turn] = useState(23)
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 32 }}>
-      <PowerButton label="台灯电源" pressed={on} onPressedChange={setOn} />
-      <LevelFader
-        label="亮度"
-        value={level}
-        disabled={!on}
-        onValueChange={setLevel}
-        formatValue={(n) => n + '%'}
-      />
+    <div
+      data-luma-theme="dark"
+      style={{ maxWidth: 360, background: '#0e1120', padding: 20, borderRadius: 24 }}
+    >
+      <Planet label="星球经度" size={360} value={angle} onValueChange={turn} />
+      <Compass label="航向角度" value={angle} onValueChange={turn} />
     </div>
   )
 }
@@ -93,9 +122,48 @@ export default function Light() {
 
 在页面或容器上设置 `data-luma-theme="dark"` 即可切换深色模式。试试[主题编辑器](https://yhgcs.github.io/luma-ui/?lang=zh#/docs)，再把生成的 CSS 复制回项目。
 
-## 八个可以直接操作的应用
+## 13 个可交互的应用
 
 点击动图进入应用。右上角的「查看源码」能打开实际运行的文件、跳转到组件文档，也能下载独立的 React 项目。
+
+<a href="https://yhgcs.github.io/luma-ui/?lang=zh#/examples/astra"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/demos/astra-zh.webp"><img src="docs/demos/astra-zh.gif" width="100%" alt="Astra · 深空观测站 · 旋转三颗虚构行星，调整观测方向，保存带坐标的观测笔记。"></picture></a>
+<br><br>
+<a href="https://yhgcs.github.io/luma-ui/?lang=zh#/examples/astra"><strong>Astra · 深空观测站 ↗</strong></a>
+<p>旋转三颗虚构行星，调整观测方向，保存带坐标的观测笔记。</p>
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://yhgcs.github.io/luma-ui/?lang=zh#/examples/fizz"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/demos/fizz-zh.webp"><img src="docs/demos/fizz-zh.gif" width="100%" alt="Fizz · 气泡调饮 · 挑选果味和配料，观察杯中液面，保存一张专属饮品配方。"></picture></a>
+      <br><br>
+      <a href="https://yhgcs.github.io/luma-ui/?lang=zh#/examples/fizz"><strong>Fizz · 气泡调饮 ↗</strong></a>
+      <p>挑选果味和配料，观察杯中液面，保存一张专属饮品配方。</p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://yhgcs.github.io/luma-ui/?lang=zh#/examples/folio"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/demos/folio-zh.webp"><img src="docs/demos/folio-zh.gif" width="100%" alt="Folio · 蝴蝶图鉴 · 翻阅原创蝶翼图版，放大细节，收集喜欢的图案并写下批注。"></picture></a>
+      <br><br>
+      <a href="https://yhgcs.github.io/luma-ui/?lang=zh#/examples/folio"><strong>Folio · 蝴蝶图鉴 ↗</strong></a>
+      <p>翻阅原创蝶翼图版，放大细节，收集喜欢的图案并写下批注。</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://yhgcs.github.io/luma-ui/?lang=zh#/examples/relay"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/demos/relay-zh.webp"><img src="docs/demos/relay-zh.gif" width="100%" alt="Relay · 文本工作流 · 搭建文本处理流程，逐步查看结果并导出整理后的数据。"></picture></a>
+      <br><br>
+      <a href="https://yhgcs.github.io/luma-ui/?lang=zh#/examples/relay"><strong>Relay · 文本工作流 ↗</strong></a>
+      <p>搭建文本处理流程，逐步查看结果并导出整理后的数据。</p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://yhgcs.github.io/luma-ui/?lang=zh#/examples/ridge"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/demos/ridge-zh.webp"><img src="docs/demos/ridge-zh.gif" width="100%" alt="Ridge · 山径计划 · 缩放地形图，联动路线与海拔曲线，安排出发时间并回放行程。"></picture></a>
+      <br><br>
+      <a href="https://yhgcs.github.io/luma-ui/?lang=zh#/examples/ridge"><strong>Ridge · 山径计划 ↗</strong></a>
+      <p>缩放地形图，联动路线与海拔曲线，安排出发时间并回放行程。</p>
+    </td>
+  </tr>
+</table>
+
+<details>
+<summary><b>展开 Halo、Alto、Forma、Orbit 等八个应用的演示</b></summary>
 
 <table>
   <tr>
@@ -156,11 +224,13 @@ export default function Light() {
   </tr>
 </table>
 
+</details>
+
 下载的项目自带中英文切换、样式、素材和本地组件包。解压后执行 `npm install`、`npm run dev` 即可预览。
 
 ## 在 Codex 中使用
 
-准备 Node.js 22.20+，在终端执行一次即可安装 Skill、组件参考和八个应用模板。
+准备 Node.js 22.20+，在终端执行一次即可安装 Skill、组件参考和 13 个应用模板。
 
 ```sh
 npx -y skills@1.12.2 add https://yhgcs.github.io/luma-ui/ -g -a codex -y
@@ -168,7 +238,7 @@ npx -y skills@1.12.2 add https://yhgcs.github.io/luma-ui/ -g -a codex -y
 
 打开一个新的 Codex 会话，试试这个需求。
 
-> 用 $luma-ui 从 Forma 做一个设计节海报编辑器。保留拖动排字，新增三套渐变主题，支持导出动画 SVG。启动预览，检查手机布局和键盘操作。
+> 用 $luma-ui 从 Ridge 模板做一个山径计划页。保留地图、海拔曲线和时间联动，加上对比两条路线的视图。用示例数据跑起来，检查键盘和手机布局。
 
 [安装与更新](https://yhgcs.github.io/luma-ui/?lang=zh#/skill) · [组件与主题](skills/luma-ui/references/components.md) · [动效与键盘](skills/luma-ui/references/motion.md) · [生成项目](skills/luma-ui/references/pages.md)
 

@@ -2,28 +2,61 @@
 
 <h1 align="center"><img src="docs/demos/luma.svg" alt="" width="38" height="38" align="center"> Luma UI</h1>
 
-<p align="center"><strong>60 React components, 8 interactive apps and one Codex Skill.</strong><br>Turn the knobs, edit props and take the TSX into your project.</p>
+<p align="center"><strong>80 React components, 13 interactive apps and one Codex Skill.</strong><br>Turn the knobs, edit props and take the TSX into your project.</p>
 
 <p align="center">
-  <a href="https://yhgcs.github.io/luma-ui/?lang=en#/">Website</a>&nbsp;·&nbsp;<a href="https://yhgcs.github.io/luma-ui/?lang=en#/components">Components</a>&nbsp;·&nbsp;<a href="https://yhgcs.github.io/luma-ui/?lang=en#/examples">Examples</a> &emsp;
+  <a href="https://yhgcs.github.io/luma-ui/?lang=en#/">Website</a>&nbsp;·&nbsp;<a href="https://vipdev.top/luma-ui/?lang=en#/">Mirror</a>&nbsp;·&nbsp;<a href="https://yhgcs.github.io/luma-ui/?lang=en#/components">Components</a>&nbsp;·&nbsp;<a href="https://yhgcs.github.io/luma-ui/?lang=en#/examples">Examples</a> &emsp;
   <a href="https://yhgcs.github.io/luma-ui/?lang=en#/docs">Docs</a>&nbsp;·&nbsp;<a href="https://yhgcs.github.io/luma-ui/?lang=en#/skill">AI&nbsp;Skill</a>&nbsp;·&nbsp;<a href="https://www.npmjs.com/package/luma-kit-react">npm</a>
 </p>
 
-<p align="center"><a href="https://github.com/yhgcs/luma-ui/releases/tag/v0.3.0"><strong>v0.3.0</strong></a>　·　<a href="https://yhgcs.github.io/luma-ui/?lang=en#/components?group=new">20 new components</a>　·　<a href="https://yhgcs.github.io/luma-ui/?lang=en#/examples">4 new apps</a></p>
+<p align="center"><a href="https://github.com/yhgcs/luma-ui/releases/tag/v0.4.0"><strong>v0.4.0</strong></a>　·　<a href="https://yhgcs.github.io/luma-ui/?lang=en#/components?group=new">20 new components</a>　·　<a href="https://yhgcs.github.io/luma-ui/?lang=en#/examples">5 new apps</a></p>
 
-<a href="https://yhgcs.github.io/luma-ui/?lang=en#/components?group=new"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/demos/components-en.webp"><img src="docs/demos/components-en.gif" width="100%" alt="Flip through cover art, pick a hue, change the split-flap display, adjust a fader, reshape a curve and drag a sticker."></picture></a>
+<a href="https://yhgcs.github.io/luma-ui/?lang=en#/components?group=new"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/demos/cosmos-en.webp"><img src="docs/demos/cosmos-en.gif" width="100%" alt="Turn a planet and its compass, accelerate the stars and open the radial menu."></picture></a>
+
+<p align="center"><a href="https://yhgcs.github.io/luma-ui/?lang=en#/components/planet">Planet</a>　·　<a href="https://yhgcs.github.io/luma-ui/?lang=en#/components/starfield">Starfield</a>　·　<a href="https://yhgcs.github.io/luma-ui/?lang=en#/components/compass">Compass</a>　·　<a href="https://yhgcs.github.io/luma-ui/?lang=en#/components/radialmenu">RadialMenu</a></p>
+
+<details>
+<summary><b>Watch the other 16 new components</b></summary>
+
+### Tactile feedback
+
+<a href="https://yhgcs.github.io/luma-ui/?lang=en#/components?group=new"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/demos/delight-en.webp"><img src="docs/demos/delight-en.gif" width="100%" alt="Change the water level, peel a sticker, select extras and trigger a burst of confetti."></picture></a>
+
+<p align="center"><a href="https://yhgcs.github.io/luma-ui/?lang=en#/components/liquidgauge">LiquidGauge</a>　·　<a href="https://yhgcs.github.io/luma-ui/?lang=en#/components/peelsticker">PeelSticker</a>　·　<a href="https://yhgcs.github.io/luma-ui/?lang=en#/components/choicechips">ChoiceChips</a>　·　<a href="https://yhgcs.github.io/luma-ui/?lang=en#/components/confettibutton">ConfettiButton</a></p>
+
+### Illustrated pages
+
+<a href="https://yhgcs.github.io/luma-ui/?lang=en#/components?group=new"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/demos/reading-en.webp"><img src="docs/demos/reading-en.gif" width="100%" alt="Turn the page, browse swatches, magnify line work and read image notes."></picture></a>
+
+<p align="center"><a href="https://yhgcs.github.io/luma-ui/?lang=en#/components/pageturn">PageTurn</a>　·　<a href="https://yhgcs.github.io/luma-ui/?lang=en#/components/filmstrip">Filmstrip</a>　·　<a href="https://yhgcs.github.io/luma-ui/?lang=en#/components/magnifier">Magnifier</a>　·　<a href="https://yhgcs.github.io/luma-ui/?lang=en#/components/hotspots">Hotspots</a></p>
+
+### Flow editor
+
+<a href="https://yhgcs.github.io/luma-ui/?lang=en#/components?group=new"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/demos/workflow-en.webp"><img src="docs/demos/workflow-en.gif" width="100%" alt="Move a node, resize the editor, navigate a tree and follow new log entries."></picture></a>
+
+<p align="center"><a href="https://yhgcs.github.io/luma-ui/?lang=en#/components/flowcanvas">FlowCanvas</a>　·　<a href="https://yhgcs.github.io/luma-ui/?lang=en#/components/splitpane">SplitPane</a>　·　<a href="https://yhgcs.github.io/luma-ui/?lang=en#/components/treeview">TreeView</a>　·　<a href="https://yhgcs.github.io/luma-ui/?lang=en#/components/logstream">LogStream</a></p>
+
+### Maps and time
+
+<a href="https://yhgcs.github.io/luma-ui/?lang=en#/components?group=new"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/demos/explore-en.webp"><img src="docs/demos/explore-en.gif" width="100%" alt="Zoom a pattern, scrub a route and its elevation chart, then set a departure time."></picture></a>
+
+<p align="center"><a href="https://yhgcs.github.io/luma-ui/?lang=en#/components/panzoom">PanZoom</a>　·　<a href="https://yhgcs.github.io/luma-ui/?lang=en#/components/pathprogress">PathProgress</a>　·　<a href="https://yhgcs.github.io/luma-ui/?lang=en#/components/elevationchart">ElevationChart</a>　·　<a href="https://yhgcs.github.io/luma-ui/?lang=en#/components/timepicker">TimePicker</a></p>
+
+</details>
+
+<details>
+<summary><b>Explore 26 more controls, from color and type to booking and planning</b></summary>
+
+<a href="https://yhgcs.github.io/luma-ui/?lang=en#/components"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/demos/components-en.webp"><img src="docs/demos/components-en.gif" width="100%" alt="Flip through cover art, pick a hue, change the split-flap display, adjust a fader, reshape a curve and drag a sticker."></picture></a>
 
 <p align="center">
   <a href="https://yhgcs.github.io/luma-ui/?lang=en#/components/coverflow">CoverFlow</a> · <a href="https://yhgcs.github.io/luma-ui/?lang=en#/components/colorwheel">ColorWheel</a> · <a href="https://yhgcs.github.io/luma-ui/?lang=en#/components/splitflap">SplitFlap</a><br>
   <a href="https://yhgcs.github.io/luma-ui/?lang=en#/components/levelfader">LevelFader</a> · <a href="https://yhgcs.github.io/luma-ui/?lang=en#/components/beziereditor">BezierEditor</a> · <a href="https://yhgcs.github.io/luma-ui/?lang=en#/components/transformbox">TransformBox</a>
 </p>
 
-<details>
-<summary><b>See the other 14 additions and six earlier favorites in action</b></summary>
-
 ### Precision controls
 
-<a href="https://yhgcs.github.io/luma-ui/?lang=en#/components?group=new"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/demos/controls-en.webp"><img src="docs/demos/controls-en.gif" width="100%" alt="Toggle power, move a point, animate type, edit stops, scrub a scale and search commands."></picture></a>
+<a href="https://yhgcs.github.io/luma-ui/?lang=en#/components"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/demos/controls-en.webp"><img src="docs/demos/controls-en.gif" width="100%" alt="Toggle power, move a point, animate type, edit stops, scrub a scale and search commands."></picture></a>
 
 <p align="center">
   <a href="https://yhgcs.github.io/luma-ui/?lang=en#/components/powerbutton">PowerButton</a> · <a href="https://yhgcs.github.io/luma-ui/?lang=en#/components/xypad">XYPad</a> · <a href="https://yhgcs.github.io/luma-ui/?lang=en#/components/kinetictype">KineticType</a><br>
@@ -32,7 +65,7 @@
 
 ### Reservations
 
-<a href="https://yhgcs.github.io/luma-ui/?lang=en#/components?group=new"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/demos/journey-en.webp"><img src="docs/demos/journey-en.gif" width="100%" alt="Select a station, pick a departure time, change seats and slide to submit."></picture></a>
+<a href="https://yhgcs.github.io/luma-ui/?lang=en#/components"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/demos/journey-en.webp"><img src="docs/demos/journey-en.gif" width="100%" alt="Select a station, pick a departure time, change seats and slide to submit."></picture></a>
 
 <p align="center">
   <a href="https://yhgcs.github.io/luma-ui/?lang=en#/components/routemap">RouteMap</a> · <a href="https://yhgcs.github.io/luma-ui/?lang=en#/components/wheelpicker">WheelPicker</a> · <a href="https://yhgcs.github.io/luma-ui/?lang=en#/components/seatmap">SeatMap</a> · <a href="https://yhgcs.github.io/luma-ui/?lang=en#/components/slideconfirm">SlideConfirm</a>
@@ -40,7 +73,7 @@
 
 ### Planning and lists
 
-<a href="https://yhgcs.github.io/luma-ui/?lang=en#/components?group=new"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/demos/planning-en.webp"><img src="docs/demos/planning-en.gif" width="100%" alt="Switch days, inspect bars, drag to reorder and undo an archive action."></picture></a>
+<a href="https://yhgcs.github.io/luma-ui/?lang=en#/components"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/demos/planning-en.webp"><img src="docs/demos/planning-en.gif" width="100%" alt="Switch days, inspect bars, drag to reorder and undo an archive action."></picture></a>
 
 <p align="center">
   <a href="https://yhgcs.github.io/luma-ui/?lang=en#/components/weekstrip">WeekStrip</a> · <a href="https://yhgcs.github.io/luma-ui/?lang=en#/components/barchart">BarChart</a> · <a href="https://yhgcs.github.io/luma-ui/?lang=en#/components/reorderlist">ReorderList</a> · <a href="https://yhgcs.github.io/luma-ui/?lang=en#/components/swipeactions">SwipeActions</a>
@@ -65,28 +98,24 @@ Install in an existing React app. Luma UI supports React and React DOM 18.2–18
 npm install luma-kit-react
 ```
 
-Import the stylesheet once. Set the brightness, switch the lamp off and back on, and the fader remembers the last value.
+Import the stylesheet once. Link a planet and a compass with one state value. Drag either control or use the arrow keys to set a bearing.
 
 ```tsx
 'use client'
 
 import { useState } from 'react'
-import { LevelFader, PowerButton } from 'luma-kit-react'
+import { Compass, Planet } from 'luma-kit-react'
 import 'luma-kit-react/style.css'
 
-export default function Light() {
-  const [on, setOn] = useState(true)
-  const [level, setLevel] = useState(72)
+export default function Observatory() {
+  const [angle, turn] = useState(23)
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 32 }}>
-      <PowerButton label="Lamp power" pressed={on} onPressedChange={setOn} />
-      <LevelFader
-        label="Brightness"
-        value={level}
-        disabled={!on}
-        onValueChange={setLevel}
-        formatValue={(n) => n + '%'}
-      />
+    <div
+      data-luma-theme="dark"
+      style={{ maxWidth: 360, background: '#0e1120', padding: 20, borderRadius: 24 }}
+    >
+      <Planet label="Longitude" size={360} value={angle} onValueChange={turn} />
+      <Compass label="Bearing" value={angle} onValueChange={turn} />
     </div>
   )
 }
@@ -94,9 +123,48 @@ export default function Light() {
 
 Set `data-luma-theme="dark"` on a page or container. Try the [theme editor](https://yhgcs.github.io/luma-ui/?lang=en#/docs) and copy the generated CSS into your project.
 
-## Eight apps to try
+## 13 apps to try
 
 Open an app by clicking its recording. Choose **View source** to read the running code, jump to a component or download a standalone React project.
+
+<a href="https://yhgcs.github.io/luma-ui/?lang=en#/examples/astra"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/demos/astra-en.webp"><img src="docs/demos/astra-en.gif" width="100%" alt="Astra · Deep space · Explore three imaginary worlds, adjust the viewing angle and save field notes with coordinates."></picture></a>
+<br><br>
+<a href="https://yhgcs.github.io/luma-ui/?lang=en#/examples/astra"><strong>Astra · Deep space ↗</strong></a>
+<p>Explore three imaginary worlds, adjust the viewing angle and save field notes with coordinates.</p>
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://yhgcs.github.io/luma-ui/?lang=en#/examples/fizz"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/demos/fizz-en.webp"><img src="docs/demos/fizz-en.gif" width="100%" alt="Fizz · Soda studio · Mix a custom soda, watch the fill level respond and save your recipe."></picture></a>
+      <br><br>
+      <a href="https://yhgcs.github.io/luma-ui/?lang=en#/examples/fizz"><strong>Fizz · Soda studio ↗</strong></a>
+      <p>Mix a custom soda, watch the fill level respond and save your recipe.</p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://yhgcs.github.io/luma-ui/?lang=en#/examples/folio"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/demos/folio-en.webp"><img src="docs/demos/folio-en.gif" width="100%" alt="Folio · Butterfly folio · Turn through illustrated butterflies, inspect wing details and annotate a personal collection."></picture></a>
+      <br><br>
+      <a href="https://yhgcs.github.io/luma-ui/?lang=en#/examples/folio"><strong>Folio · Butterfly folio ↗</strong></a>
+      <p>Turn through illustrated butterflies, inspect wing details and annotate a personal collection.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://yhgcs.github.io/luma-ui/?lang=en#/examples/relay"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/demos/relay-en.webp"><img src="docs/demos/relay-en.gif" width="100%" alt="Relay · Text workflow · Assemble a text pipeline, inspect each transformation and export the result."></picture></a>
+      <br><br>
+      <a href="https://yhgcs.github.io/luma-ui/?lang=en#/examples/relay"><strong>Relay · Text workflow ↗</strong></a>
+      <p>Assemble a text pipeline, inspect each transformation and export the result.</p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://yhgcs.github.io/luma-ui/?lang=en#/examples/ridge"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/demos/ridge-en.webp"><img src="docs/demos/ridge-en.gif" width="100%" alt="Ridge · Trail planner · Zoom into a terrain map, sync the trail with its elevation profile and replay a timed trip."></picture></a>
+      <br><br>
+      <a href="https://yhgcs.github.io/luma-ui/?lang=en#/examples/ridge"><strong>Ridge · Trail planner ↗</strong></a>
+      <p>Zoom into a terrain map, sync the trail with its elevation profile and replay a timed trip.</p>
+    </td>
+  </tr>
+</table>
+
+<details>
+<summary><b>Watch eight more apps, from Halo to Still</b></summary>
 
 <table>
   <tr>
@@ -157,11 +225,13 @@ Open an app by clicking its recording. Choose **View source** to read the runnin
   </tr>
 </table>
 
+</details>
+
 Each project includes a language switch, CSS, media and the local component package. Unzip it, run `npm install` and start it with `npm run dev`.
 
 ## Use with Codex
 
-Run this once with Node.js 22.20+ to install the Skill, component references and all eight app templates.
+Run this once with Node.js 22.20+ to install the Skill, component references and all 13 app templates.
 
 ```sh
 npx -y skills@1.12.2 add https://yhgcs.github.io/luma-ui/ -g -a codex -y
@@ -169,7 +239,7 @@ npx -y skills@1.12.2 add https://yhgcs.github.io/luma-ui/ -g -a codex -y
 
 Try this prompt in a new Codex chat.
 
-> Use $luma-ui to turn Forma into a poster editor for a design festival. Keep the draggable lettering, add three gradient themes and export an animated SVG. Start a preview and check mobile and keyboard controls.
+> Use $luma-ui to build a trail planner from Ridge. Keep the map, elevation chart and clock in sync. Add a two-route comparison, start the demo with sample data and check the keyboard and mobile layout.
 
 [Installation and updates](https://yhgcs.github.io/luma-ui/?lang=en#/skill) · [Components and themes](skills/luma-ui/references/components.en.md) · [Motion and keyboard](skills/luma-ui/references/motion.en.md) · [Project generator](skills/luma-ui/references/pages.en.md)
 

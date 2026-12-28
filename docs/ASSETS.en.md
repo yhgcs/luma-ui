@@ -4,7 +4,11 @@
 
 ## README recordings
 
-The files in [demos](demos) are silent screen recordings of the running Luma UI React examples. The [capture script](../scripts/record-demos.mjs) arranges groups of four or six live previews, records pointer and keyboard input, and runs all eight apps in both languages. Playwright captures the frames and FFmpeg encodes looping GIFs and static WebP covers. The player clock follows the frame timeline. The README icon reuses the website mark.
+The files in [demos](demos) are silent screen recordings of the running Luma UI React examples. The [capture script](../scripts/record-demos.mjs) arranges groups of four or six live previews, records pointer and keyboard input, and runs all 13 apps in both languages. Playwright captures the frames and FFmpeg encodes looping GIFs and static WebP covers. The player clock follows the frame timeline. The README icon reuses the website mark.
+
+## Artwork for 0.4.0
+
+The five new examples run without additional image downloads. Astra projects generated surface textures and ring layers onto a canvas in [sphere.ts](../packages/ui/src/sphere.ts). Fizz uses DOM layers and CSS to draw the [glass and ingredients](../apps/site/src/showcase/Glass.tsx). Folio generates six mirrored wing illustrations in [plates.ts](../apps/site/src/showcase/plates.ts). Relay renders its workflow links with SVG. Ridge draws [contours](../apps/site/src/showcase/Terrain.tsx) and samples the elevation profile from the same [fictional relief](../apps/site/src/showcase/trails.ts). The route data is illustrative. The original drawing code ships under this project's MIT license.
 
 ## Artwork for 0.3.0
 

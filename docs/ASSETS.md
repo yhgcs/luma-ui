@@ -4,7 +4,11 @@
 
 ## README 动图
 
-[demos](demos) 目录中的动图录自运行中的 Luma UI React 示例。[录制脚本](../scripts/record-demos.mjs) 将运行中的组件按四项或六项编排，记录手势和键盘交互，并分别录制八个应用的中英文版本。Playwright 采集画面，FFmpeg 输出无声循环 GIF 和静态 WebP 封面。专注计时按输出帧的时间轴校准。README 图标沿用官网标志。
+[demos](demos) 目录中的动图录自运行中的 Luma UI React 示例。[录制脚本](../scripts/record-demos.mjs) 将运行中的组件按四项或六项编排，记录手势和键盘交互，并分别录制 13 个应用的中英文版本。Playwright 采集画面，FFmpeg 输出无声循环 GIF 和静态 WebP 封面。专注计时按输出帧的时间轴校准。README 图标沿用官网标志。
+
+## 0.4.0 页面绘图
+
+五个新增案例无需额外下载图片。Astra 使用 [sphere.ts](../packages/ui/src/sphere.ts) 将程序化纹理与行星环分层绘制到画布。Fizz 用 DOM 和 CSS 组合[玻璃杯与配料](../apps/site/src/showcase/Glass.tsx)。Folio 的六张原创蝶翼图版来自 [plates.ts](../apps/site/src/showcase/plates.ts) 的镜像 SVG。Relay 使用 SVG 绘制节点连线。Ridge 的[等高线](../apps/site/src/showcase/Terrain.tsx)与沿线海拔来自同一份[虚构地形](../apps/site/src/showcase/trails.ts)，路线只作演示。上述绘图代码随项目以 MIT 许可发布。
 
 ## 0.3.0 页面绘图
 

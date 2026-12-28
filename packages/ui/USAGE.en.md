@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [Components](https://yhgcs.github.io/luma-ui/?lang=en#/components) · [Examples](https://yhgcs.github.io/luma-ui/?lang=en#/examples) · [Guide](https://yhgcs.github.io/luma-ui/?lang=en#/docs) · [GitHub](https://github.com/yhgcs/luma-ui)
 
-60 React components with TypeScript declarations, ESM exports, CSS custom properties, dark mode and reduced motion support. The only runtime peers are React and React DOM, versions 18.2–18.x or 19.x.
+80 React components with TypeScript declarations, ESM exports, CSS custom properties, dark mode and reduced motion support. The only runtime peers are React and React DOM, versions 18.2–18.x or 19.x.
 
 ## Usage
 
@@ -34,9 +34,21 @@ export default function Settings() {
 
 Set `data-luma-theme="dark"` on the root or a container. The default theme is light. Styles use the `luma` cascade layer. Override `--lu-radius`, `--lu-accent`, `--lu-accent-ink` and `--lu-on-accent` locally.
 
-## New in 0.3.0
+## New in 0.4.0
 
-[Try the 20 new components](https://yhgcs.github.io/luma-ui/?lang=en#/components?group=new) and copy a live TSX example with your own settings. Each of these apps uses five of the new components.
+[Try the 20 new components](https://yhgcs.github.io/luma-ui/?lang=en#/components?group=new) and copy a live TSX example with your own settings. Explore the new controls in five working apps.
+
+| App                                                                                 | New exports                                                   |
+| ----------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| [Astra · Deep space](https://yhgcs.github.io/luma-ui/?lang=en#/examples/astra)      | `Planet`, `Starfield`, `Compass`, `RadialMenu`                |
+| [Fizz · Soda studio](https://yhgcs.github.io/luma-ui/?lang=en#/examples/fizz)       | `LiquidGauge`, `PeelSticker`, `ChoiceChips`, `ConfettiButton` |
+| [Folio · Butterfly folio](https://yhgcs.github.io/luma-ui/?lang=en#/examples/folio) | `PageTurn`, `Filmstrip`, `Magnifier`, `Hotspots`              |
+| [Relay · Text workflow](https://yhgcs.github.io/luma-ui/?lang=en#/examples/relay)   | `FlowCanvas`, `SplitPane`, `TreeView`, `LogStream`            |
+| [Ridge · Trail planner](https://yhgcs.github.io/luma-ui/?lang=en#/examples/ridge)   | `PanZoom`, `PathProgress`, `ElevationChart`, `TimePicker`     |
+
+Keep one owner for shared state. Pass `value` and `onValueChange` to Planet and Compass. For a route, bind PathProgress and ElevationChart to one 0–100 value. Use the same image aspect ratio across zoom levels. The [gesture guide](https://github.com/yhgcs/luma-ui/blob/main/skills/luma-ui/references/motion.en.md) lists keyboard alternatives and cancellation behavior.
+
+## Added in 0.3.0
 
 | Interactive example                                                               | New exports                                                       |
 | --------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
@@ -67,6 +79,6 @@ Motion respects `prefers-reduced-motion`. Give charts, waveforms and dials descr
 
 ## Codex Skill
 
-[Install the optional Skill](https://yhgcs.github.io/luma-ui/?lang=en#/skill) separately for reference material and eight standalone React templates. Installing the library leaves your skills directory untouched.
+[Install the optional Skill](https://yhgcs.github.io/luma-ui/?lang=en#/skill) separately for reference material and 13 standalone React templates. Installing the library leaves your skills directory untouched.
 
 [MIT License](https://github.com/yhgcs/luma-ui/blob/main/LICENSE)
