@@ -12,8 +12,12 @@ test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
 })
 
-test('each new component links to an app that imports it', async ({ page }) => {
-  for (const name of additions) {
+test('new and previous controls link to apps that import them', async ({ page }) => {
+  expect(additions.size).toBe(20)
+  const previous = cases
+    .filter((c) => ['halo', 'alto', 'forma', 'orbit'].includes(c.id))
+    .flatMap((c) => c.components)
+  for (const name of new Set([...additions, ...previous])) {
     await page.goto('/?lang=en#/components/' + name.toLowerCase())
     const demo = cases.find((c) => c.components.some((part) => part === name))!
     await expect(page.locator('.app-refs a[href="#/examples/' + demo.id + '"]')).toBeVisible()

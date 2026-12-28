@@ -1,13 +1,20 @@
 import { useT, LanguageProvider } from './i18n'
 import './base.css'
 import 'luma-kit-react/style.css'
-import { StrictMode, type ReactNode, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import {
+  lazy,
+  Suspense,
+  StrictMode,
+  type ReactNode,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react'
 import { createRoot } from 'react-dom/client'
 import { Toast } from 'luma-kit-react'
 import { Footer, Header } from './Chrome'
 import { Overview } from './Overview'
-import { Detail, Library } from './Library'
-import { Docs, SkillPage } from './Guide'
 import { Notice, Theme } from './shared'
 import { catalog } from './catalog'
 import { Showcase, CaseView } from './showcase/Showcase'
@@ -15,6 +22,11 @@ import { cases, caseURL } from './showcase/cases'
 import './hero.css'
 import './library.css'
 import './guide.css'
+
+const Library = lazy(() => import('./Library').then((m) => ({ default: m.Library })))
+const Detail = lazy(() => import('./Library').then((m) => ({ default: m.Detail })))
+const Docs = lazy(() => import('./Guide').then((m) => ({ default: m.Docs })))
+const SkillPage = lazy(() => import('./Guide').then((m) => ({ default: m.SkillPage })))
 
 function path() {
   return location.hash.replace(/^#\/?/, '')
@@ -116,35 +128,43 @@ function App() {
         </button>
         {!example && <Header route={route} />}
         <main tabIndex={-1}>
-          {example ? (
-            <CaseView key={example.id} item={example} />
-          ) : route === 'examples' ? (
-            <Showcase />
-          ) : entry ? (
-            <Detail item={entry} query={query} />
-          ) : route === 'components' ? (
-            <Library
-              query={query}
-              onGroupChange={(url) => {
-                history.replaceState({ ...history.state, luma: null }, '', url)
-                setRoute(path())
-              }}
-            />
-          ) : route === 'docs' ? (
-            <Docs />
-          ) : route === 'skill' ? (
-            <SkillPage />
-          ) : !route ? (
-            <Overview />
-          ) : (
-            <div className="no-result">
-              <h1>{t('页面未找到')}</h1>
-              <p>{t('可以返回组件目录继续浏览。')}</p>
-              <a className="action solid" href="#/components">
-                {t('浏览组件')}
-              </a>
-            </div>
-          )}
+          <Suspense
+            fallback={
+              <div role="status" className="cs-loading">
+                {t('正在载入')}
+              </div>
+            }
+          >
+            {example ? (
+              <CaseView key={example.id} item={example} />
+            ) : route === 'examples' ? (
+              <Showcase />
+            ) : entry ? (
+              <Detail item={entry} query={query} />
+            ) : route === 'components' ? (
+              <Library
+                query={query}
+                onGroupChange={(url) => {
+                  history.replaceState({ ...history.state, luma: null }, '', url)
+                  setRoute(path())
+                }}
+              />
+            ) : route === 'docs' ? (
+              <Docs />
+            ) : route === 'skill' ? (
+              <SkillPage />
+            ) : !route ? (
+              <Overview />
+            ) : (
+              <div className="no-result">
+                <h1>{t('页面未找到')}</h1>
+                <p>{t('可以返回组件目录继续浏览。')}</p>
+                <a className="action solid" href="#/components">
+                  {t('浏览组件')}
+                </a>
+              </div>
+            )}
+          </Suspense>
         </main>
         {!example && <Footer />}
       </PageNotices>

@@ -1,7 +1,13 @@
+import { Terrain } from './Terrain'
+import { plates } from './plates'
+import { Glass } from './Glass'
 import { useT, LanguageButton } from '../i18n'
 import { useState, lazy, Suspense, useEffect } from 'react'
-import { ActivityRings, ActionMenu, Sheet, Spinner, Select } from 'luma-kit-react'
+import { ActivityRings, ActionMenu, Sheet, Spinner, Select, Planet, Starfield } from 'luma-kit-react'
 import {
+  FileInput,
+  CopyMinus,
+  FileOutput,
   ArrowUpRight,
   ArrowLeft,
   ChevronDown,
@@ -26,6 +32,63 @@ import './showcase.css'
 function Cover({ id }: { id: CaseStudy['id'] }) {
   const t = useT()
   switch (id) {
+    case 'astra':
+      return (
+        <>
+          <Starfield count={310} paused />
+          <div className="cs-world">
+            <Planet disabled size={920} label="Vesper" defaultValue={18} />
+          </div>
+        </>
+      )
+    case 'fizz':
+      return <Glass still />
+    case 'folio':
+      return (
+        <div className="cs-plate">
+          <span>FL. 01 &nbsp; / &nbsp; Nocturne</span>
+          <img alt="" src={plates[0].src} />
+          <i>Folio</i>
+        </div>
+      )
+    case 'relay':
+      return (
+        <div className="cs-network">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <path d="M68 16C68 40 24 18 24 50S72 60 72 85" />
+          </svg>
+          <i>
+            <FileInput />
+          </i>
+          <i>
+            <CopyMinus />
+          </i>
+          <i>
+            <FileOutput />
+          </i>
+        </div>
+      )
+    case 'ridge':
+      return (
+        <div className="cs-contours">
+          <Terrain />
+          <svg aria-hidden="true" viewBox="0 0 100 69" fill="none">
+            <path
+              d="M14 53L26 41L39 43L32 29L47 27L55 12L62 26L75 31L84 46"
+              stroke="#fcf9ed"
+              strokeWidth="2.8"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M14 53L26 41L39 43L32 29L47 27L55 12L62 26L75 31L84 46"
+              stroke="#d44312"
+              strokeWidth="1.45"
+              strokeLinejoin="round"
+            />
+            <circle cx="55" cy="12" r="2.4" fill="#d44312" stroke="white" />
+          </svg>
+        </div>
+      )
     case 'halo':
       return <Lamp light={{ tone: [29, 98], level: 87, aim: [43, 46] }} />
     case 'alto':
@@ -106,6 +169,7 @@ function CaseCard({ item }: { item: CaseStudy }) {
           {t(item.name)}
         </span>
         <h2>{item.brand}</h2>
+        {item.id === 'astra' && <p>{t(item.description)}</p>}
       </div>
       <span className="cs-cta">
         {t('进入体验')}
@@ -121,7 +185,7 @@ export function Showcase() {
     <div className="shell cs-page">
       <div className="page-intro">
         <h1>{t('页面案例')}</h1>
-        <p>{t('试用八个交互应用，查看源码，或下载独立的 React 项目。')}</p>
+        <p>{t('试用十三个不同风格的交互应用，查看源码，或下载独立的 React 项目。')}</p>
       </div>
       <div className="cs-grid">
         {cases.map((item) => (
@@ -146,7 +210,7 @@ export function CaseStrip() {
         </a>
       </div>
       <div className="cs-grid">
-        {cases.slice(0, 4).map((item) => (
+        {cases.slice(0, 5).map((item) => (
           <CaseCard item={item} key={item.id} />
         ))}
       </div>
@@ -208,6 +272,11 @@ function Source({ item }: { item: CaseStudy }) {
   )
 }
 const apps = {
+  astra: lazy(() => import('./Astra')),
+  fizz: lazy(() => import('./Fizz')),
+  folio: lazy(() => import('./Folio')),
+  relay: lazy(() => import('./Relay')),
+  ridge: lazy(() => import('./Ridge')),
   halo: lazy(() => import('./Halo')),
   alto: lazy(() => import('./Alto')),
   forma: lazy(() => import('./Forma')),

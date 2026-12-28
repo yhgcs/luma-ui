@@ -287,7 +287,9 @@
 .component
   .sample-area
   > :is(button, input, select, textarea, .lu-tilt, .lu-dial, .lu-toast, .lu-tooltip),
-.component .sample-area > :has(button, a, input, select, textarea, [role='slider']) {
+.component
+  .sample-area
+  > :has(button, a, input, select, textarea, [role='slider'], [role='tree'], [role='separator']) {
   z-index: 1;
 }
 .component .sample-area > :is([role='slider'], [role='listbox']),
@@ -443,6 +445,17 @@
 .detail-description {
   font-size: 17px;
   margin: 10px 0 32px;
+}
+.lab-skeleton {
+  min-height: 400px;
+  border: 1px solid var(--lu-line);
+  border-radius: 22px;
+  background: var(--lu-soft);
+}
+@media (max-width: 760px) {
+  .lab-skeleton {
+    min-height: 500px;
+  }
 }
 .playground {
   display: grid;

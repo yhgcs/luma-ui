@@ -729,3 +729,332 @@
     clip-path: inset(0 0 0 55%);
   }
 }
+
+.cs-astra {
+  background: radial-gradient(ellipse at 72% 48%, #5b393d, #141428 63%, #060c19);
+}
+.cs-astra .lu-stars {
+  position: absolute;
+  inset: 0;
+  opacity: 0.7;
+  pointer-events: none;
+}
+.cs-world {
+  position: absolute;
+  width: 88%;
+  top: 50%;
+  right: -14%;
+  transform: translateY(-50%);
+  transition: transform 0.75s var(--lu-ease);
+}
+.cs-astra:hover .cs-world {
+  transform: translateY(-50%) rotate(-7deg) scale(1.06);
+}
+.cs-strip .cs-world {
+  width: 109%;
+  right: -9%;
+  top: 68%;
+}
+
+.cs-fizz {
+  color: #152f2c;
+  background: radial-gradient(circle at 60% 60%, #fff1b0, #ffc9be 64%);
+}
+.cs-fizz .cs-visual:before {
+  content: '';
+  position: absolute;
+  inset: 71% -20% -23%;
+  background: conic-gradient(from 90deg, #fffae9 25%, #ffd3c1 0 50%, #fffae9 0 75%, #ffd3c1 0) 0 0/16% 48%;
+  transform-origin: top;
+  transform: perspective(430px) rotateX(44deg);
+}
+.cs-fizz .fz-glass {
+  width: 47%;
+  position: absolute;
+  right: 5%;
+  bottom: -7%;
+  transform: rotate(12deg);
+  transition: transform 0.6s var(--lu-ease);
+}
+.cs-fizz:hover .fz-glass {
+  transform: rotate(-5deg) scale(1.05);
+}
+.cs-strip .cs-fizz .fz-glass {
+  width: 53%;
+  right: 19%;
+  bottom: -8%;
+}
+
+.cs-folio {
+  background:
+    repeating-linear-gradient(90deg, #e4f8db08 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at 72% 30%, #54775d, #203f30);
+}
+.cs-plate {
+  color: #66573c;
+  padding: 2cqw;
+  position: absolute;
+  display: grid;
+  border-radius: 0.65cqw;
+  justify-items: center;
+  background: #f8f3e5;
+  width: 56%;
+  right: -1%;
+  top: 7%;
+  rotate: 12deg;
+  box-shadow:
+    0 0.6cqw #d5c9aa,
+    1cqw 4cqw 6cqw #0005;
+  transition: rotate 0.7s var(--lu-ease);
+}
+.cs-plate span {
+  width: 100%;
+  font: 2cqw Georgia;
+  letter-spacing: 0.1em;
+  padding: 1cqw 0;
+  border-bottom: 1px solid #b1a68e;
+}
+.cs-plate img {
+  width: 100%;
+  filter: drop-shadow(0.2cqw 0.6cqw 0.3cqw #301a0328);
+}
+.cs-plate i {
+  font:
+    italic 4.8cqw Baskerville,
+    Georgia;
+}
+.cs-folio:hover .cs-plate {
+  rotate: 6deg;
+}
+.cs-strip .cs-plate {
+  width: 80%;
+  top: 26%;
+  right: -14%;
+}
+
+.cs-relay {
+  color: white;
+  background:
+    radial-gradient(circle, #fff4 0.23cqw, transparent 0.26cqw) 0 0/3.3cqw 3.3cqw,
+    linear-gradient(120deg, #1744e2, #3e77fe);
+}
+.cs-network {
+  position: absolute;
+  width: 51%;
+  aspect-ratio: 1;
+  top: 5%;
+  right: 0;
+}
+.cs-network > svg {
+  width: 100%;
+  fill: none;
+  stroke: #b7dcff;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-dasharray: 3.5 3;
+}
+.cs-network i {
+  display: grid;
+  place-items: center;
+  border-radius: 3cqw;
+  box-shadow: 0 2cqw 4cqw #15299a66;
+  width: 28%;
+  aspect-ratio: 1;
+  background: #fafaff;
+  color: #2657dc;
+  position: absolute;
+  translate: -50% -50%;
+  top: 16%;
+  left: 68%;
+  transition: rotate 0.55s var(--lu-ease);
+}
+.cs-network i:nth-of-type(2) {
+  top: 50%;
+  left: 24%;
+  rotate: -10deg;
+  color: #6c3ccd;
+}
+.cs-network i:nth-of-type(3) {
+  top: 85%;
+  left: 72%;
+  rotate: 6deg;
+  color: #007952;
+}
+.cs-network i svg {
+  width: 52%;
+  height: 52%;
+  stroke-width: 1.8;
+}
+.cs-relay:hover i {
+  rotate: 12deg;
+}
+.cs-strip .cs-network {
+  width: 70%;
+  right: -5%;
+  top: 0;
+}
+
+.cs-ridge {
+  color: #253f2c;
+  background: #f7f4e6;
+}
+.cs-ridge .cs-cta {
+  background: #263d2e;
+  color: white;
+}
+.cs-contours {
+  position: absolute;
+  right: -28%;
+  width: 93%;
+  aspect-ratio: 1000/690;
+  top: 10%;
+  transform: rotate(-13deg);
+  overflow: hidden;
+  border-radius: 2cqw;
+  box-shadow: 0 3cqw 6cqw #39432133;
+  transition: transform 0.7s var(--lu-ease);
+}
+.cs-contours > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.cs-ridge:hover .cs-contours {
+  transform: rotate(-8deg) translateX(-3%);
+}
+.cs-strip .cs-contours {
+  width: 126%;
+  top: 15%;
+}
+
+.cs-label p {
+  display: none;
+}
+@media (min-width: 651px) {
+  .cs-page .cs-astra {
+    grid-column: 1/-1;
+    aspect-ratio: 3.12;
+  }
+  .cs-page .cs-astra .cs-label {
+    margin: 4.3cqw 0 0 5cqw;
+    gap: 0.85cqw;
+  }
+  .cs-page .cs-astra h2 {
+    font-size: 7.7cqw;
+  }
+  .cs-page .cs-astra p {
+    display: block;
+    width: 40cqw;
+    font-size: clamp(14px, 1.46cqw, 20px);
+    line-height: 1.5;
+    letter-spacing: -0.012em;
+    color: #e7e4ee;
+  }
+  .cs-page .cs-astra .cs-world {
+    width: 65%;
+    right: -5%;
+    top: 47%;
+  }
+  .cs-page .cs-astra .cs-cta {
+    margin: 0 0 4cqw 5cqw;
+  }
+}
+@media (min-width: 651px) and (max-width: 850px) {
+  .cs-page .cs-astra {
+    aspect-ratio: 2.45;
+  }
+  .cs-page .cs-astra p {
+    font-size: 13px;
+  }
+}
+@media (min-width: 1001px) {
+  .cs-strip .cs-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: clamp(10px, 1.1vw, 16px);
+  }
+  .cs-strip .cs-tile {
+    aspect-ratio: 0.88;
+  }
+  .cs-strip .cs-label {
+    margin: 9cqw;
+  }
+  .cs-strip h2 {
+    font-size: 13cqw;
+  }
+  .cs-strip .cs-label > span {
+    gap: 5px;
+    font-size: clamp(12px, 5.8cqw, 14px);
+  }
+  .cs-strip .cs-visual {
+    inset: 23% 0 0;
+  }
+  .cs-strip .cs-cta {
+    margin: 0 0 7cqw 7cqw;
+  }
+  .cs-strip .cs-fizz .fz-glass {
+    width: 62%;
+    right: 17%;
+  }
+  .cs-strip .cs-plate {
+    width: 91%;
+    top: 20%;
+    right: -9%;
+  }
+  .cs-strip .cs-network {
+    width: 79%;
+    top: 6%;
+    right: 1%;
+  }
+  .cs-strip .cs-contours {
+    top: 20%;
+  }
+}
+@media (max-width: 1000px) {
+  .cs-strip .cs-world {
+    width: 85%;
+    top: 54%;
+    right: -11%;
+  }
+  .cs-strip .cs-fizz .fz-glass {
+    width: 49%;
+    right: 3%;
+    bottom: -5%;
+  }
+  .cs-strip .cs-plate {
+    width: 56%;
+    top: 12%;
+    right: -1%;
+  }
+  .cs-strip .cs-network {
+    width: 55%;
+    top: 6%;
+    right: 0;
+  }
+  .cs-strip .cs-contours {
+    width: 93%;
+    top: 8%;
+    right: -30%;
+  }
+}
+@media (min-width: 651px) and (max-width: 1000px) {
+  .cs-strip .cs-astra {
+    grid-column: 1/-1;
+    aspect-ratio: 3.55;
+  }
+  .cs-strip .cs-astra .cs-label {
+    margin: 4cqw;
+  }
+  .cs-strip .cs-astra .cs-world {
+    width: 55%;
+    right: -1%;
+  }
+  .cs-strip .cs-astra .cs-cta {
+    margin: 0 0 3.5cqw 4cqw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cs-tile .cs-visual :is(.cs-contours, .cs-network i, .cs-plate, .fz-glass, .cs-world) {
+    transition: none;
+  }
+}

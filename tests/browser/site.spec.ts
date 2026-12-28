@@ -275,6 +275,11 @@ test('documentation, theme editor, AI example and working downloads', async ({ p
   )
   const templates = page.locator('.skill-projects')
   for (const [brand, id] of [
+    ['Astra', 'astra'],
+    ['Fizz', 'fizz'],
+    ['Folio', 'folio'],
+    ['Relay', 'relay'],
+    ['Ridge', 'ridge'],
     ['Halo', 'halo'],
     ['Alto', 'alto'],
     ['Forma', 'forma'],

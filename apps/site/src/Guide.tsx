@@ -25,6 +25,8 @@ import {
   SKILL_UPDATE,
   GITHUB,
 } from './shared'
+import PlanetPanel from '../../../skills/luma-ui/references/PlanetPanel'
+import planetPanel from '../../../skills/luma-ui/references/PlanetPanel?raw'
 import LightPanel from '../../../skills/luma-ui/references/LightPanel'
 import lightPanel from '../../../skills/luma-ui/references/LightPanel?raw'
 import MotionPanel from '../../../skills/luma-ui/references/MotionPanel'
@@ -154,6 +156,7 @@ const chapters = [
   { id: 'example', name: '第一个组件' },
   { id: 'theming', name: '定制主题' },
   { id: 'language', name: '语言与日期' },
+  { id: 'planet', name: '同步行星与标尺' },
   { id: 'light', name: '多组件联动' },
   { id: 'dev', name: '本地开发' },
 ]
@@ -263,6 +266,34 @@ export function Docs() {
         <Part section={chapters[4]}>
           <p>
             {t(
+              '用一个角度值同时驱动 Planet 和 Compass。拖动星球或下方标尺，再用方向键微调。星流只是背景，减弱动态效果时会自动静止。',
+            )}
+          </p>
+          <PlanetPanel labels={{ globe: t('星球经度'), compass: t('航向角度') }} />
+          <p>
+            {t(
+              '两个控件使用同一组 value 和 onValueChange。角度越过 359° 时会从 0° 继续，无需在两个控件之间同步副本。',
+            )}
+          </p>
+          <a className="text-link" href="#/examples/astra">
+            {t('在 Astra 中保存观测笔记')}
+            <ChevronRight size={16} />
+          </a>
+          <Code
+            title="PlanetPanel.tsx"
+            code={
+              t.en
+                ? planetPanel.trim()
+                : planetPanel
+                    .trim()
+                    .replace("'Longitude'", "'星球经度'")
+                    .replace("'Bearing'", "'航向角度'")
+            }
+          />
+        </Part>
+        <Part section={chapters[5]}>
+          <p>
+            {t(
               '试着关灯再打开。父组件分别保存开关、色相与饱和度、亮度，关闭时只禁用控件，因此能保留上次的调节结果。',
             )}
           </p>
@@ -295,7 +326,7 @@ export function Docs() {
             }
           />
         </Part>
-        <Part section={chapters[5]}>
+        <Part section={chapters[6]}>
           <p>
             {t('使用 Node.js 20.19+ 或 22.12+。克隆')}{' '}
             <a className="text-link" href={GITHUB} target="_blank" rel="noopener noreferrer">
@@ -408,9 +439,9 @@ npm run dev`
           </span>
           <h1>Luma UI Skill</h1>
           <p>
-            {t('让 Codex 用 60 个组件搭建交互界面，')}
+            {t('让 Codex 用 80 个组件搭建交互界面，')}
             <br />
-            {t('或从八个完整的页面案例开始。')}
+            {t('或从十三个完整的页面案例开始。')}
           </p>
           <div className="skill-actions">
             <CopyButton label={t('复制安装命令')} code={SKILL_INSTALL} primary />
@@ -458,7 +489,7 @@ npm run dev`
         </div>
         <p aria-live="polite">
           {mode === 'install'
-            ? t('运行一条命令，装好 Skill、组件包和八个页面模板。如果已安装过，请选择「更新版本」。')
+            ? t('运行一条命令，装好 Skill、组件包和十三个页面模板。如果已安装过，请选择「更新版本」。')
             : t(
                 '适用于通过 skills 命令安装的版本。若修改过本地文件，请先备份，再按终端提示更新 Luma UI。',
               )}

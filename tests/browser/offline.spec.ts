@@ -8,6 +8,7 @@ test('standalone file runs without a server and preserves all downloads', async 
   context,
   browserName,
 }) => {
+  test.setTimeout(105000)
   const remote: string[] = []
   const errors: string[] = []
   page.on('request', (req) => {
@@ -62,6 +63,11 @@ test('standalone file runs without a server and preserves all downloads', async 
   }
   await page.keyboard.press('Escape')
   for (const [id, title] of [
+    ['astra', 'Astra'],
+    ['fizz', 'Fizz'],
+    ['folio', 'Folio'],
+    ['relay', 'Relay'],
+    ['ridge', 'Ridge'],
     ['halo', 'Halo'],
     ['alto', 'Alto'],
     ['forma', 'Forma'],

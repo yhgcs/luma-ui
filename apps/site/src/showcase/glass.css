@@ -1,0 +1,152 @@
+.fz-glass {
+  position: relative;
+  aspect-ratio: 7/10;
+  container-type: inline-size;
+  isolation: isolate;
+  user-select: none;
+}
+.fz-glass::before {
+  content: '';
+  position: absolute;
+  inset: 89% 2% 1% 15%;
+  background: radial-gradient(closest-side, color-mix(in srgb, currentColor 41%, #51282066), transparent);
+  filter: blur(1.2cqw);
+}
+.fz-front {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.fz-vessel {
+  position: absolute;
+  isolation: isolate;
+  top: 22.8%;
+  bottom: 7%;
+  left: 16.5%;
+  right: 16.5%;
+  background: #fff4;
+  clip-path: polygon(0 0, 100% 0, 85% 95%, 82% 98%, 65% 100%, 31% 100%, 18% 98%, 15% 95%);
+  border-radius: 7% 7% 38% 38% / 3% 3% 9% 9%;
+}
+.fz-straw {
+  position: absolute;
+  left: 56%;
+  bottom: 14%;
+  width: 5.3%;
+  height: 87%;
+  transform-origin: bottom;
+  transform: rotate(11deg);
+  background:
+    linear-gradient(90deg, #38101b20, #fff3 30%, transparent 50%, #6205183a),
+    repeating-linear-gradient(36deg, #ec3151 0 4cqw, #fff 4cqw 8cqw);
+  border-radius: 2cqw 2cqw 0 0/1cqw 1cqw 0 0;
+}
+.fz-straw::after {
+  content: '';
+  position: absolute;
+  inset: -0.5cqw 0 auto;
+  height: 2cqw;
+  border-radius: 50%;
+  background: #8c123f;
+  border: 0.36cqw solid white;
+}
+.fz-vessel .lu-liquid {
+  opacity: 0.92;
+  position: absolute;
+  inset: 0;
+}
+.fz-syrup {
+  position: absolute;
+  inset: auto 0 0;
+  background: linear-gradient(transparent 10%, currentColor 84%, #ffa922b0);
+  mix-blend-mode: multiply;
+  opacity: 0.83;
+  transition: height 0.66s var(--lu-ease);
+}
+.fz-ice {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 100%;
+  transition: top 0.62s var(--lu-ease);
+}
+.fz-ice i {
+  position: absolute;
+  width: 33%;
+  aspect-ratio: 1;
+  left: 8%;
+  top: 4%;
+  rotate: 16deg;
+  border-radius: 24%;
+  background: linear-gradient(148deg, #fffffff2, #ffffff56 34%, #fff3 72%, #fff9);
+  box-shadow:
+    inset 0 0 0 0.6cqw #ffffff8c,
+    inset 1.6cqw 1.9cqw 1.1cqw #fffc,
+    inset -2cqw -1.2cqw 2cqw #fffeef66,
+    1cqw 1cqw 1cqw #a42c1918;
+}
+.fz-ice i:before {
+  content: '';
+  position: absolute;
+  inset: 22% 18% 10% 12%;
+  border-radius: 20%;
+  box-shadow: inset -0.8cqw -0.8cqw 0.5cqw #fffa;
+}
+.fz-ice i:nth-child(2) {
+  left: 39%;
+  top: 0;
+  rotate: -22deg;
+}
+.fz-ice i:nth-child(3) {
+  left: 66%;
+  top: 10%;
+  rotate: 30deg;
+}
+.fz-ice i:nth-child(4) {
+  left: 25%;
+  top: 18%;
+  rotate: 58deg;
+}
+.fz-ice i:nth-child(5) {
+  left: 53%;
+  top: 34%;
+  rotate: 12deg;
+  opacity: 0.47;
+}
+.fz-ice i:nth-child(6) {
+  left: 11%;
+  top: 48%;
+  rotate: -14deg;
+  opacity: 0.39;
+}
+.fz-type {
+  position: absolute;
+  inset: 41% 0 auto;
+  color: #fffef4;
+  display: grid;
+  justify-items: center;
+  rotate: -12deg;
+  line-height: 1;
+  text-shadow: 0 0.8cqw 0.4cqw #8b262738;
+}
+.fz-type b {
+  font:
+    italic 900 21cqw/0.9 'Arial Black',
+    Arial,
+    sans-serif;
+  letter-spacing: -0.05em;
+  padding-inline-end: 3cqw;
+  -webkit-text-stroke: 0.22cqw currentColor;
+}
+.fz-type span {
+  font: 900 3.4cqw/2.3 var(--display);
+  letter-spacing: 0.23em;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fz-syrup,
+  .fz-ice {
+    transition: none;
+  }
+}

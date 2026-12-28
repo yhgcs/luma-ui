@@ -18,12 +18,12 @@ test.beforeEach(({ page }) => {
     throw Error(e.message)
   })
 })
-test('case gallery, real source files and deep links work across all eight apps', async ({ page }) => {
+test('case gallery, real source files and deep links work across all 13 apps', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('link', { name: '页面案例', exact: true }).click()
-  test.setTimeout(90000)
-  await expect(page.locator('.cs-tile')).toHaveCount(8)
-  await page.getByRole('link', { name: /灯光实验室.*Halo/ }).click()
+  test.setTimeout(150000)
+  await expect(page.locator('.cs-tile')).toHaveCount(13)
+  await page.getByRole('link', { name: /深空观测站.*Astra/ }).click()
   for (const [i, item] of cases.entries()) {
     if (i) {
       await page.getByRole('button', { name: /切换案例/ }).click()
@@ -266,7 +266,23 @@ test('mobile apps support touch and reduced motion', async ({ page }) => {
   for (const { name, id } of cases) {
     await page.getByRole('link', { name: new RegExp(name + '.*进入体验') }).click()
     await expect(page.locator('.cs-view-' + id + ' h1')).toBeVisible()
-    if (id === 'shop') {
+    if (id === 'astra') {
+      await control(page, '下一颗行星').click()
+      await expect(page.locator('.as-story h2')).toHaveText('Lyra')
+    } else if (id === 'fizz') {
+      await page.locator('.fz-flavors button').nth(1).click()
+      await expect(page.locator('.fz-title h2')).toContainText('香橙')
+    } else if (id === 'folio') {
+      await control(page, '下一图版').click()
+      await expect(page.locator('.fl-description h2')).toHaveText('金盏蝶')
+      await expect(page.locator('.lu-leaf')).toHaveCount(0)
+    } else if (id === 'relay') {
+      await page.locator('.ry-rail button').last().click()
+      await expect(page.locator('.ry-selected h2')).toHaveText('导出结果')
+    } else if (id === 'ridge') {
+      await control(page, '湖畔线').click()
+      await expect(page.locator('.rg-title h2')).toHaveText('镜湖环线')
+    } else if (id === 'shop') {
       await page.getByRole('radio', { name: '石墨黑' }).check()
       await control(page, '加入购物袋').click()
       await expect(page.getByRole('dialog')).toContainText('石墨黑')

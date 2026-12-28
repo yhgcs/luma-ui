@@ -14,7 +14,7 @@ import {
   Minimize2,
   Heart,
 } from 'lucide-react'
-import { Calendar, Card, Dialog, Slider, Switch } from 'luma-kit-react'
+import { Calendar, Card, Dialog, Slider, Switch, Planet, Starfield } from 'luma-kit-react'
 import { Theme, VERSION, useNotice } from './shared'
 import { catalog, additions } from './catalog'
 import { sceneImage, trackSource } from './asset'
@@ -221,16 +221,18 @@ export function Hero() {
   const expandButton = useRef<HTMLButtonElement>(null)
   const oldVolume = useRef(45)
   const lightScene = useRef(0)
+  const nightScene = useRef(2)
   const lastDark = useRef(dark)
   useEffect(() => {
     if (dark !== lastDark.current) {
-      setScene(dark ? 2 : lightScene.current)
+      setScene(dark ? nightScene.current : lightScene.current)
       lastDark.current = dark
     }
   }, [dark])
   function choose(index: number) {
-    if (index !== 2) lightScene.current = index
-    if (dark !== (index === 2)) toggle()
+    if (index < 2) lightScene.current = index
+    else nightScene.current = index
+    if (dark !== index >= 2) toggle()
     setScene(index)
   }
   useEffect(() => {
@@ -315,6 +317,14 @@ export function Hero() {
               src={sceneImage(item.image)}
             />
           ))}
+          {scene === 3 && (
+            <div className="hero-orbit">
+              <Starfield count={1300} speed={0.44} paused={!motion} interactive={false} />
+              <div>
+                <Planet size={1560} surface="gas" label="Vesper" disabled defaultValue={24} />
+              </div>
+            </div>
+          )}
         </div>
         <div className="hero-head">
           <button
@@ -446,6 +456,16 @@ export function Hero() {
               <img src={sceneImage(item.image)} alt="" />
             </button>
           ))}
+          <button
+            type="button"
+            className="hero-orbit-toggle"
+            aria-pressed={scene === 3}
+            aria-label={t('深空暮星')}
+            title={t('深空暮星')}
+            onClick={() => choose(3)}
+          >
+            <i />
+          </button>
           <span className="dock-divider" />
           <button
             ref={expandButton}
@@ -473,13 +493,13 @@ export function Hero() {
             <a className="text-link" href="#/components?group=new">
               {t.en ? additions.size + ' new components' : `新增 ${additions.size} 个组件`}
             </a>
-            {t('，包括色轮、缓动曲线、座位图和拖拽排序。')}
+            {t('，包括行星仪、揭角贴纸、翻页书、节点画布和海拔剖面图。')}
           </li>
           <li>
             <a className="text-link" href="#/examples">
-              {t('8 个完整页面案例')}
+              {t('13 个完整页面案例')}
             </a>
-            {t('，新增调灯、订票、海报设计和日程规划。')}
+            {t('，新增深空观测、气泡调饮、蝴蝶图鉴、文本工作流和山径计划。')}
           </li>
           <li>{t('配套 Luma UI Skill 可随源码一起下载。')}</li>
         </ul>

@@ -43,6 +43,64 @@ export type Values = Record<string, Setting['initial']>
 const signal = choice('光色', { '#57e8b4': '薄荷', '#ffbd5c': '琥珀', '#a89cff': '浅紫' }, '#57e8b4')
 const ink = choice('主色', { '#7355f5': '紫罗兰', '#0871d5': '海蓝', '#df5020': '珊瑚' }, '#7355f5')
 export const controls = {
+  Planet: {
+    surface: choice('星球表面', { gas: '气态', ice: '冰原', volcanic: '火山' }, 'gas'),
+    rings: toggle('显示星环', true),
+    defaultValue: range('起始经度', 18, 0, 359),
+    disabled,
+  },
+  Starfield: {
+    count: range('星点数量', 420, 40, 1200),
+    speed: range('飞行速度', 4, 0, 12),
+    interactive: toggle('跟随指针', true),
+    paused: toggle('暂停动画', false),
+  },
+  Compass: { defaultValue: range('起始方向', 346, 0, 359), disabled },
+  RadialMenu: { radius: range('环形半径', 78, 62, 124), disableLast: toggle('禁用末项', false) },
+  LiquidGauge: {
+    start: range('初始液位', 62, 0, 100),
+    color: ink,
+    bubbles: range('气泡数量', 12, 0, 46),
+    paused: toggle('暂停动画', false),
+  },
+  PeelSticker: {
+    defaultOpen: toggle('初始揭开', false),
+    size: range('贴纸大小', 142, 88, 196),
+    disabled,
+  },
+  ChoiceChips: { limit: range('选择上限', 3, 1, 6), disabled },
+  ConfettiButton: { particles: range('礼花数量', 36, 8, 74), disabled },
+  PageTurn: { defaultIndex: range('起始页', 0, 0, 2), controls: toggle('翻页按钮', true) },
+  Filmstrip: { defaultIndex: range('选中帧', 2, 0, 7), size: range('缩略图尺寸', 52, 34, 84) },
+  Magnifier: {
+    zoom: range('放大倍数', 3, 2, 7),
+    size: range('镜片直径', 104, 58, 154),
+    defaultActive: toggle('默认放大', true),
+  },
+  Hotspots: { opened: toggle('展开首个标记', false), third: toggle('显示第三处标记', true) },
+  FlowCanvas: {
+    movable: toggle('移动节点', true),
+    animated: toggle('连线动效', true),
+    snap: range('吸附间距', 5, 1, 20),
+  },
+  SplitPane: {
+    direction: choice('布局方向', { horizontal: '左右', vertical: '上下' }, 'horizontal'),
+    defaultValue: range('起始占比', 43, 20, 80),
+  },
+  TreeView: { open: toggle('默认展开目录', true), subgroup: toggle('嵌套分组', true) },
+  LogStream: { height: range('日志高度', 92, 68, 138), defaultFollowing: toggle('自动跟随', true) },
+  PanZoom: { maxScale: range('最大放大倍数', 4, 2, 8), controls: toggle('缩放按钮', true), disabled },
+  PathProgress: {
+    defaultValue: range('起始进度', 38, 0, 100),
+    thickness: range('线条粗细', 6, 2, 12),
+    disabled,
+  },
+  ElevationChart: {
+    height: range('曲线高度', 126, 82, 168),
+    defaultValue: range('起始进度', 57, 0, 100),
+    disabled,
+  },
+  TimePicker: { size: range('表盘直径', 145, 130, 210), everyFive: toggle('五分钟一格', true), disabled },
   PowerButton: {
     defaultPressed: toggle('初始开启', true),
     size: range('直径', 90, 48, 160),

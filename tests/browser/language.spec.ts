@@ -81,7 +81,7 @@ test('English docs cover every component, both search languages and interactive 
   await expect(page.getByRole('heading', { name: /Make interaction/ })).toBeVisible()
   await verifyEnglish(page)
   await page.getByRole('link', { name: 'Browse components' }).click()
-  await expect(page.locator('.component')).toHaveCount(60)
+  await expect(page.locator('.component')).toHaveCount(80)
   await verifyEnglish(page)
   await page.getByRole('button', { name: 'Motion', exact: true }).click()
   await page.getByLabel('Filter components').fill('翻转')
@@ -108,7 +108,7 @@ test('English docs cover every component, both search languages and interactive 
   }
 })
 
-test('all eight apps retain in-progress choices and expose bilingual project downloads', async ({
+test('all 13 apps retain in-progress choices and expose bilingual project downloads', async ({
   page,
 }) => {
   for (const app of cases) {
@@ -116,7 +116,37 @@ test('all eight apps retain in-progress choices and expose bilingual project dow
     await expect(page.locator('.cs-view [class$="-app"]')).toBeVisible()
     await expect(page).toHaveTitle(english(app.name) + ' · Luma UI')
     await verifyEnglish(page)
-    if (app.id === 'shop') {
+    if (app.id === 'astra') {
+      await page.locator('.as-switch button').nth(1).click()
+      await page.locator('.lu-compass').press('Home')
+      await page.locator('.language-button').click()
+      await expect(page.locator('.as-story h2')).toHaveText('Lyra')
+      await expect(page.locator('.lu-compass')).toHaveAttribute('aria-valuenow', '0')
+      await page.locator('.language-button').click()
+    } else if (app.id === 'fizz') {
+      await page.locator('.fz-flavors button').nth(3).click()
+      await page.locator('.language-button').click()
+      await expect(page.locator('.fz-title h2')).toContainText('蓝莓')
+      await page.locator('.language-button').click()
+      await expect(page.locator('.fz-title h2')).toContainText('Blueberry')
+    } else if (app.id === 'folio') {
+      await page.locator('.lu-strip button').nth(2).click()
+      await page.locator('.language-button').click()
+      await expect(page.locator('.fl-description h2')).toHaveText('青蘅蝶')
+      await page.locator('.language-button').click()
+      await expect(page.locator('.fl-description h2')).toHaveText('Juniper')
+    } else if (app.id === 'relay') {
+      await page.locator('.ry-inspector textarea').fill('  Tide  ')
+      await page.locator('.language-button').click()
+      await expect(page.getByLabel('输入文本', { exact: true })).toHaveValue('  Tide  ')
+      await page.locator('.language-button').click()
+    } else if (app.id === 'ridge') {
+      await page.locator('.rg-trips button').nth(2).click()
+      await page.locator('.language-button').click()
+      await expect(page.locator('.rg-title h2')).toHaveText('雪松山脊')
+      await page.locator('.language-button').click()
+      await expect(page.locator('.rg-title h2')).toHaveText('Cedar Ridge')
+    } else if (app.id === 'shop') {
       await page.getByText('Travel Kit', { exact: true }).click()
       await page.locator('.language-button').click()
       await expect(page.getByRole('button', { name: /旅行套装/ })).toHaveAttribute('aria-pressed', 'true')

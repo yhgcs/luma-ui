@@ -124,6 +124,7 @@ describe('官网示例', () => {
       'skills/luma-ui/references/NotificationSettings.tsx',
       'skills/luma-ui/references/MotionPanel.tsx',
       'skills/luma-ui/references/LightPanel.tsx',
+      'skills/luma-ui/references/PlanetPanel.tsx',
     ]) {
       virtual.set(join(root, file.split('/').pop()!), readFileSync(file, 'utf8'))
     }
