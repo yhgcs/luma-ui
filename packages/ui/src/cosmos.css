@@ -1,0 +1,173 @@
+@layer luma {
+  .lu-planet,
+  .lu-stars {
+    display: block;
+    max-width: 100%;
+  }
+  .lu-planet,
+  .lu-compass {
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .lu-planet[data-tracking],
+  .lu-compass[data-tracking] {
+    cursor: grabbing;
+  }
+  .lu-planet[aria-disabled='true'],
+  .lu-compass[aria-disabled='true'] {
+    cursor: default;
+  }
+  .lu-planet:focus-visible,
+  .lu-compass:focus-visible {
+    outline: 2px solid var(--lu-accent-ink);
+    outline-offset: 3px;
+    border-radius: 16px;
+  }
+  .lu-stars {
+    width: 100%;
+    height: 100%;
+    pointer-events: auto;
+  }
+  .lu-compass {
+    width: 100%;
+    min-width: 0;
+    display: grid;
+    justify-items: center;
+    gap: 7px;
+    font-family: ui-monospace, monospace;
+    color: var(--lu-ink);
+    line-height: 1.2;
+  }
+  .lu-compass > b {
+    font-size: 16px;
+    letter-spacing: 0.04em;
+    font-weight: 560;
+    padding-inline-start: 0.35em;
+  }
+  .lu-compass > div {
+    position: relative;
+    width: 100%;
+    height: 40px;
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, black 16%, black 84%, transparent);
+  }
+  .lu-compass > div::after {
+    content: '';
+    position: absolute;
+    height: 22px;
+    width: 3px;
+    left: 50%;
+    top: 0;
+    transform: translateX(-50%);
+    border-radius: 4px;
+    background: var(--lu-accent);
+    box-shadow: 0 0 9px var(--lu-accent);
+  }
+  .lu-compass span {
+    position: absolute;
+    width: 1px;
+    height: 8px;
+    background: color-mix(in srgb, currentColor 48%, transparent);
+    top: 2px;
+  }
+  .lu-compass span[data-major='true'] {
+    height: 15px;
+    background: currentColor;
+  }
+  .lu-compass strong {
+    font:
+      500 10px/1.2 ui-monospace,
+      monospace;
+    position: absolute;
+    left: 0;
+    top: 22px;
+    transform: translateX(-50%);
+  }
+  .lu-radial {
+    display: inline-flex;
+    vertical-align: middle;
+  }
+  .lu-radial button {
+    border: 0;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    font: 500 22px/1.1 var(--lu-font);
+    padding: 0;
+    border-radius: 50%;
+    width: 46px;
+    height: 46px;
+    color: var(--lu-on-accent);
+    background: var(--lu-accent);
+    transition: transform 0.36s var(--lu-ease);
+  }
+  .lu-radial button:active {
+    transform: scale(0.88);
+  }
+  .lu-radial button:focus-visible {
+    outline: 3px solid var(--lu-accent-ink);
+    outline-offset: 3px;
+  }
+  .lu-radial button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .lu-radial dialog {
+    --r: min(var(--lu-orbit), calc(50vmin - 42px));
+    --d: calc(2 * var(--r) + 64px);
+    position: fixed;
+    inset: auto;
+    border: 0;
+    border-radius: 50%;
+    padding: 0;
+    margin: 0;
+    transform: translate(-50%, -50%);
+    width: var(--d);
+    height: var(--d);
+    max-width: none;
+    max-height: none;
+    background: color-mix(in srgb, var(--lu-soft) 92%, transparent);
+    backdrop-filter: blur(18px);
+    box-shadow: var(--lu-lift);
+    overflow: visible;
+  }
+  .lu-radial dialog::backdrop {
+    background: #070b1f45;
+  }
+  .lu-radial dialog button {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+  }
+  .lu-radial dialog [data-command] {
+    background: var(--lu-panel);
+    color: var(--lu-ink);
+    box-shadow: 0 1px 5px #0002;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+    translate: calc(-50% + var(--r) * var(--ox)) calc(-50% + var(--r) * var(--oy));
+    animation: lu-orbit-in 0.46s cubic-bezier(0.2, 0.87, 0.25, 1.18) var(--lag) backwards;
+  }
+  .lu-radial dialog [data-command]:enabled:is(:focus-visible, :hover) {
+    color: var(--lu-accent-ink);
+    transform: scale(1.09);
+  }
+  @keyframes lu-orbit-in {
+    from {
+      translate: -50% -50%;
+      scale: 0.35;
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lu-radial dialog [data-command] {
+      animation: none;
+    }
+    .lu-radial button {
+      transition: none;
+    }
+  }
+}

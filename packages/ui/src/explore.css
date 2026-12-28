@@ -1,0 +1,290 @@
+@layer luma {
+  .lu-panzoom,
+  .lu-trace,
+  .lu-profile,
+  .lu-clock {
+    position: relative;
+    font: 400 14px/1.4 var(--lu-font);
+    color: var(--lu-ink);
+    user-select: none;
+    -webkit-user-select: none;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .lu-panzoom {
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: var(--lu-radius);
+    width: 100%;
+  }
+  .lu-viewport {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    outline-offset: -3px;
+  }
+  .lu-viewport:not([aria-disabled='true']) {
+    cursor: zoom-in;
+    touch-action: none;
+  }
+  .lu-viewport[data-zoom='true'] {
+    cursor: grab;
+  }
+  .lu-viewport[data-drag='true'][data-zoom='true'] {
+    cursor: grabbing;
+  }
+  .lu-zoom-content {
+    display: grid;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.35s var(--lu-ease);
+  }
+  .lu-zoom-content img {
+    display: block;
+    max-width: 100%;
+    -webkit-user-drag: none;
+  }
+  .lu-viewport[data-drag='true'] > .lu-zoom-content {
+    transition: none;
+  }
+  .lu-zoom-controls,
+  .lu-zoom-controls button,
+  .lu-clock-top,
+  .lu-clock-top button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .lu-zoom-controls {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    gap: 1px;
+    box-shadow: var(--lu-lift);
+    border: 1px solid var(--lu-line);
+    border-radius: 10px;
+    background: var(--lu-panel);
+    padding: 3px;
+  }
+  .lu-zoom-controls button,
+  .lu-clock-top button {
+    height: 30px;
+    min-width: 30px;
+    border: 0;
+    cursor: pointer;
+    color: inherit;
+    background: none;
+    appearance: none;
+    border-radius: 7px;
+    font: 500 19px/1 var(--lu-font);
+    font-variant-numeric: tabular-nums;
+    padding: 0;
+    transition: background-color 0.18s;
+  }
+  .lu-zoom-controls button:nth-child(2) {
+    font-size: 12px;
+    min-width: 48px;
+  }
+  .lu-zoom-controls button:hover:not(:disabled) {
+    background: var(--lu-soft);
+  }
+  .lu-zoom-controls button:disabled,
+  .lu-clock-top button:disabled {
+    opacity: 0.56;
+    cursor: default;
+  }
+  .lu-trace {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    aspect-ratio: 2;
+    pointer-events: none;
+  }
+  .lu-trace svg,
+  .lu-profile svg {
+    display: block;
+    overflow: visible;
+  }
+  .lu-trace svg {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .lu-trace:not([aria-disabled='true']) .lu-route-hit {
+    pointer-events: stroke;
+    cursor: pointer;
+    touch-action: none;
+  }
+  .lu-trace:not([aria-disabled='true']) .lu-route-dot {
+    pointer-events: all;
+    cursor: grab;
+    touch-action: none;
+  }
+  .lu-trace[data-tracking] .lu-route-dot {
+    cursor: grabbing;
+  }
+  .lu-trace[data-tracking] circle:first-child {
+    r: 18px;
+  }
+  .lu-profile {
+    background: repeating-linear-gradient(180deg, var(--lu-line) 0 1px, transparent 1px 25%);
+  }
+  .lu-profile:not([aria-disabled='true']) {
+    touch-action: pan-y;
+    cursor: crosshair;
+  }
+  .lu-profile i {
+    border-left: 1px dashed currentColor;
+    position: absolute;
+    bottom: 0;
+    pointer-events: none;
+  }
+  .lu-profile i::before {
+    content: '';
+    translate: -50% -50%;
+    position: absolute;
+    top: 0;
+    left: -1px;
+    border: 2px solid var(--lu-panel);
+    border-radius: 50%;
+    background: currentColor;
+    width: 10px;
+    height: 10px;
+    box-shadow: 0 2px 5px #15182040;
+  }
+  .lu-profile span {
+    position: absolute;
+    pointer-events: none;
+  }
+  .lu-profile b {
+    display: block;
+    white-space: nowrap;
+    padding: 4px 7px;
+    font-size: 12px;
+    font-weight: 550;
+    line-height: 1.4;
+    border-radius: 7px;
+    box-shadow: var(--lu-lift);
+    background: var(--lu-solid);
+    color: var(--lu-on-solid);
+    font-variant-numeric: tabular-nums;
+  }
+  .lu-clock {
+    display: grid;
+    justify-items: center;
+    gap: 9px;
+    width: var(--lu-clock-size);
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lu-clock-top {
+    font-size: 19px;
+    font-weight: 600;
+    gap: 6px;
+  }
+  .lu-clock-top button {
+    font-size: 21px;
+    font-weight: 580;
+    height: 34px;
+    min-width: 44px;
+    background: var(--lu-soft);
+  }
+  .lu-clock-top button[aria-pressed='true'] {
+    background: var(--lu-accent);
+    color: var(--lu-on-accent);
+  }
+  .lu-dial-time {
+    width: 100%;
+    position: relative;
+    isolation: isolate;
+    container-type: inline-size;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--lu-soft);
+  }
+  .lu-dial-time:not([aria-disabled='true']) {
+    touch-action: none;
+    cursor: crosshair;
+  }
+  .lu-dial-time[aria-disabled='true'] {
+    opacity: 0.55;
+  }
+  .lu-dial-time > div {
+    position: absolute;
+    inset: 0;
+    animation: lu-clock-in 0.23s var(--lu-ease);
+    pointer-events: none;
+  }
+  @keyframes lu-clock-in {
+    from {
+      opacity: 0;
+      scale: 0.93;
+    }
+  }
+  .lu-dial-time span {
+    position: absolute;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    font-weight: 570;
+    font-size: clamp(10px, 6.9cqw, 21px);
+    translate: -50% -50%;
+    transition: color 0.18s;
+  }
+  .lu-dial-time span[data-inner='true'] {
+    font-size: clamp(9px, 5.85cqw, 18px);
+    color: var(--lu-muted);
+  }
+  .lu-dial-time span[data-checked='false'] {
+    background: var(--lu-soft);
+    border-radius: 50%;
+  }
+  .lu-dial-time span[data-checked='true'] {
+    color: var(--lu-on-accent);
+  }
+  .lu-dial-time i {
+    position: absolute;
+    bottom: 50%;
+    left: calc(50% - 1px);
+    width: 2px;
+    height: var(--lu-clock-radius);
+    transform-origin: 50% 100%;
+    rotate: var(--lu-clock-angle);
+    pointer-events: none;
+    background: var(--lu-accent);
+    transition:
+      rotate 0.23s var(--lu-ease),
+      height 0.23s var(--lu-ease);
+  }
+  .lu-dial-time[data-tracking] i {
+    transition: none;
+  }
+  .lu-dial-time i::before,
+  .lu-dial-time i::after {
+    content: '';
+    position: absolute;
+    width: 4cqw;
+    aspect-ratio: 1;
+    translate: -50% 50%;
+    left: 50%;
+    bottom: 0;
+    border-radius: 50%;
+    background: var(--lu-accent);
+  }
+  .lu-dial-time i::after {
+    top: 0;
+    bottom: auto;
+    width: 14cqw;
+    translate: -50% -50%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lu-dial-time > div {
+      animation: none;
+    }
+    .lu-zoom-content,
+    .lu-clock-top button,
+    .lu-dial-time i,
+    .lu-dial-time span {
+      transition: none;
+    }
+  }
+}
